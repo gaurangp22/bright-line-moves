@@ -1,0 +1,265 @@
+model,display_name,organization,country,date,year,year_frac,eci,eci_ci_low,eci_ci_high,eci_se,accessibility_group,is_open_weights,has_compute,compute_flop,log10_compute,log10_compute_lo,log10_compute_hi,compute_confidence,compute_estimation_method,parameters,active_parameters,is_moe,is_code_specialized,is_reasoning_proxy,post_training_flop,base_model,model_family,linkage_source,is_unique_training_run,shared_compute_cluster_size
+LLaMA-65B,LLaMA-65B,Meta AI,United States of America,2023-02-24,2023,2023.1479,101.9,94.02,108.99,4.5506,Open weights,1,1,5.5e+23,23.7404,,,Confident,Operation counting,65200000000,65200000000,0,0,0,,,meta ai_other,exact_all_models,1,1
+LLaMA-33B,LLaMA-33B,Meta AI,United States of America,2023-02-24,2023,2023.1479,97.02,87.71,105.08,5.2801,Open weights,1,1,2.7300000000001e+23,23.4362,,,Confident,Operation counting,32500000000,,0,0,0,,,llama-3,exact_all_models,1,1
+LLaMA-13B,LLaMA-13B,Meta AI,United States of America,2023-02-24,2023,2023.1479,86.03,74.67,95.6,6.3623,Open weights,1,1,7.8e+22,22.8921,,,Confident,Operation counting,13000000000,13000000000,0,0,0,,,llama-1,exact_all_models,1,1
+LLaMA-7B,LLaMA-7B,Meta AI,United States of America,2023-02-24,2023,2023.1479,78.15,65.33,89.41,7.3198,Open weights,1,1,4.00000001e+22,22.6021,,,Confident,Operation counting,6700000000,6700000000,0,0,0,,,meta ai_other,exact_all_models,1,1
+GPT-4 (Mar 2023),GPT-4 (Mar 2023),OpenAI,United States of America,2023-03-14,2023,2023.1973,121.63,117.88,124.97,2.1552,Closed weights,0,1,2.1e+25,25.3222,,,Likely,Hardware,1800000000000,,0,0,0,,,gpt-4,exact_all_models,1,2
+Cerebras-GPT-13B,Cerebras-GPT-13B,Cerebras Systems,United States of America,2023-03-20,2023,2023.2137,50.44,28.72,68.83,12.1926,Open weights,1,1,2.3e+22,22.3617,,,Confident,Reported,13000000000,,0,0,0,,,cerebras systems_other,exact_all_models,1,1
+Dolly 2.0-12b,Dolly 2.0-12b,Databricks,United States of America,2023-04-11,2023,2023.274,56.94,37.6,73.99,11.0618,Open weights,1,0,,,,,Confident,,12000000000,,0,0,0,,Pythia-12b,databricks_other,unmatched,,
+vicuna-13b-v1.1,vicuna-13b-v1.1,Unknown,,2023-04-12,2023,2023.2767,76.92,62.43,89.23,8.1466,Other,0,0,,,,,,,,,0,0,0,,,unknown_other,unmatched,,
+Falcon-7B,Falcon-7B,Technology Innovation Institute,United Arab Emirates,2023-04-24,2023,2023.3096,74.1,59.62,86.21,8.0828,Open weights,1,1,6.3e+22,22.7993,,,Confident,"Operation counting,Reported",7000000000,,0,0,0,,,falcon,exact_all_models,1,1
+RedPajama-INCITE-7B-Base,RedPajama-INCITE-7B-Base,Together,United States of America,2023-05-04,2023,2023.337,58.95,40.15,75.18,10.6484,Other,0,1,4.1e+22,22.6128,,,Confident,Operation counting,6900000000,,0,0,0,,,together_other,exact_all_models,1,1
+MPT-7B,MPT-7B,MosaicML,United States of America,2023-05-05,2023,2023.3397,74.44,60.27,86.67,8.025,Open weights,1,1,4.2000000000000004e+22,22.6232,,,Confident,Hardware,7000000000,,0,0,0,,,mosaicml_other,exact_all_models,1,1
+PaLM 2-L,PaLM 2-L,Unknown,,2023-05-17,2023,2023.3726,113.99,98.84,129.83,9.4203,Other,0,0,,,,,,,,,0,0,0,,,palm,unmatched,,
+PaLM 2-M,PaLM 2-M,Unknown,,2023-05-17,2023,2023.3726,98.5,86.06,110.17,7.3289,Other,0,0,,,,,,,,,0,0,0,,,palm,unmatched,,
+PaLM 2-S,PaLM 2-S,Unknown,,2023-05-17,2023,2023.3726,94.55,81.9,106.4,7.4475,Other,0,0,,,,,,,,,0,0,0,,,palm,unmatched,,
+Falcon-40B,Falcon-40B,Technology Innovation Institute,United Arab Emirates,2023-05-25,2023,2023.3945,91.31,81.14,100.1,5.7634,Open weights,1,1,2.4e+23,23.3802,,,Confident,"Operation counting,Reported",40000000000,40000000000,0,0,0,,,falcon,exact_all_models,1,1
+open_llama_7b,open_llama_7b,Unknown,,2023-06-07,2023,2023.4301,65.38,48.54,79.93,9.5419,Other,0,0,,,,,,,,,0,0,0,,,unknown_other,unmatched,,
+GPT-4 (Jun 2023),GPT-4 (Jun 2023),OpenAI,United States of America,2023-06-13,2023,2023.4466,119.92,116.23,123.28,2.143,Closed weights,0,1,2.1e+25,25.3222,,,Likely,Hardware,1800000000000,,0,0,0,,GPT-4 (Mar 2023),gpt-4,exact_all_models,0,2
+GPT-3.5 Turbo (Jun 2023),GPT-3.5 Turbo (Jun 2023),OpenAI,United States of America,2023-06-13,2023,2023.4466,106.19,97.81,113.57,4.7907,Closed weights,0,0,,,,,,,,,0,0,0,,,gpt-3,unmatched,,
+MPT-30B,MPT-30B,MosaicML,United States of America,2023-06-22,2023,2023.4712,86,74.67,95.75,6.4079,Open weights,1,1,1.8900000000001e+23,23.2765,,,Confident,Operation counting,30000000000,,0,0,0,,,mosaicml_other,exact_all_models,1,1
+chatglm2-6b,chatglm2-6b,Unknown,,2023-06-24,2023,2023.4767,74.63,58.97,87.55,8.6877,Other,0,0,,,,,,,,,0,0,0,,,glm,unmatched,,
+XGen-7B,XGen-7B,Salesforce,United States of America,2023-06-27,2023,2023.4849,71.36,55.25,84.65,8.937,Open weights,1,1,8.02e+22,22.9042,,,Confident,"Hardware,Operation counting",6700000000,,0,0,0,,,salesforce_other,exact_all_models,1,1
+internlm-7b,internlm-7b,Unknown,,2023-07-05,2023,2023.5068,85.34,73.33,95.37,6.6997,Other,0,0,,,,,,,,,0,0,0,,,internlm,unmatched,,
+Claude 2,Claude 2,Anthropic,United States of America,2023-07-11,2023,2023.5233,117.32,113.06,121.2,2.4744,Closed weights,0,1,3.866e+24,24.5873,,26.0864,Speculative,"Benchmarks,Hardware",,,0,0,0,,,claude-2,exact_all_models,1,1
+Llama 2-70B,Llama 2-70B,Meta AI,United States of America,2023-07-18,2023,2023.5425,105.95,100.05,111.31,3.4228,Open weights,1,1,8.1e+23,23.9085,,,Confident,"Hardware,Operation counting",70000000000,70000000000,0,0,0,,,llama-1,exact_all_models,1,1
+Llama 2-13B,Llama 2-13B,Meta AI,United States of America,2023-07-18,2023,2023.5425,96.92,88.7,104.39,4.7694,Open weights,1,1,1.6e+23,23.2041,,,Confident,"Hardware,Operation counting",13000000000,13000000000,0,0,0,,,llama-1,exact_all_models,1,1
+Llama 2-34B,Llama 2-34B,Meta AI,United States of America,2023-07-18,2023,2023.5425,94.48,84.45,102.9,5.6084,Closed weights,0,1,4.08e+23,23.6107,,,Confident,"Hardware,Operation counting",34000000000,34000000000,0,0,0,,,llama-1,exact_all_models,1,1
+Llama 2-7B,Llama 2-7B,Meta AI,United States of America,2023-07-18,2023,2023.5425,83.93,72.11,94.1,6.6845,Open weights,1,1,8.4e+22,22.9243,,,Confident,"Hardware,Operation counting",7000000000,7000000000,0,0,0,,,llama-1,exact_all_models,1,1
+Stable Beluga 2,Stable Beluga 2,Stability AI,United Kingdom,2023-07-20,2023,2023.5479,109.7,102.7,116.19,4.1007,Open weights,1,0,,,,,Likely,,70000000000,,0,0,0,,Llama 2-70B,stability ai_other,unmatched,,
+Claude Instant,Claude Instant,Anthropic,United States of America,2023-08-09,2023,2023.6027,114.22,107.76,120.06,3.7389,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,anthropic_other,unmatched,,
+Falcon-180B,Falcon-180B,Technology Innovation Institute,United Arab Emirates,2023-09-06,2023,2023.6795,107.25,98.87,114.78,4.8363,Open weights,1,1,3.76e+24,24.5752,24.5752,24.5752,Confident,"Reported,Operation counting",180000000000,180000000000,0,0,0,,,falcon,exact_all_models,1,1
+Baichuan2-13B,Baichuan2-13B,Baichuan,China,2023-09-06,2023,2023.6795,92.38,81.88,101.33,5.9124,Open weights,1,1,2.03e+23,23.3075,,,Confident,Operation counting,13000000000,,0,0,0,,,baichuan_other,exact_all_models,1,1
+Phi-1.5,Phi-1.5,Microsoft,United States of America,2023-09-11,2023,2023.6932,69.41,52.31,84.04,9.6452,Open weights,1,1,1.17e+21,21.0682,,,Confident,"Operation counting,Hardware",1300000000,,0,0,0,,,phi,exact_all_models,1,1
+internlm-20b,internlm-20b,Unknown,,2023-09-18,2023,2023.7123,99.42,90.06,107.5,5.3014,Other,0,0,,,,,,,,,0,0,0,,,internlm,unmatched,,
+Baichuan 2-7B,Baichuan 2-7B,Baichuan,China,2023-09-20,2023,2023.7178,84.29,71.77,94.73,6.9793,Open weights,1,1,1.092e+23,23.0382,,,Confident,Operation counting,7000000000,,0,0,0,,,baichuan_other,exact_all_models,1,1
+Qwen-14B,Qwen-14B,Alibaba,China,2023-09-24,2023,2023.7288,102.18,93.71,109.75,4.8758,Open weights,1,1,2.5e+23,23.3979,,,Confident,Operation counting,14000000000,,0,0,0,,,qwen-1,exact_all_models,1,2
+Mistral 7B v0.1,Mistral 7B v0.1,Mistral AI,France,2023-09-27,2023,2023.737,103.11,95.78,109.72,4.2375,Open weights,1,0,,,,,,,,,0,0,0,,,mistral,unmatched,,
+Qwen-7B,Qwen-7B,Alibaba,China,2023-09-28,2023,2023.7397,89.69,79.06,98.85,6.0157,Open weights,1,1,1.01e+23,23.0043,,,Confident,Operation counting,7000000000,,0,0,0,,,alibaba_other,exact_all_models,1,1
+DeepSeek Coder 33B,DeepSeek Coder 33B,"DeepSeek,Peking University",China,2023-11-02,2023,2023.8356,77.26,62.19,89.98,8.4476,Open weights,1,1,3.96e+23,23.5977,,,Likely,Operation counting,33000000000,,0,1,0,,,deepseek-llm,exact_all_models,1,1
+DeepSeek Coder 6.7B,DeepSeek Coder 6.7B,"DeepSeek,Peking University",China,2023-11-02,2023,2023.8356,68.56,50.56,83.18,9.9158,Open weights,1,1,8.04e+22,22.9053,,,Likely,Operation counting,6700000000,,0,1,0,,,deepseek-llm,exact_all_models,1,1
+GPT-3.5 Turbo (Nov 2023),GPT-3.5 Turbo (Nov 2023),OpenAI,United States of America,2023-11-06,2023,2023.8466,112.73,107.65,117.21,2.906,Closed weights,0,0,,,,,,,,,0,0,0,,,gpt-3,unmatched,,
+Yi 6B,Yi 6B,01.AI,China,2023-11-22,2023,2023.8904,94.81,84.69,103.46,5.7057,Open weights,1,1,1.26e+23,23.1004,,,Confident,Operation counting,6000000000,,0,0,0,,,01.ai_other,exact_all_models,1,1
+Qwen-1_8B,Qwen-1_8B,Unknown,,2023-11-30,2023,2023.9123,60.86,42.56,76.01,10.1681,Other,0,0,,,,,,,,,0,0,0,,,qwen-1,unmatched,,
+Mixtral 8x7B,Mixtral 8x7B,Mistral AI,France,2023-12-11,2023,2023.9425,113.35,108.5,117.74,2.8088,Open weights,1,1,7.74e+23,23.8887,,,Speculative,Operation counting,46700000000,12900000000,1,0,0,,,mistral,exact_all_models,1,1
+Phi-2,Phi-2,Microsoft,United States of America,2023-12-12,2023,2023.9452,96.66,87.34,104.35,5.1707,Open weights,1,1,2.27e+22,22.356,,,Confident,"Operation counting,Hardware",2700000000,,0,0,0,,,phi,exact_all_models,1,1
+GPT-4 Turbo (Nov 2023),GPT-4 Turbo (Nov 2023),OpenAI,United States of America,2024-01-25,2024,2024.0656,124.8,121.62,127.83,1.8877,Closed weights,0,0,,,,,Unknown,Benchmarks,,,0,0,0,,,gpt-4,unmatched,,
+GPT-3.5 Turbo (Jan 2024),GPT-3.5 Turbo (Jan 2024),OpenAI,United States of America,2024-01-25,2024,2024.0656,112.97,108.21,117.22,2.7388,Closed weights,0,0,,,,,,,,,0,0,0,,,gpt-3,unmatched,,
+StarCoder 2 15B,StarCoder 2 15B,"Hugging Face,ServiceNow,Nvidia,BigCode",United States of America,2024-02-20,2024,2024.1366,96.56,85.52,106.29,6.3136,Open weights,1,1,3.87e+23,23.5877,,,Confident,Reported,15000000000,,0,1,0,,,"hugging face,ser_other",exact_all_models,1,1
+StarCoder 2 7B,StarCoder 2 7B,"Hugging Face,ServiceNow,Nvidia,BigCode",United States of America,2024-02-20,2024,2024.1366,73.45,57.02,87.22,9.1801,Open weights,1,1,1.55e+23,23.1903,,,Confident,Reported,7000000000,,0,1,0,,,"hugging face,ser_other",exact_all_models,1,1
+Gemma 7B,Gemma 7B,Google DeepMind,United States of America,2024-02-21,2024,2024.1393,103.5,96.35,110.04,4.1615,Open weights,1,1,3.07e+23,23.4871,,,Confident,"Operation counting,Hardware",8538074112,,0,0,0,,,gemma,exact_all_models,1,1
+Gemma 2B,Gemma 2B,Google DeepMind,United States of America,2024-02-21,2024,2024.1393,76.6,62.95,88.15,7.6603,Open weights,1,1,4.5115822e+22,22.6543,,,Confident,Operation counting,2506434560,,0,0,0,,,gemma,exact_all_models,1,1
+StarCoder 2 3B,StarCoder 2 3B,"Hugging Face,ServiceNow,Nvidia,BigCode",United States of America,2024-02-22,2024,2024.1421,67.56,49.2,82.28,10.0556,Open weights,1,1,5.94e+22,22.7738,,,Confident,Reported,3000000000,,0,1,0,,,"hugging face,ser_other",exact_all_models,1,1
+Mistral Large,Mistral Large,Mistral AI,France,2024-02-26,2024,2024.153,120.01,116.04,123.58,2.292,Closed weights,0,0,,,,,Speculative,Cost,,,0,0,0,,,mistral,unmatched,,
+Nemotron-4 15B,Nemotron-4 15B,Nvidia,United States of America,2024-02-26,2024,2024.153,99.63,90.63,107.45,5.1129,Closed weights,0,1,7.5005116e+23,23.8751,,,Confident,"Operation counting,Hardware",15000000000,,0,0,0,,,nemotron,exact_all_models,1,1
+Claude 3 Opus,Claude 3 Opus,Anthropic,United States of America,2024-02-29,2024,2024.1612,125.6,122.73,128.19,1.6597,Closed weights,0,0,,,,,Speculative,Benchmarks,,,0,0,0,,,claude-3,unmatched,,
+Claude 3 Sonnet,Claude 3 Sonnet,Anthropic,United States of America,2024-02-29,2024,2024.1612,119.73,115.85,123.26,2.2525,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-3,unmatched,,
+Yi-9B,Yi-9B,Unknown,,2024-03-01,2024,2024.1639,102.48,91.31,112.19,6.3471,Other,0,0,,,,,,,,,0,0,0,,,yi,unmatched,,
+Claude 3 Haiku,Claude 3 Haiku,Anthropic,United States of America,2024-03-07,2024,2024.1803,117.86,113.77,121.55,2.365,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-3,unmatched,,
+GPT-4 Turbo (Apr 2024),GPT-4 Turbo (Apr 2024),OpenAI,United States of America,2024-04-09,2024,2024.2705,125.91,122.95,128.7,1.7479,Closed weights,0,0,,,,,Unknown,Benchmarks,,,0,0,0,,GPT-4 Turbo (Nov 2023),gpt-4,unmatched,,
+CodeQwen1.5-7B,CodeQwen1.5-7B,Unknown,,2024-04-15,2024,2024.2869,75.91,60.2,88.86,8.712,Other,0,0,,,,,,,,,0,0,0,,,qwen-1,unmatched,,
+Mixtral 8x22B,Mixtral 8x22B,Mistral AI,France,2024-04-17,2024,2024.2923,118.79,114.4,122.52,2.4683,Open weights,1,1,2.34e+24,24.3692,,,Speculative,Operation counting,141000000000,39000000000,1,0,0,,,mistral,exact_all_models,1,1
+Llama 3-70B,Llama 3-70B,Meta AI,United States of America,2024-04-18,2024,2024.2951,121.4,117.61,124.69,2.1522,Open weights,1,1,7.861e+24,24.8955,,24.9912,Confident,"Operation counting,Hardware",70000000000,70000000000,0,0,0,,,llama-1,exact_all_models,1,2
+Llama 3-8B,Llama 3-8B,Meta AI,United States of America,2024-04-18,2024,2024.2951,109.27,103.99,113.89,3.0094,Open weights,1,1,7.2e+23,23.8573,,,Confident,Operation counting,8000000000,8000000000,0,0,0,,,llama-1,exact_all_models,1,1
+phi-3-small 7.4B,phi-3-small 7.4B,Microsoft,United States of America,2024-04-23,2024,2024.3087,116.38,110.57,121.87,3.435,Open weights,1,1,2.1312e+23,23.3286,,,Confident,Operation counting,7400000000,,0,0,0,,,phi,exact_all_models,1,1
+phi-3-medium 14B,phi-3-medium 14B,Microsoft,United States of America,2024-04-23,2024,2024.3087,114.26,109.6,118.52,2.7115,Open weights,1,1,4.032e+23,23.6055,,,Likely,Operation counting,14000000000,,0,0,0,,,phi,exact_all_models,1,1
+phi-3-mini 3.8B,phi-3-mini 3.8B,Microsoft,United States of America,2024-04-23,2024,2024.3087,110.75,104.58,116.45,3.6082,Open weights,1,1,7.524e+22,22.8764,,,Confident,"Hardware,Operation counting",3800000000,3800000000,0,0,0,,,phi,exact_all_models,1,1
+"DeepSeek-V2 (MoE-236B, May 2024)","DeepSeek-V2 (MoE-236B, May 2024)",DeepSeek,China,2024-05-07,2024,2024.347,120.8,114.31,127.31,3.9517,Open weights,1,1,1.02e+24,24.0086,,,Metadata,,,,1,0,0,,,deepseek-v2,model_metadata_group,1,1
+Falcon 2 11B,Falcon 2 11B,Technology Innovation Institute,United Arab Emirates,2024-05-09,2024,2024.3525,99.73,89.19,109.02,6.0279,Open weights,1,1,3.6e+23,23.5563,,,Confident,Operation counting,11000000000,,0,0,0,,,falcon,exact_all_models,1,1
+GPT-4o (May 2024),GPT-4o (May 2024),OpenAI,United States of America,2024-05-13,2024,2024.3634,128.11,125.42,130.67,1.5959,Closed weights,0,0,,,,,,,,,0,0,0,,,gpt-4,unmatched,,
+Gemini 1.5 Pro (May 2024),Gemini 1.5 Pro (May 2024),Google DeepMind,United States of America,2024-05-14,2024,2024.3661,125.46,122.26,128.38,1.8603,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-4,unmatched,,
+Gemini 1.5 Flash (May 2024),Gemini 1.5 Flash (May 2024),Google DeepMind,United States of America,2024-05-23,2024,2024.3907,120.69,116.8,124.14,2.2312,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-4,unmatched,,
+Qwen2-72B,Qwen2-72B,Alibaba,China,2024-06-07,2024,2024.4317,122.41,118.79,125.59,2.0671,Open weights,1,1,3.02e+24,24.48,,24.699,Confident,Operation counting,72710000000,72710000000,0,0,0,,,qwen-2,exact_all_models,1,1
+DeepSeek-Coder-V2-Lite-Base,DeepSeek-Coder-V2-Lite-Base,Unknown,,2024-06-13,2024,2024.4481,99.88,89.94,108.77,5.7239,Other,0,0,,,,,,,,,0,1,0,,,deepseek-llm,unmatched,,
+Claude 3.5 Sonnet,Claude 3.5 Sonnet,Anthropic,United States of America,2024-06-20,2024,2024.4672,130,,,,Closed weights,0,1,2.700000000000001e+25,25.4314,,,Speculative,Cost,,,0,0,0,,,claude-5,exact_all_models,1,1
+Gemma 2 27B,Gemma 2 27B,Google DeepMind,United States of America,2024-06-24,2024,2024.4781,118.73,114.6,122.35,2.3558,Open weights,1,1,2.106e+24,24.3235,,,Confident,Operation counting,27000000000,,0,0,0,,,gemma,exact_all_models,1,1
+Gemma 2 9B,Gemma 2 9B,Google DeepMind,United States of America,2024-06-24,2024,2024.4781,112.51,107.22,117.38,3.0884,Open weights,1,1,4.32e+23,23.6355,,,Confident,Operation counting,9000000000,,0,0,0,,,gemma,exact_all_models,1,1
+GPT-4o mini,GPT-4o mini,OpenAI,United States of America,2024-07-18,2024,2024.5437,123.89,120.84,126.67,1.7722,Closed weights,0,0,,,,25.3118,Speculative,Benchmarks,,,0,0,0,,,gpt-4,unmatched,,
+Mistral NeMo,Mistral NeMo,Mistral AI,France,2024-07-18,2024,2024.5437,114.01,109.14,118.59,2.8726,Open weights,1,0,,,,,Confident,,12000000000,,0,0,0,,,mistral,unmatched,,
+Llama 3.1-405B,Llama 3.1-405B,Meta AI,United States of America,2024-07-23,2024,2024.5574,127.92,125.11,130.54,1.6506,Open weights,1,1,3.8e+25,25.5798,,,Confident,"Reported,Operation counting",405000000000,405000000000,0,0,0,9.4e+22,,llama-1,exact_all_models,1,1
+Llama 3.1-70B,Llama 3.1-70B,Meta AI,United States of America,2024-07-23,2024,2024.5574,124.72,121.5,127.66,1.8725,Open weights,1,1,7.929e+24,24.8992,,25.0969,Confident,"Hardware,Operation counting",70000000000,70000000000,0,0,0,,,llama-1,exact_all_models,0,2
+Llama 3.1-8B,Llama 3.1-8B,Meta AI,United States of America,2024-07-23,2024,2024.5574,110.97,105.44,115.87,3.1705,Open weights,1,1,1.224e+24,24.0878,,,Likely,"Hardware,Operation counting",8000000000,,0,0,0,,,llama-1,exact_all_models,1,1
+Mistral Large 2 (Jul 2024),Mistral Large 2 (Jul 2024),Mistral AI,France,2024-07-24,2024,2024.5601,126.48,123.29,129.39,1.8543,Open weights,1,0,,,,,,,,,0,0,0,,,mistral,unmatched,,
+GPT-4o (Aug 2024),GPT-4o (Aug 2024),OpenAI,United States of America,2024-08-06,2024,2024.5956,127.18,124.31,129.86,1.6871,Closed weights,0,0,,,,,Speculative,Benchmarks,,,0,0,0,,GPT-4o,gpt-4,unmatched,,
+o1-mini,o1-mini,OpenAI,United States of America,2024-09-12,2024,2024.6967,135.27,133.09,137.34,1.2919,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+o1-preview,o1-preview,OpenAI,United States of America,2024-09-12,2024,2024.6967,133.55,131.13,135.83,1.4287,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+Qwen2.5-Coder-32B,Qwen2.5-Coder-32B,Alibaba,China,2024-09-18,2024,2024.7131,118.73,110.48,127.03,5.0308,Open weights,1,1,1.0725e+24,24.0304,,,Confident,Operation counting,32500000000,,0,1,0,,,qwen-2.5,normalized_all_models,1,1
+Qwen2.5-Coder-14B,Qwen2.5-Coder-14B,Unknown,,2024-09-18,2024,2024.7131,113.89,105.01,122.34,5.2679,Other,0,0,,,,,,,,,0,1,0,,,qwen-2.5,unmatched,,
+Qwen2.5-Coder (7B),Qwen2.5-Coder (7B),Alibaba,China,2024-09-18,2024,2024.7131,107.74,98.65,115.94,5.2558,Open weights,1,1,2.5113e+23,23.3999,,,Confident,Operation counting,7610000000,,0,1,0,,,qwen-2.5,exact_all_models,0,2
+Qwen2.5-Coder-3B,Qwen2.5-Coder-3B,Unknown,,2024-09-18,2024,2024.7131,97.37,83.78,109.11,7.6998,Other,0,0,,,,,,,,,0,1,0,,,qwen-2.5,unmatched,,
+Qwen2.5-Coder (1.5B),Qwen2.5-Coder (1.5B),Alibaba,China,2024-09-18,2024,2024.7131,89.73,77.04,100.42,7.107,Open weights,1,1,5.082e+22,22.706,,,Confident,Operation counting,1540000000,,0,1,0,,,qwen-2.5,exact_all_models,1,1
+Qwen2.5-Coder-0.5B,Qwen2.5-Coder-0.5B,Unknown,,2024-09-18,2024,2024.7131,69.11,50.27,84.06,10.2714,Other,0,0,,,,,,,,,0,1,0,,,qwen-2.5,unmatched,,
+Qwen2.5-72B,Qwen2.5-72B,Alibaba,China,2024-09-19,2024,2024.7158,127.22,124.38,129.87,1.6688,Open weights,1,1,7.8e+24,24.8921,,24.8921,Confident,Operation counting,72700000000,72700000000,0,0,0,,,qwen-2.5,exact_all_models,1,1
+Gemini 1.5 Pro (Sept 2024),Gemini 1.5 Pro (Sept 2024),Google DeepMind,United States of America,2024-09-24,2024,2024.7295,130.48,127.83,132.94,1.5533,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-4,unmatched,,
+Gemini 1.5 Flash (Sep 2024),Gemini 1.5 Flash (Sep 2024),Google DeepMind,United States of America,2024-09-24,2024,2024.7295,127.04,124.04,129.8,1.7509,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-4,unmatched,,
+Llama 3.2 90B,Llama 3.2 90B,Meta AI,United States of America,2024-09-24,2024,2024.7295,122.95,119.29,126.23,2.1096,Open weights,1,0,,,,,Confident,Hardware,88600000000,,0,0,0,,Llama 3.1-70B,llama-1,unmatched,,
+Claude 3.5 Sonnet (October 2024),Claude 3.5 Sonnet (October 2024),Anthropic,United States of America,2024-10-22,2024,2024.806,133.28,131.07,135.41,1.3193,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+Claude 3.5 Haiku,Claude 3.5 Haiku,Anthropic,United States of America,2024-10-22,2024,2024.806,124.79,121.71,127.62,1.7965,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+GPT-4o (Nov 2024),GPT-4o (Nov 2024),OpenAI,United States of America,2024-11-20,2024,2024.8852,128.75,126,131.21,1.5837,Closed weights,0,0,,,,,Speculative,Benchmarks,,,0,0,0,,GPT-4o (Aug 2024),gpt-4,unmatched,,
+INTELLECT-1,INTELLECT-1,"Prime Intellect,Hugging Face,Arcee AI",United States of America,2024-11-29,2024,2024.9098,84.1,71.53,94.56,7.0006,Other,0,1,6.000001e+22,22.7782,,,Confident,Operation counting,10000000000,,0,0,0,,,"prime intellect,_other",exact_all_models,1,1
+Llama 3.3 70B,Llama 3.3 70B,Meta AI,United States of America,2024-12-06,2024,2024.929,126.2,123.27,128.85,1.6962,Open weights,1,1,6.8649768e+24,24.8366,,24.8739,Confident,"Operation counting,Hardware",70000000000,70000000000,0,0,0,,,llama-1,exact_all_models,1,1
+Grok-2 (Dec 2024),Grok-2 (Dec 2024),xAI,United States of America,2024-12-12,2024,2024.9454,129.74,127.05,132.31,1.5989,Closed weights,0,1,2.96e+25,25.4713,,,Metadata,,,,0,0,0,,,grok,model_metadata_group,1,1
+Phi-4,Phi-4,Microsoft Research,United States of America,2024-12-12,2024,2024.9454,129.29,126.27,132.05,1.757,Open weights,1,1,9.3202015e+23,23.9694,,,Confident,"Operation counting,Hardware",14000000000,14000000000,0,0,0,,,phi,exact_all_models,1,1
+o1,o1,OpenAI,United States of America,2024-12-17,2024,2024.959,141.17,139.55,142.74,0.9697,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+DeepSeek-V3,DeepSeek-V3,DeepSeek,China,2024-12-26,2024,2024.9836,131.64,129.14,134.03,1.4865,Open weights,1,1,3.3e+24,24.5185,,24.8804,Confident,"Operation counting,Hardware",671000000000,37000000000,1,0,0,,,deepseek-v3,exact_all_models,1,4
+DeepSeek-R1,DeepSeek-R1,DeepSeek,China,2025-01-20,2025,2025.0521,138.57,136.65,140.38,1.1338,Open weights,1,1,3.3e+24,24.5185,,,Confident,Operation counting,671000000000,37000000000,1,0,1,,DeepSeek-V3,deepseek-r1,exact_all_models,0,4
+Gemini 2.0 Flash Thinking (Jan 2025),Gemini 2.0 Flash Thinking (Jan 2025),"Google DeepMind,Google",United States of America,2025-01-21,2025,2025.0548,133.68,130.77,136.3,1.681,Closed weights,0,0,,,,,,,,,0,0,1,,,gemini-2,unmatched,,
+Qwen2.5-Max,Qwen2.5-Max,Alibaba,China,2025-01-25,2025,2025.0658,131.16,128.53,133.63,1.5503,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,qwen-2.5,unmatched,,
+o3-mini,o3-mini,OpenAI,United States of America,2025-01-31,2025,2025.0822,140.69,138.99,142.28,1.0001,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+Gemini 2.0 Pro,Gemini 2.0 Pro,Google DeepMind,United States of America,2025-02-05,2025,2025.0959,135.41,132.78,137.96,1.5746,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-2,unmatched,,
+Gemini 2.0 Flash (Feb 2025),Gemini 2.0 Flash (Feb 2025),"Google DeepMind,Google",United States of America,2025-02-05,2025,2025.0959,134.02,131.73,136.14,1.3405,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-2,unmatched,,
+Claude 3.7 Sonnet,Claude 3.7 Sonnet,Anthropic,United States of America,2025-02-24,2025,2025.1479,140.99,139.4,142.56,0.9606,Closed weights,0,1,3.35e+25,25.525,25,26,Likely,,,,0,0,0,,,claude-3,exact_all_models,1,1
+GPT-4.5,GPT-4.5,OpenAI,United States of America,2025-02-27,2025,2025.1562,136.4,134.41,138.42,1.219,Closed weights,0,1,3.8e+26,26.5798,,,Likely,Benchmarks,,,0,0,0,,,gpt-4,exact_all_models,1,1
+QwQ-32B,QwQ-32B,Alibaba,China,2025-03-05,2025,2025.1726,136.52,133.84,139.08,1.5928,Open weights,1,1,3.51e+24,24.5453,,,Speculative,,32500000000,32500000000,0,0,1,,Qwen2.5-Coder (32B),qwq,exact_all_models,1,1
+Gemma 3 27B,Gemma 3 27B,Google DeepMind,United States of America,2025-03-12,2025,2025.1918,127.61,124.65,130.4,1.7479,Open weights,1,1,2.268e+24,24.3556,,,Confident,Operation counting,27000000000,,0,0,0,,SigLIP 400M,gemma,exact_all_models,1,1
+DeepSeek-V3 (Mar 2025),DeepSeek-V3 (Mar 2025),DeepSeek,China,2025-03-24,2025,2025.2247,135.27,133.11,137.3,1.2737,Open weights,1,1,3.3e+24,24.5185,,24.8804,Confident,"Operation counting,Hardware",671000000000,37000000000,1,0,0,,,deepseek-v3,exact_all_models,0,4
+Gemini 2.5 Pro (Mar 2025),Gemini 2.5 Pro (Mar 2025),Google DeepMind,United States of America,2025-03-31,2025,2025.2438,143.95,141.97,145.9,1.1946,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-2,unmatched,,
+Llama 4 Scout,Llama 4 Scout,Meta AI,United States of America,2025-04-05,2025,2025.2575,127.71,125.02,130.21,1.5776,Open weights,1,1,4.08e+24,24.6107,,,Likely,,109000000000,17000000000,1,0,0,,,llama-1,exact_all_models,1,1
+Llama 4 Maverick,Llama 4 Maverick,Meta AI,United States of America,2025-04-06,2025,2025.2603,132.2,129.79,134.37,1.3922,Open weights,1,1,2.244000000001e+24,24.351,,,Likely,,400000000000,400000000000,1,0,0,,,llama-1,exact_all_models,1,1
+Grok 3,Grok 3,xAI,United States of America,2025-04-09,2025,2025.2685,137.52,135.64,139.29,1.1095,Closed weights,0,1,3.5e+26,26.5441,26.3222,27.0531,Likely,"Hardware,Comparison with other models",3000000000000,,0,0,0,,,grok,exact_all_models,1,1
+GPT-4.1,GPT-4.1,OpenAI,United States of America,2025-04-14,2025,2025.2822,136.11,134.23,137.93,1.1247,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-4,unmatched,,
+GPT-4.1 mini,GPT-4.1 mini,OpenAI,United States of America,2025-04-14,2025,2025.2822,134.26,132.14,136.19,1.2311,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-4,unmatched,,
+GPT-4.1 nano,GPT-4.1 nano,OpenAI,United States of America,2025-04-14,2025,2025.2822,126.85,124.01,129.51,1.6719,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-4,unmatched,,
+o3,o3,OpenAI,United States of America,2025-04-16,2025,2025.2877,147.03,145.53,148.52,0.9089,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+o4-mini,o4-mini,OpenAI,United States of America,2025-04-16,2025,2025.2877,145.24,143.74,146.68,0.8937,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+Gemini 2.5 Flash (Apr 2025),Gemini 2.5 Flash (Apr 2025),Google DeepMind,United States of America,2025-04-17,2025,2025.2904,140.7,138.39,142.88,1.3649,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-2,unmatched,,
+Qwen3-235B-A22B,Qwen3-235B-A22B,Alibaba,China,2025-04-28,2025,2025.3205,138.38,136.08,140.63,1.3831,Open weights,1,1,4.752e+24,24.6769,,,Likely,Operation counting,235000000000,22000000000,1,0,0,,,qwen-3,exact_all_models,1,3
+Qwen3-8B,Qwen3-8B,Alibaba,China,2025-04-28,2025,2025.3205,132.2,129.17,135.04,1.7844,Open weights,1,1,1.7712e+24,24.2483,,,Confident,Operation counting,8200000000,8200000000,0,0,0,,,qwen-3,exact_all_models,1,1
+Qwen3-32B,Qwen3-32B,Alibaba,China,2025-04-29,2025,2025.3233,136.87,134.39,139.25,1.4773,Open weights,1,1,7.0848e+24,24.8503,,,Confident,Operation counting,32800000000,32800000000,0,0,0,,,qwen-3,exact_all_models,1,1
+Qwen3-14B,Qwen3-14B,Alibaba,China,2025-04-29,2025,2025.3233,136.13,133.45,138.7,1.5959,Open weights,1,1,3.1968e+24,24.5047,,,Confident,Operation counting,14800000000,14800000000,0,0,0,,,qwen-3,exact_all_models,1,1
+Qwen3-30B-A3B,Qwen3-30B-A3B,Alibaba,China,2025-04-29,2025,2025.3233,134.26,131.46,136.85,1.6384,Open weights,1,1,6.48e+23,23.8116,,,Likely,Operation counting,30000000000,3000000000,1,0,0,,,qwen-3,exact_all_models,1,3
+Gemini 2.5 Pro (May 2025),Gemini 2.5 Pro (May 2025),Google DeepMind,United States of America,2025-05-06,2025,2025.3425,140.6,138.32,142.9,1.3922,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-2,unmatched,,
+Mistral Medium 3,Mistral Medium 3,Mistral AI,France,2025-05-07,2025,2025.3452,132.83,130.25,135.28,1.529,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,mistral,unmatched,,
+Gemini 2.5 Flash (May 2025),Gemini 2.5 Flash (May 2025),Google DeepMind,United States of America,2025-05-20,2025,2025.3808,141.51,139.3,143.51,1.2797,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-2,unmatched,,
+Claude Opus 4,Claude Opus 4,Anthropic,United States of America,2025-05-22,2025,2025.3863,142.76,141.15,144.36,0.9758,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-4,unmatched,,
+Claude Sonnet 4,Claude Sonnet 4,Anthropic,United States of America,2025-05-22,2025,2025.3863,141.82,140.25,143.28,0.9211,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-4,unmatched,,
+DeepSeek-R1 (May 2025),DeepSeek-R1 (May 2025),DeepSeek,China,2025-05-28,2025,2025.4027,140.68,138.91,142.43,1.07,Open weights,1,1,3.3e+24,24.5185,,,Confident,Operation counting,671000000000,37000000000,1,0,1,,DeepSeek-V3,deepseek-r1,exact_all_models,0,4
+Gemini 2.5 Pro (Jun 2025),Gemini 2.5 Pro (Jun 2025),Google DeepMind,United States of America,2025-06-05,2025,2025.4247,144.86,143.45,146.23,0.8451,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-2,unmatched,,
+o3-pro,o3-pro,OpenAI,United States of America,2025-06-10,2025,2025.4384,147.43,145.58,149.35,1.146,Closed weights,0,0,,,,,Unknown,,,,0,0,1,,,o-series,unmatched,,
+Gemini 2.5 Flash (Jun 2025),Gemini 2.5 Flash (Jun 2025),Google DeepMind,United States of America,2025-06-17,2025,2025.4575,140.78,138.39,143.03,1.4105,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-2,unmatched,,
+Gemini 2.5 Flash-Lite (Jun 2025),Gemini 2.5 Flash-Lite (Jun 2025),Google DeepMind,United States of America,2025-06-17,2025,2025.4575,133.02,129.14,136.62,2.2738,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-2,unmatched,,
+Grok-3 mini,Grok-3 mini,xAI,United States of America,2025-06-24,2025,2025.4767,139.89,138.04,141.63,1.0913,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,grok,unmatched,,
+Grok 4,Grok 4,xAI,United States of America,2025-07-09,2025,2025.5178,146.89,145.46,148.34,0.8755,Closed weights,0,1,5.0000000000001e+26,26.699,,,Speculative,Comparison with other models,3000000000000,,0,0,0,,,grok,exact_all_models,1,1
+Kimi K2 (Jul 2025),Kimi K2 (Jul 2025),Moonshot,China,2025-07-12,2025,2025.526,141.2,138.2,143.91,1.7357,Open weights,1,1,2.976e+24,24.4736,,,Metadata,,,,1,0,0,,,kimi,model_metadata_group,1,1
+Qwen3-235B-A22B-Thinking (Jul 2025),Qwen3-235B-A22B-Thinking (Jul 2025),Alibaba,China,2025-07-25,2025,2025.5616,143.27,141.37,145.13,1.143,Open weights,1,1,4.752e+24,24.6769,,,Likely,Operation counting,235000000000,22000000000,1,0,1,,,qwen-3,exact_all_models,0,3
+Qwen3-235B-A22B-Instruct (Jul 2025),Qwen3-235B-A22B-Instruct (Jul 2025),Alibaba,China,2025-07-25,2025,2025.5616,137.96,135.81,140.11,1.3071,Open weights,1,1,4.752e+24,24.6769,,,Metadata,,,,1,0,0,,,qwen-3,model_metadata_group,0,3
+Qwen3-30B-A3B-Instruct (Jul 2025),Qwen3-30B-A3B-Instruct (Jul 2025),Alibaba,China,2025-07-29,2025,2025.5726,134.89,132.07,137.57,1.6719,Open weights,1,1,6.48e+23,23.8116,,,Metadata,,,,1,0,0,,,qwen-3,model_metadata_group,0,3
+Qwen3-30B-A3B-Thinking (Jul 2025),Qwen3-30B-A3B-Thinking (Jul 2025),Alibaba,China,2025-07-30,2025,2025.5753,138.37,135.84,140.79,1.5047,Open weights,1,1,6.48e+23,23.8116,,,Metadata,,,,1,0,1,,,qwen-3,model_metadata_group,0,3
+Claude Opus 4.1,Claude Opus 4.1,Anthropic,United States of America,2025-08-05,2025,2025.5918,144.7,142.97,146.44,1.0548,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-4,unmatched,,
+gpt-oss-120b,gpt-oss-120b,OpenAI,United States of America,2025-08-05,2025,2025.5918,140.26,138.37,142.1,1.1338,Open weights,1,1,4.94e+24,24.6937,,,Confident,Hardware,116830000000,5100000000,1,0,0,,,openai_other,exact_all_models,1,1
+gpt-oss-20b,gpt-oss-20b,OpenAI,United States of America,2025-08-05,2025,2025.5918,134.97,132.48,137.29,1.4621,Open weights,1,1,5.49e+23,23.7396,,,Confident,Hardware,20910000000,3600000000,1,0,0,,,openai_other,exact_all_models,1,1
+GPT-5,GPT-5,OpenAI,United States of America,2025-08-07,2025,2025.5973,150,,,,Closed weights,0,1,6.6e+25,25.8195,,,Speculative,,,,0,0,0,,,gpt-5,exact_all_models,1,1
+GPT-5 mini,GPT-5 mini,OpenAI,United States of America,2025-08-07,2025,2025.5973,146.04,144.48,147.6,0.9484,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5 nano,GPT-5 nano,OpenAI,United States of America,2025-08-07,2025,2025.5973,139.17,137.2,140.99,1.1521,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+DeepSeek-V3.1,DeepSeek-V3.1,DeepSeek,China,2025-08-21,2025,2025.6356,140.83,137.64,144.07,1.9546,Open weights,1,1,3.594058e+24,24.5556,,,Confident,Operation counting,671000000000,37000000000,1,0,0,,DeepSeek-V3,deepseek-v3,exact_all_models,1,1
+Grok 4 Fast,Grok 4 Fast,xAI,United States of America,2025-09-19,2025,2025.7151,144.28,142.18,146.33,1.2615,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,grok,unmatched,,
+Qwen3-Max,Qwen3-Max,Alibaba,China,2025-09-24,2025,2025.7288,142.47,140.55,144.46,1.1886,Closed weights,0,1,1.512e+25,25.1796,,,Speculative,Operation counting,1000000000000,,0,0,0,,,qwen-3,exact_all_models,1,1
+Gemini 2.5 Flash (Sep 2025),Gemini 2.5 Flash (Sep 2025),Google DeepMind,United States of America,2025-09-25,2025,2025.7315,141.89,139.14,144.52,1.6354,Closed weights,0,0,,,,,,,,,0,0,0,,,gemini-2,unmatched,,
+Claude Sonnet 4.5,Claude Sonnet 4.5,Anthropic,United States of America,2025-09-29,2025,2025.7425,147.53,146.03,149.04,0.915,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+DeepSeek-V3.2-Exp,DeepSeek-V3.2-Exp,DeepSeek,China,2025-09-29,2025,2025.7425,144.4,142.12,146.79,1.4196,Open weights,1,1,4.18e+24,24.6212,,,Confident,Operation counting,671000000000,37000000000,1,0,0,,DeepSeek-V3.1-Terminus,deepseek-v3,exact_all_models,1,2
+GPT-5 Pro,GPT-5 Pro,OpenAI,United States of America,2025-10-07,2025,2025.7644,151.33,149.46,153.31,1.1703,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+Claude Haiku 4.5,Claude Haiku 4.5,Anthropic,United States of America,2025-10-15,2025,2025.7863,142.68,140.97,144.35,1.0274,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+Kimi K2 Thinking,Kimi K2 Thinking,Moonshot,China,2025-11-06,2025,2025.8466,145.44,143.6,147.27,1.1156,Open weights,1,1,4.2e+24,24.6232,,,Likely,Comparison with other models,1000000000000,32000000000,1,0,1,,Kimi K2,kimi,exact_all_models,1,1
+GPT-5.1,GPT-5.1,OpenAI,United States of America,2025-11-13,2025,2025.8658,150.91,149.39,152.49,0.9423,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+Gemini 3 Pro,Gemini 3 Pro,Google DeepMind,United States of America,2025-11-18,2025,2025.8795,152.99,151.36,154.7,1.0153,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+Claude Opus 4.5,Claude Opus 4.5,Anthropic,United States of America,2025-11-24,2025,2025.8959,151.7,150.16,153.36,0.9727,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+DeepSeek-V3.2,DeepSeek-V3.2,DeepSeek,China,2025-12-01,2025,2025.9151,146.21,144.71,147.69,0.9059,Open weights,1,1,4.2e+24,24.6232,,,Likely,,,,1,0,0,,,deepseek-v3,exact_all_models,0,2
+GPT-5.2 Pro,GPT-5.2 Pro,OpenAI,United States of America,2025-12-11,2025,2025.9425,157.33,155.02,159.87,1.4743,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.2,GPT-5.2,OpenAI,United States of America,2025-12-11,2025,2025.9425,154.46,152.85,156.22,1.0244,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+Gemini 3 Flash,Gemini 3 Flash,Google DeepMind,United States of America,2025-12-17,2025,2025.9589,152.31,150.71,153.95,0.9849,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+Doubao Seed 1.8,Doubao Seed 1.8,ByteDance,China,2025-12-18,2025,2025.9616,145.54,142.57,148.66,1.8512,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,bytedance_other,unmatched,,
+GLM-4.7,GLM-4.7,Z.ai (Zhipu AI),China,2025-12-22,2025,2025.9726,143.37,141.44,145.29,1.1703,Open weights,1,1,4.42e+24,24.6454,,,Likely,,358000000000,32000000000,1,0,0,,GLM-4.5,glm,exact_all_models,1,1
+Kimi K2.5,Kimi K2.5,Moonshot,China,2026-01-27,2026,2026.0712,148.77,147.23,150.39,0.9606,Open weights,1,1,5.8e+24,24.7634,,,Likely,,1040000000000,32000000000,1,0,0,,,kimi,exact_all_models,1,1
+Claude Opus 4.6,Claude Opus 4.6,Anthropic,United States of America,2026-02-05,2026,2026.0959,156.21,154.43,158.1,1.1156,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,claude-4,unmatched,,
+GLM-5,GLM-5,Z.ai (Zhipu AI),China,2026-02-11,2026,2026.1123,146.45,144.81,148.07,0.991,Open weights,1,1,6.84e+24,24.8351,,,Likely,,744000000000,40000000000,1,0,0,,,glm,exact_all_models,1,1
+Qwen3.5 397B-A17B,Qwen3.5 397B-A17B,Alibaba,China,2026-02-13,2026,2026.1178,147.88,145.73,150.03,1.3071,Open weights,1,0,,,,,Likely,,397000000000,17000000000,1,0,0,,,qwen-3,unmatched,,
+Qwen 3.5 Plus (hosted 397B-A17B),Qwen 3.5 Plus (hosted 397B-A17B),Alibaba,China,2026-02-16,2026,2026.126,147.24,145.3,149.16,1.1734,Other,0,0,,,,,Likely,,,,1,0,0,,,qwen-1,unmatched,,
+Claude Sonnet 4.6,Claude Sonnet 4.6,Anthropic,United States of America,2026-02-17,2026,2026.1288,152.74,151.05,154.49,1.0457,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,claude-4,unmatched,,
+Grok 4.20,Grok 4.20,xAI,United States of America,2026-02-17,2026,2026.1288,152.2,150.48,154.04,1.0822,Closed weights,0,0,,,,,Likely,,500000000000,,0,0,0,,,grok,unmatched,,
+Gemini 3.1 Pro,Gemini 3.1 Pro,Google DeepMind,United States of America,2026-02-19,2026,2026.1342,156.11,154.4,157.94,1.0761,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gemini-3,unmatched,,
+Qwen3.5-35B-A3B,Qwen3.5-35B-A3B,Alibaba,China,2026-02-24,2026,2026.1479,143.99,141.57,146.52,1.5047,Open weights,1,0,,,,,Confident,,35000000000,3000000000,1,0,0,,,qwen-3,unmatched,,
+Qwen3.5-9B,Qwen3.5-9B,Alibaba,China,2026-02-24,2026,2026.1479,139.52,137.3,141.69,1.3345,Open weights,1,0,,,,,Confident,,9000000000,9000000000,0,0,0,,,qwen-3,unmatched,,
+Qwen 3.5 Flash (hosted 35B-A3B),Qwen 3.5 Flash (hosted 35B-A3B),Alibaba,China,2026-02-25,2026,2026.1507,143.87,141.97,145.79,1.1612,Other,0,0,,,,,Likely,,35000000000,3000000000,1,0,0,,,qwen-1,unmatched,,
+Gemini 3.1 Flash-Lite,Gemini 3.1 Flash-Lite,Google,United States of America,2026-03-03,2026,2026.1671,145.01,142.9,147.17,1.298,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gemini-3,unmatched,,
+GPT-5.4 Pro,GPT-5.4 Pro,OpenAI,United States of America,2026-03-05,2026,2026.1726,160.19,157.76,162.9,1.5624,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.4,GPT-5.4,OpenAI,United States of America,2026-03-05,2026,2026.1726,157.77,155.93,159.79,1.1734,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.4 Mini,GPT-5.4 Mini,OpenAI,United States of America,2026-03-17,2026,2026.2055,149.36,147.73,151.06,1.0122,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.4 Nano,GPT-5.4 Nano,OpenAI,United States of America,2026-03-17,2026,2026.2055,146.39,144.71,148.1,1.0305,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+Qwen 3.6 Plus,Qwen 3.6 Plus,Alibaba,China,2026-03-31,2026,2026.2438,148.9,146.86,150.91,1.2311,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,qwen-1,unmatched,,
+Gemma 4 31B IT,Gemma 4 31B IT,Google DeepMind,United States of America,2026-04-02,2026,2026.2493,144.09,141.72,146.55,1.4682,Open weights,1,0,,,,,Likely,,31000000000,,0,0,0,,,gemma,unmatched,,
+Gemma 4 26B A4B,Gemma 4 26B A4B,Google DeepMind,United States of America,2026-04-02,2026,2026.2493,141.57,139.15,143.95,1.4591,Open weights,1,0,,,,,Confident,,25200000000,3800000000,1,0,0,,,gemma,unmatched,,
+GLM-5.1,GLM-5.1,Z.ai (Zhipu AI),China,2026-04-07,2026,2026.263,150.63,148.59,152.65,1.2342,Open weights,1,0,,,,,Confident,,754000000000,40000000000,1,0,0,,,glm,unmatched,,
+Muse Spark,Muse Spark,Meta AI,United States of America,2026-04-08,2026,2026.2658,153.05,150.91,155.2,1.3041,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,meta ai_other,unmatched,,
+Qwen 3.6 35B-A3B,Qwen 3.6 35B-A3B,Alibaba,China,2026-04-14,2026,2026.2822,144.11,142.21,145.96,1.1399,Open weights,1,0,,,,,Confident,,35000000000,3000000000,1,0,0,,,qwen-1,unmatched,,
+Claude Opus 4.7,Claude Opus 4.7,Anthropic,United States of America,2026-04-16,2026,2026.2877,157.34,155.5,159.35,1.1703,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,claude-4,unmatched,,
+Grok 4.3 Beta,Grok 4.3 Beta,xAI,United States of America,2026-04-17,2026,2026.2904,149.93,148.04,151.88,1.1673,Closed weights,0,0,,,,,Likely,,500000000000,,0,0,0,,,grok,unmatched,,
+Kimi K2.6,Kimi K2.6,Moonshot,China,2026-04-20,2026,2026.2986,151.72,149.97,153.55,1.0882,Open weights,1,0,,,,,Confident,,1040000000000,32000000000,1,0,0,,Kimi K2.5,kimi,unmatched,,
+Qwen 3.6 Max (Preview),Qwen 3.6 Max (Preview),Alibaba,China,2026-04-20,2026,2026.2986,149.79,147.81,151.91,1.2463,Other,0,0,,,,,,,,,0,0,0,,,qwen-1,unmatched,,
+Qwen3.6 27B,Qwen3.6 27B,Alibaba,China,2026-04-22,2026,2026.3041,146.77,144.64,148.95,1.3101,Open weights,1,0,,,,,Confident,,27000000000,27000000000,0,0,0,,,qwen-3,unmatched,,
+GPT-5.5 Pro,GPT-5.5 Pro,OpenAI,United States of America,2026-04-23,2026,2026.3068,162.69,160.06,165.56,1.6719,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.5,GPT-5.5,OpenAI,United States of America,2026-04-23,2026,2026.3068,160.05,158.01,162.29,1.301,Closed weights,0,0,,,,,Likely,,,,0,0,0,,,gpt-5,unmatched,,
+DeepSeek-V4-Pro,DeepSeek-V4-Pro,DeepSeek,China,2026-04-24,2026,2026.3096,150.15,148.45,152.01,1.0822,Open weights,1,1,9.702e+24,24.9869,,,Likely,,1600000000000,49000000000,1,0,0,,,deepseek-llm,exact_all_models,1,2
+DeepSeek-V4-Flash,DeepSeek-V4-Flash,DeepSeek,China,2026-04-24,2026,2026.3096,146.87,143.51,150.19,2.0306,Open weights,1,1,2.496e+24,24.3972,,,Likely,,284000000000,13000000000,1,0,0,,,deepseek-llm,exact_all_models,1,2
+Qwen 3.6 Flash,Qwen 3.6 Flash,Alibaba,China,2026-04-27,2026,2026.3178,143.79,141.81,145.74,1.1946,Other,0,0,,,,,,,,,0,0,0,,,qwen-1,unmatched,,
+Mistral Medium 3.5,Mistral Medium 3.5,Mistral AI,France,2026-04-28,2026,2026.3205,141.58,138.35,144.71,1.9333,Open weights,1,0,,,,25.3617,Confident,,128000000000,128000000000,0,0,0,,,mistral,unmatched,,
+Gemini 3.5 Flash,Gemini 3.5 Flash,Google DeepMind,United States of America,2026-05-19,2026,2026.3781,155.32,153.49,157.25,1.143,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+Qwen3.7-Max,Qwen3.7-Max,Alibaba,China,2026-05-19,2026,2026.3781,154.39,152.41,156.41,1.2159,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,qwen-3,unmatched,,
+Claude Opus 4.8,Claude Opus 4.8,Anthropic,United States of America,2026-05-28,2026,2026.4027,159.71,157.7,161.98,1.301,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-4,unmatched,,
+MiniMax-M3,MiniMax-M3,MiniMax,China,2026-06-01,2026,2026.4137,147.81,145.76,149.97,1.2797,Open weights,1,0,,,,,Confident,,428000000000,22000000000,1,0,0,,,minimax,unmatched,,
+Qwen3.7-Plus,Qwen3.7-Plus,Alibaba,China,2026-06-02,2026,2026.4164,147.9,145.88,149.93,1.2311,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,qwen-3,unmatched,,
+Nemotron 3 Ultra,Nemotron 3 Ultra,Nvidia,United States of America,2026-06-04,2026,2026.4219,146.97,144.93,149.02,1.2433,Open weights,1,1,6.6e+24,24.8195,,,Likely,,550000000000,55000000000,1,0,0,,,nemotron,exact_all_models,1,1
+Claude Fable 5,Claude Fable 5,Anthropic,United States of America,2026-06-09,2026,2026.4356,163.93,161.53,166.54,1.5229,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+Kimi K2.7 Code,Kimi K2.7 Code,Moonshot,China,2026-06-12,2026,2026.4438,151.11,149.09,153.13,1.2281,Open weights,1,0,,,,,Confident,,1040000000000,32000000000,1,0,0,,Kimi K2.6,kimi,unmatched,,
+GLM-5.2,GLM-5.2,Z.ai (Zhipu AI),China,2026-06-16,2026,2026.4548,153.02,151.34,154.82,1.0578,Open weights,1,0,,,,,Confident,,744000000000,40000000000,1,0,0,,,glm,unmatched,,
+Claude Sonnet 5,Claude Sonnet 5,Anthropic,United States of America,2026-06-30,2026,2026.4932,156.75,154.74,158.91,1.2676,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+Grok 4.5,Grok 4.5,xAI,United States of America,2026-07-08,2026,2026.5151,154.88,153.11,156.83,1.1308,Closed weights,0,0,,,,,Likely,,1500000000000,,0,0,0,,,grok,unmatched,,
+GPT-5.6 Sol,GPT-5.6 Sol,OpenAI,United States of America,2026-07-09,2026,2026.5178,162.79,160.51,165.26,1.4439,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.6 Terra,GPT-5.6 Terra,OpenAI,United States of America,2026-07-09,2026,2026.5178,160.62,158.37,163.06,1.4257,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+GPT-5.6 Luna,GPT-5.6 Luna,OpenAI,United States of America,2026-07-09,2026,2026.5178,156.68,154.87,158.64,1.146,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-5,unmatched,,
+Muse Spark 1.1,Muse Spark 1.1,Meta AI,United States of America,2026-07-09,2026,2026.5178,154.8,152.25,157.55,1.6111,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,meta ai_other,unmatched,,
+Inkling-Small,Inkling-Small,Thinking Machines,United States of America,2026-07-15,2026,2026.5342,150.72,148.98,152.55,1.0852,Open weights,1,0,,,,,Confident,,276000000000,12000000000,1,0,0,,,thinking machine_other,unmatched,,
+Inkling,Inkling,Thinking Machines,United States of America,2026-07-15,2026,2026.5342,148.35,146.75,149.95,0.9727,Open weights,1,1,1.1e+25,25.0414,,,Likely,,975000000000,41000000000,1,0,0,,,thinking machine_other,exact_all_models,1,1
+Kimi K3,Kimi K3,Moonshot,China,2026-07-16,2026,2026.537,158.37,156.41,160.48,1.2372,Open weights,1,1,2.0001e+25,25.3011,,,Speculative,,2800000000000,104000000000,1,0,0,,,kimi,exact_all_models,1,2
+Gemini 3.6 Flash,Gemini 3.6 Flash,Google DeepMind,United States of America,2026-07-21,2026,2026.5507,155.14,153.3,157.1,1.1551,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+Gemini 3.5 Flash-Lite,Gemini 3.5 Flash-Lite,Google DeepMind,United States of America,2026-07-21,2026,2026.5507,145.58,143.99,147.18,0.9697,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+Claude Opus 5,Claude Opus 5,Anthropic,United States of America,2026-07-24,2026,2026.5589,164.41,161.98,167.07,1.5473,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+DeepSeek V4 Flash 0731,DeepSeek V4 Flash 0731,DeepSeek,China,2026-07-31,2026,2026.5781,154.34,152.5,156.33,1.1642,Open weights,1,1,2.496e+24,24.3972,,,Likely,,284000000000,13000000000,1,0,0,,,deepseek-llm,exact_all_models,0,2
+Qwen 3.8 Max,Qwen 3.8 Max,Alibaba,China,2026-08-02,2026,2026.5836,157.45,155.42,159.64,1.2828,Closed weights,0,0,,,,,Confident,,2400000000000,95000000000,1,0,0,,,qwen-1,unmatched,,
+Muse Spark 1.2,Muse Spark 1.2,Meta AI,United States of America,2026-08-05,2026,2026.5918,154.84,152.48,157.32,1.4713,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,meta ai_other,unmatched,,
+Grok 4.6,Grok 4.6,xAI,United States of America,2026-08-12,2026,2026.611,157.63,155.69,159.75,1.2342,Closed weights,0,0,,,,,Confident,,1500000000000,,0,0,0,,,grok,unmatched,,
+Gemini 3.7 Flash,Gemini 3.7 Flash,Google DeepMind,United States of America,2026-08-13,2026,2026.6137,158.21,156.25,160.32,1.2372,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+DeepSeek V4 Pro 0813,DeepSeek V4 Pro 0813,DeepSeek,China,2026-08-13,2026,2026.6137,155.85,154.01,157.81,1.1551,Open weights,1,1,9.702e+24,24.9869,,,Confident,,1600000000000,49000000000,1,0,0,,,deepseek-llm,exact_all_models,0,2
+GLM-5.3,GLM-5.3,Z.ai (Zhipu AI),China,2026-08-14,2026,2026.6164,156.87,154.75,159.11,1.3253,Open weights,1,0,,,,,Confident,,744000000000,40000000000,1,0,0,,GLM-5.2,glm,unmatched,,
+Qwen 3.8 27B,Qwen 3.8 27B,Alibaba,China,2026-08-14,2026,2026.6164,152.56,150.58,154.68,1.2463,Open weights,1,0,,,,,Confident,,27000000000,27000000000,0,0,0,,,qwen-1,unmatched,,
+GLM-5.3-Flash,GLM-5.3-Flash,Z.ai (Zhipu AI),China,2026-08-20,2026,2026.6329,153.58,151.79,155.48,1.1217,Open weights,1,1,3.24e+24,24.5105,,,Likely,,320000000000,18000000000,1,0,0,,,glm,exact_all_models,1,1
+Claude Fable 5.1,Claude Fable 5.1,Anthropic,United States of America,2026-09-01,2026,2026.6658,166.71,164.08,169.58,1.6719,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+Qwen3.8 Max (0902),Qwen3.8 Max (0902),Alibaba,China,2026-09-01,2026,2026.6658,155.84,153.76,158.1,1.3193,Closed weights,0,0,,,,,,,,,0,0,0,,,qwen-3,unmatched,,
+Gemini 3.8 Flash,Gemini 3.8 Flash,Google DeepMind,United States of America,2026-09-02,2026,2026.6685,158.6,156.56,160.85,1.3041,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-3,unmatched,,
+Muse Spark 1.3,Muse Spark 1.3,Meta AI,United States of America,2026-09-02,2026,2026.6685,158.05,156.02,160.26,1.2889,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,meta ai_other,unmatched,,
+GPT-6 Astra,GPT-6 Astra,OpenAI,United States of America,2026-09-03,2026,2026.6712,168.87,166.01,171.94,1.8026,Closed weights,0,1,9.4e+26,26.9731,,,Likely,,,,0,0,0,,,gpt-6,exact_all_models,1,1
+DeepSeek V4.1 Flash,DeepSeek V4.1 Flash,DeepSeek,China,2026-09-09,2026,2026.6877,156.86,155,158.87,1.1764,Open weights,1,1,4.32e+24,24.6355,,,Likely,,552000000000,16000000000,1,0,0,,,deepseek-llm,exact_all_models,1,2
+Grok 4.7,Grok 4.7,xAI,United States of America,2026-09-21,2026,2026.7205,156.21,154.39,158.24,1.1703,Closed weights,0,0,,,,,Likely,,2100000000000,,0,0,0,,,grok,unmatched,,
+Claude Opus 5.5,Claude Opus 5.5,Anthropic,United States of America,2026-09-22,2026,2026.7233,168.27,165.47,171.32,1.7783,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+GPT-6 Sol,GPT-6 Sol,OpenAI,United States of America,2026-09-22,2026,2026.7233,163.54,161.22,166.11,1.4865,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-6,unmatched,,
+GPT-6 Luna,GPT-6 Luna,OpenAI,United States of America,2026-09-22,2026,2026.7233,156.36,154.49,158.4,1.1886,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-6,unmatched,,
+Claude Sonnet 5.5,Claude Sonnet 5.5,Anthropic,United States of America,2026-09-28,2026,2026.7397,166.15,163.56,168.93,1.6324,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+GPT-6.1 Sol,GPT-6.1 Sol,OpenAI,United States of America,2026-09-29,2026,2026.7425,168.29,165.52,171.41,1.7904,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-6,unmatched,,
+Beam 1.0,Beam 1.0,Reflection,United States of America,2026-10-05,2026,2026.7589,150.8,148.58,153.04,1.3557,Open weights,1,1,3.2844e+24,24.5165,,,Likely,,501000000000,23000000000,1,0,0,,,reflection_other,exact_all_models,1,1
+Mistral Large 4 Preview,Mistral Large 4 Preview,Mistral AI,France,2026-10-06,2026,2026.7616,152.72,150.92,154.66,1.1369,Open weights,1,1,1.24e+25,25.0934,,,Metadata,,,,0,0,0,,,mistral,model_metadata_group,1,2
+Claude Haiku 5.5,Claude Haiku 5.5,Anthropic,United States of America,2026-10-07,2026,2026.7644,160.08,157.93,162.45,1.374,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,claude-5,unmatched,,
+Muse Wonder,Muse Wonder,Meta AI,United States of America,2026-10-12,2026,2026.7781,161.66,159.46,164.12,1.4165,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,meta ai_other,unmatched,,
+Gemini 4 Argon,Gemini 4 Argon,Google DeepMind,United States of America,2026-10-13,2026,2026.7808,166.28,163.65,169.09,1.6536,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-4,unmatched,,
+Muse Spark Open,Muse Spark Open,Meta AI,United States of America,2026-10-15,2026,2026.7863,155.42,153.34,157.64,1.3071,Open weights,1,0,,,,,Confident,,816000000000,42000000000,1,0,0,,,meta ai_other,unmatched,,
+DeepSeek V4.1 Flash 1017,DeepSeek V4.1 Flash 1017,DeepSeek,China,2026-10-17,2026,2026.7918,159.23,157.07,161.6,1.377,Open weights,1,1,4.32e+24,24.6355,,,Confident,,552000000000,16000000000,1,0,0,,,deepseek-llm,exact_all_models,0,2
+Kimi K3.1 Pro,Kimi K3.1 Pro,Moonshot,China,2026-10-23,2026,2026.8082,160.92,158.72,163.31,1.3953,Open weights,1,1,2.0001e+25,25.3011,,,Speculative,Comparison with other models,2800000000000,104000000000,1,0,0,,Kimi K3,kimi,exact_all_models,0,2
+GPT-6.1 Terra,GPT-6.1 Terra,OpenAI,United States of America,2026-10-26,2026,2026.8164,167.13,164.32,170.17,1.7783,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-6,unmatched,,
+Mistral Large 4,Mistral Large 4,Mistral AI,France,2026-10-29,2026,2026.8247,154.48,151.82,157.18,1.6293,Open weights,1,1,1.24e+25,25.0934,,,Confident,,1050000000000,52000000000,1,0,0,6.7e+22,,mistral,exact_all_models,0,2
+Claude Fable 5.2,Claude Fable 5.2,Anthropic,United States of America,2026-11-09,2026,2026.8548,172.87,169.46,176.52,2.1461,Closed weights,0,0,,,,,Confident,,,,0,0,0,,,claude-5,unmatched,,
+Muse Ember,Muse Ember,Meta AI,United States of America,2026-11-09,2026,2026.8548,158.14,155.88,160.53,1.4135,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,meta ai_other,unmatched,,
+Gemini 4 Carbon,Gemini 4 Carbon,Google DeepMind,United States of America,2026-11-10,2026,2026.8575,168.89,166,172.1,1.8543,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gemini-4,unmatched,,
+Gemini 4 Hydrogen,Gemini 4 Hydrogen,Google DeepMind,United States of America,2026-11-12,2026,2026.863,166.29,163.51,169.3,1.76,Closed weights,0,0,,,,,Confident,,,,0,0,0,,,gemini-4,unmatched,,
+Qwen4-Max,Qwen4-Max,Alibaba,China,2026-11-16,2026,2026.874,159.8,157.54,162.25,1.4317,Closed weights,0,0,,,,,Confident,,,,0,0,0,,,alibaba_other,unmatched,,
+GPT-6.2 Astra,GPT-6.2 Astra,OpenAI,United States of America,2026-11-17,2026,2026.8767,171.38,168.13,174.92,2.064,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-6,unmatched,,
+GPT-6.2 Sol,GPT-6.2 Sol,OpenAI,United States of America,2026-11-17,2026,2026.8767,168.08,165.13,171.37,1.8968,Closed weights,0,0,,,,,Unknown,,,,0,0,0,,,gpt-6,unmatched,,
+Gemini 4 Neon,Gemini 4 Neon,Google DeepMind,United States of America,2026-11-18,2026,2026.8795,171.58,168.27,175.32,2.143,Closed weights,0,0,,,,,Confident,,,,0,0,0,,,gemini-4,unmatched,,
+Inkling 2 Mini,Inkling 2 Mini,Thinking Machines,United States of America,2026-11-20,2026,2026.8849,151.67,149.82,153.63,1.1582,Open weights,1,0,,,,,Confident,,,,0,0,0,,,thinking machine_other,unmatched,,

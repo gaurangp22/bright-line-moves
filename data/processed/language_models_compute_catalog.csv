@@ -1,0 +1,1999 @@
+model,organization,date,year,year_frac,has_compute,log10_compute,confidence,open_weights,frontier_model,gt_1e23,gt_1e24,gt_1e25,gt_1e26
+RNNLM + Dynamic KL Regularization,Northwestern University,2018-01-01,2018,2018,1,14.7015,Likely,No,,0,0,0,0
+ULM-FiT,"University of San Francisco,Insight Centre NUI Galway,Fast.ai",2018-01-18,2018,2018.0466,1,17.4354,Speculative,Yes,,0,0,0,0
+T-DMCA,Google Brain,2018-01-30,2018,2018.0795,0,,Likely,No,,0,0,0,0
+ELMo,"University of Washington,Allen Institute for AI",2018-02-01,2018,2018.0849,1,15.5185,Speculative,,,0,0,0,0
+QRNN,Salesforce Research,2018-02-01,2018,2018.0849,1,17.838,Likely,No,,0,0,0,0
+ENAS,"Google Brain,Carnegie Mellon University (CMU),Stanford University",2018-02-09,2018,2018.1068,1,16.3025,Confident,No,,0,0,0,0
+Multipop Adaptive Continuous Stack (WT2),"DeepMind,University of Oxford",2018-02-15,2018,2018.1233,0,,,No,,0,0,0,0
+TCN (148M),"Carnegie Mellon University (CMU),Intel Labs",2018-02-15,2018,2018.1233,0,,,No,,0,0,0,0
+TCN (13M),"Carnegie Mellon University (CMU),Intel Labs",2018-02-15,2018,2018.1233,0,,Confident,No,,0,0,0,0
+Multipop Adaptive Continuous Stack (PTB),"DeepMind,University of Oxford",2018-02-15,2018,2018.1233,0,,Confident,No,,0,0,0,0
+Chinese - English translation,Microsoft,2018-03-01,2018,2018.1616,0,,Unknown,,,0,0,0,0
+LSTM (2018),"Intel Labs,Carnegie Mellon University (CMU)",2018-03-04,2018,2018.1699,0,,,Yes,,0,0,0,0
+4 layer QRNN (h=2500),Salesforce Research,2018-03-22,2018,2018.2192,1,17.772,Likely,No,,0,0,0,0
+"LSTM (Hebbian, Cache, MbPA)","DeepMind,University College London (UCL)",2018-03-27,2018,2018.2329,1,19.5224,Confident,No,,0,0,0,0
+RNMT+,Google AI,2018-04-26,2018,2018.3151,1,19.2625,Likely,No,,0,0,0,0
+RNNLM + Dynamic KL Regularization (WT2),Northwestern University,2018-04-27,2018,2018.3178,1,16.3227,Likely,No,,0,0,0,0
+TF-LM-discourse LSTM (WT2),ESAT - PSI,2018-05-01,2018,2018.3288,0,,Unknown,Yes,,0,0,0,0
+TF-LM-discourse LSTM (PTB),ESAT - PSI,2018-05-01,2018,2018.3288,0,,Unknown,Yes,,0,0,0,0
+Dropout-LSTM+Noise(Bernoulli) (WT2),"Columbia University,New York University (NYU),Princeton University",2018-05-03,2018,2018.3342,1,17.1038,Likely,No,,0,0,0,0
+LSTM+Noise(Beta),"Columbia University,New York University (NYU),Princeton University",2018-05-03,2018,2018.3342,1,17.1038,Likely,No,,0,0,0,0
+AWD-LSTM-MoS+Noisin+dynamic evaluation (PTB),"Columbia University,New York University (NYU),Princeton University",2018-05-03,2018,2018.3342,1,16.6902,Confident,No,,0,0,0,0
+Dropout-LSTM+Noise(Laplace) - medium (WT2),"Columbia University,New York University (NYU),Princeton University",2018-05-03,2018,2018.3342,1,16.4942,Confident,No,,0,0,0,0
+Dropout-LSTM+Noise(Bernoulli) - large(PTB),"Columbia University,New York University (NYU),Princeton University",2018-05-03,2018,2018.3342,1,16.7543,Confident,No,,0,0,0,0
+aLSTM(depth-2)+RecurrentPolicy (WT2),"University of Manchester,Alan Turing Institute",2018-05-22,2018,2018.3863,1,16.8631,Confident,No,,0,0,0,0
+aLSTM(depth-2)+RecurrentPolicy (PTB),University of Manchester,2018-05-22,2018,2018.3863,1,16.3802,Likely,No,,0,0,0,0
+2-layer skip-LSTM + dropout tuning (WT2),DeepMind,2018-05-23,2018,2018.389,0,,,No,,0,0,0,0
+RHN+HSG(depth=40),Ben-Gurion University,2018-05-23,2018,2018.389,0,,Unknown,No,,0,0,0,0
+RHN(depth=40),Ben-Gurion University,2018-05-23,2018,2018.389,0,,Unknown,No,,0,0,0,0
+2-layer skip-LSTM + dropout tuning (PTB),DeepMind,2018-05-23,2018,2018.389,0,,Confident,No,,0,0,0,0
+GPT-1,OpenAI,2018-06-01,2018,2018.4137,1,19.245,Likely,Yes,,0,0,0,0
+Relational Memory Core,"DeepMind,University College London (UCL)",2018-06-05,2018,2018.4247,0,,Confident,No,,0,0,0,0
+DARTS,"DeepMind,Carnegie Mellon University (CMU)",2018-06-24,2018,2018.4767,1,17.5101,Speculative,No,,0,0,0,0
+DARTS (second order) (PTB),"Carnegie Mellon University (CMU),DeepMind",2018-06-24,2018,2018.4767,0,,Confident,Yes,,0,0,0,0
+S + I-Attention (3),"National Research University Higher School of Economics,Samsung R&D Institute Russia",2018-06-26,2018,2018.4822,0,,Unknown,No,,0,0,0,0
+RGC+ASQ (WT2),"Tsinghua University,University of California Los Angeles (UCLA)",2018-08-13,2018,2018.6137,0,,,No,,0,0,0,0
+RGC+ASQ (PTB),"Tsinghua University,University of California Los Angeles (UCLA)",2018-08-13,2018,2018.6137,1,16.0755,Likely,No,,0,0,0,0
+AWD-LSTM-MoS+PDR + dynamic evaluation (WT2),IBM,2018-08-14,2018,2018.6164,0,,Confident,No,,0,0,0,0
+AWD-LSTM-MoS+PDR + dynamic evaluation (PTB),IBM,2018-08-14,2018,2018.6164,1,17.6096,Likely,No,,0,0,0,0
+Big Transformer for Back-Translation,"Facebook AI Research,Google Brain",2018-08-28,2018,2018.6548,1,20.6795,Likely,Yes,,0,0,0,0
+(ensemble): AWD-LSTM-DOC (fin) × 5 (WT2),"NTT Communication Science Laboratories,Tohoku University",2018-08-30,2018,2018.6603,1,17.8235,Confident,Yes,,0,0,0,0
+(ensemble): AWD-LSTM-DOC (fin) × 5 (PTB),"NTT Communication Science Laboratories,Tohoku University",2018-08-30,2018,2018.6603,0,,Unknown,Yes,,0,0,0,0
+AWD-LSTM-DOC (fin) (37M),"NTT Communication Science Laboratories,Tohoku University",2018-08-30,2018,2018.6603,0,,Confident,Yes,,0,0,0,0
+AWD-LSTM-DOC (fin) (23M),"NTT Communication Science Laboratories,Tohoku University",2018-08-30,2018,2018.6603,1,16.6358,Confident,Yes,,0,0,0,0
+Transformer + Simple Recurrent Unit,"ASAPP,Cornell University,Google,Princeton University",2018-09-17,2018,2018.7096,1,19.0414,Confident,No,,0,0,0,0
+"AWD-LSTM-MoS + dynamic evaluation (WT2, 2018)","Peking University,Microsoft Research Asia",2018-09-18,2018,2018.7123,0,,Confident,No,,0,0,0,0
+"AWD-LSTM-MoS + dynamic evaluation (PTB, 2018)","Peking University,Microsoft Research Asia",2018-09-18,2018,2018.7123,0,,Confident,Yes,,0,0,0,0
+LSTM+NeuralCache,"KU Leuven,ESAT - PSI,Apple",2018-09-24,2018,2018.7288,1,14.9925,Likely,No,,0,0,0,0
+Transformer (Adaptive Input Embeddings) WT103,Facebook AI Research,2018-09-28,2018,2018.7397,1,19.6503,Confident,Yes,,0,0,0,0
+BERT-Large,Google,2018-10-11,2018,2018.7753,1,20.4548,Confident,Yes,,0,0,0,0
+TrellisNet,"Carnegie Mellon University (CMU),Bosch Center for Artificial Intelligence,Intel Labs",2018-10-15,2018,2018.7863,1,18.444,Confident,No,,0,0,0,0
+TrellisNet-MoS (1.4x larger) PTB,"Carnegie Mellon University (CMU),Intel Labs,Bosch Center for Artificial Intelligence",2018-10-15,2018,2018.7863,0,,Confident,Yes,,0,0,0,0
+code2vec,"Technion - Israel Institute of Technology,Facebook AI Research",2018-10-30,2018,2018.8274,1,17.4996,Confident,Yes,,0,0,0,0
+MemoReader,"Samsung,Korea University",2018-10-31,2018,2018.8301,0,,Confident,No,,0,0,0,0
+Mesh-TensorFlow Transformer 4.9B (language),Google Brain,2018-11-05,2018,2018.8438,1,20.2088,Confident,No,,0,0,0,0
+Mesh-TensorFlow Transformer 2.9B (translation),Google Brain,2018-11-05,2018,2018.8438,1,19.8352,Likely,No,,0,0,0,0
+Fine-tuned-AWD-LSTM-DOC (fin),Samsung R&D Institute Russia,2018-11-12,2018,2018.863,1,16.715,Confident,No,,0,0,0,0
+Discriminator-tuned LSTM,Samsung R&D Institute Russia,2018-11-12,2018,2018.863,0,,Likely,,,0,0,0,0
+Multi-cell LSTM,University of Hyderabad,2018-11-15,2018,2018.8712,1,15.3025,Likely,No,,0,0,0,0
+GPipe (Transformer),Google,2018-11-16,2018,2018.874,0,,Likely,,,0,0,0,0
+Transformer ELMo,"Allen Institute for AI,University of Washington",2019-01-01,2019,2019,0,,Confident,No,,0,0,0,0
+Transformer + Average Attention Network,University of Electronic Science and Technology of China,2019-01-01,2019,2019,0,,Unknown,No,,0,0,0,0
+Transformer-XL (257M),"Carnegie Mellon University (CMU),Google Brain",2019-01-09,2019,2019.0219,1,20.5779,Speculative,Yes,,0,0,0,0
+Transformer-XL-ptb,"Carnegie Mellon University (CMU),Google Brain",2019-01-09,2019,2019.0219,0,,Confident,No,,0,0,0,0
+H-LSTM+wg+rcp+rcg+wp,"Princeton University,Alibaba",2019-01-30,2019,2019.0795,0,,,No,,0,0,0,0
+MT-DNN,Microsoft,2019-01-31,2019,2019.0822,0,,Confident,Yes,,0,0,0,0
+TSLM+MoS (WT2),"Tianjin University,Beijing Institute of Technology",2019-01-31,2019,2019.0822,0,,,No,,0,0,0,0
+TSLM+MoS (PTB),"Tianjin University,Beijing Institute of Technology",2019-01-31,2019,2019.0822,0,,Unknown,No,,0,0,0,0
+Compress-LSTM (66M),"Samsung R&D Institute Russia,National Research University Higher School of Economics",2019-02-06,2019,2019.0986,1,16.5198,Confident,No,,0,0,0,0
+Compress-LSTM (4.6M),"Samsung R&D Institute Russia,National Research University Higher School of Economics",2019-02-06,2019,2019.0986,0,,Confident,No,,0,0,0,0
+SDE,"Carnegie Mellon University (CMU),Google Brain,Monash University",2019-02-09,2019,2019.1068,0,,Unknown,No,,0,0,0,0
+GPT-2 (1.5B),OpenAI,2019-02-14,2019,2019.1205,1,21.2833,Speculative,Yes,,0,0,0,0
+GPT-2 (124M),OpenAI,2019-02-14,2019,2019.1205,1,20.8996,Speculative,Yes,,0,0,0,0
+GPT-2 (774M),OpenAI,2019-02-14,2019,2019.1205,1,21.6949,Speculative,Yes,True,0,0,0,0
+GPT-2 (355M),OpenAI,2019-02-14,2019,2019.1205,1,21.3564,Speculative,Yes,True,0,0,0,0
+code2seq,"Technion - Israel Institute of Technology,Facebook AI Research",2019-02-21,2019,2019.1397,1,19.0612,Confident,Yes,,0,0,0,0
+NMT Transformer 437M,"Google,Bar-Ilan University",2019-02-28,2019,2019.1589,0,,Confident,No,,0,0,0,0
+DOC + Finetune∗ + Partial Shuffle (WT2),University of Washington,2019-03-11,2019,2019.189,0,,,No,,0,0,0,0
+DOC + Finetune∗ + Partial Shuffle (PTB),University of Washington,2019-03-11,2019,2019.189,0,,Confident,No,,0,0,0,0
+SciBERT,Allen Institute for AI,2019-03-26,2019,2019.2301,1,19.9507,Confident,Yes,,0,0,0,0
+FAIRSEQ Adaptive Inputs,"Facebook AI Research,Google Brain",2019-04-01,2019,2019.2466,1,19.5025,Speculative,No,,0,0,0,0
+Cross-lingual alignment,"Tel Aviv University,Massachusetts Institute of Technology (MIT)",2019-04-04,2019,2019.2548,1,18.4082,Speculative,Yes,,0,0,0,0
+True-Regularization+Finetune,"Mobvoi,Williams College",2019-04-08,2019,2019.2658,0,,,No,,0,0,0,0
+True-Regularization+Finetune+Dynamic-Eval,"Mobvoi,Williams College",2019-04-08,2019,2019.2658,0,,Confident,No,,0,0,0,0
+WeNet (WT2),Amazon,2019-04-08,2019,2019.2658,0,,,No,,0,0,0,0
+WeNet (PTB),Amazon,2019-04-08,2019,2019.2658,1,18.5478,Likely,No,,0,0,0,0
+WeNet (Penn Treebank),Amazon,2019-04-08,2019,2019.2658,1,17.8633,Likely,No,,0,0,0,0
+Transformer-XL + RMS dynamic eval,University of Edinburgh,2019-04-17,2019,2019.2904,0,,Confident,No,,0,0,0,0
+SpecAugment,Google Brain,2019-04-18,2019,2019.2932,0,,Unknown,No,,0,0,0,0
+LTM,Murdoch University,2019-04-18,2019,2019.2932,0,,Unknown,No,,0,0,0,0
+BERT-Large-CAS (PTB+WT2+WT103),Amazon,2019-04-20,2019,2019.2986,1,20.1877,Likely,No,,0,0,0,0
+BERT-Large-CAS (WT103),Amazon,2019-04-20,2019,2019.2986,0,,Confident,No,,0,0,0,0
+BERT-Large-CAS (WT2),Amazon,2019-04-20,2019,2019.2986,0,,Confident,No,,0,0,0,0
+Sparse Transformer (Enwik8),OpenAI,2019-04-23,2019,2019.3068,1,18.6132,Confident,No,,0,0,0,0
+Neuro-Symbolic Concept Learner,"Massachusetts Institute of Technology (MIT),Tsinghua University,MIT-IBM Watson AI Lab,DeepMind",2019-04-26,2019,2019.3151,0,,Unknown,No,,0,0,0,0
+AWD-LSTM-DRILL + dynamic evaluation† (WT2),IDIAP,2019-05-14,2019,2019.3644,1,17.6107,Likely,Yes,,0,0,0,0
+AWD-LSTM-DRILL + dynamic evaluation† (PTB),IDIAP,2019-05-14,2019,2019.3644,0,,Confident,Yes,,0,0,0,0
+RSM,Cerenaut,2019-05-28,2019,2019.4027,0,,Unknown,No,,0,0,0,0
+Grover-Mega,University of Washington,2019-05-29,2019,2019.4055,1,21.6664,Confident,Yes,True,0,0,0,0
+XLNet,"Carnegie Mellon University (CMU),Google Brain",2019-06-01,2019,2019.4137,1,21.7917,Confident,Yes,True,0,0,0,0
+XLM,Facebook,2019-06-01,2019,2019.4137,0,,,Yes,,0,0,0,0
+Transformer-XL Large + Phrase Induction,"Massachusetts Institute of Technology (MIT),University of Illinois Urbana-Champaign (UIUC)",2019-06-04,2019,2019.4219,1,20.5781,Speculative,No,,0,0,0,0
+AWD-LSTM + Phrase Induction + finetuning (PTB),"Massachusetts Institute of Technology (MIT),University of Illinois Urbana-Champaign (UIUC)",2019-06-04,2019,2019.4219,0,,Confident,No,,0,0,0,0
+AWD-LSTM + MoS + Partial Shuffled,University of Texas at Austin,2019-06-10,2019,2019.4384,1,17.4983,Confident,Yes,,0,0,0,0
+AdvSoft + 4 layer QRNN + dynamic evaluation (WT103),University of Texas at Austin,2019-06-10,2019,2019.4384,0,,Unknown,No,,0,0,0,0
+Adversarial + AWD-LSTM-MoS + partial shuffled,University of Texas at Austin,2019-06-10,2019,2019.4384,0,,Unknown,No,,0,0,0,0
+4 layer QRNN + dynamic evaluation,University of Texas at Austin,2019-06-10,2019,2019.4384,0,,Unknown,No,,0,0,0,0
+Char-CNN-BiLSTM,Capital One,2019-06-13,2019,2019.4466,0,,Confident,No,,0,0,0,0
+RNN + char2-MS-vec,"NTT Communication Science Laboratories,Tohoku University",2019-06-13,2019,2019.4466,0,,Confident,No,,0,0,0,0
+Stacked-LSTM+PruningNo,"University of Electronic Science and Technology of China,Chinese University of Hong Kong (CUHK),Peng Cheng Laboratory",2019-06-17,2019,2019.4575,0,,,No,,0,0,0,0
+Tensorized Transformer (257M),"Tianjin University,Microsoft Research Asia,Beijing Institute of Technology",2019-06-24,2019,2019.4767,1,18.6776,Confident,No,,0,0,0,0
+Tensorized Transformer (OBW),"Tianjin University,Microsoft Research Asia,Beijing Institute of Technology",2019-06-24,2019,2019.4767,1,19.378,Confident,No,,0,0,0,0
+Tensorized Transformer (PTB),"Tianjin University,Microsoft Research Asia,Beijing Institute of Technology",2019-06-24,2019,2019.4767,1,15.301,Confident,No,,0,0,0,0
+Tensorized Transformer (large PTB),"Tianjin University,Microsoft Research Asia,Beijing Institute of Technology",2019-06-24,2019,2019.4767,0,,Unknown,No,,0,0,0,0
+Tensorized Transformer (W103),"Tianjin University,Microsoft Research Asia,Beijing Institute of Technology",2019-06-24,2019,2019.4767,1,18.1987,Confident,No,,0,0,0,0
+RoBERTa Large,"Facebook,University of Washington",2019-07-01,2019,2019.4959,1,21.9298,Confident,Yes,True,0,0,0,0
+RoBERTa Base,"Facebook,University of Washington",2019-07-01,2019,2019.4959,1,21.1864,Confident,Yes,,0,0,0,0
+All-attention network + adaptive span,Facebook AI Research,2019-07-02,2019,2019.4986,1,19.0666,Likely,No,,0,0,0,0
+R-Transformer,"Michigan State University,TAL Education Group (Xueersi)",2019-07-12,2019,2019.526,1,15.937,Likely,No,,0,0,0,0
+RNN Baseline,"Massachusetts Institute of Technology (MIT),Rey Juan Carlos University",2019-07-14,2019,2019.5315,0,,Unknown,No,,0,0,0,0
+RNN + char3-MS-vec,"NTT Communication Science Laboratories,Tohoku University",2019-07-16,2019,2019.537,0,,Confident,No,,0,0,0,0
+RNN + char4-MS-vec,"NTT Communication Science Laboratories,Tohoku University",2019-07-17,2019,2019.5397,0,,Confident,No,,0,0,0,0
+LSTM+Adam+Lookahead,University of Toronto,2019-07-19,2019,2019.5452,0,,,No,,0,0,0,0
+EN^2AS with performance reward,"Beijing Institute of Technology,University of Technology Sydney,Monash University",2019-07-22,2019,2019.5534,0,,,No,,0,0,0,0
+L_UL-seq,"New York University (NYU),Facebook AI Research,CIFAR AI Research",2019-08-12,2019,2019.611,0,,,Yes,,0,0,0,0
+LSTM-Large+Behaviorial-Gating,University of Southern California,2019-08-31,2019,2019.663,0,,,No,,0,0,0,0
+AWD-LSTM+Behaviorial-Gating,University of Southern California,2019-08-31,2019,2019.663,0,,Confident,No,,0,0,0,0
+LSTM-Medium+Behaviorial-Gating (PTB),University of Southern California,2019-08-31,2019,2019.663,0,,Confident,No,,0,0,0,0
+"DEQ-Transformer (Medium, Adaptive Embedding)","Carnegie Mellon University (CMU),Intel Labs",2019-09-03,2019,2019.6712,1,17.9116,Confident,Yes,,0,0,0,0
+DEQ-TrellisNet (PTB),"Carnegie Mellon University (CMU),Intel Labs",2019-09-03,2019,2019.6712,0,,Confident,No,,0,0,0,0
+DEQ-TrellisNet (WT-103),"Carnegie Mellon University (CMU),Intel Labs",2019-09-03,2019,2019.6712,0,,Confident,No,,0,0,0,0
+"Mogrifier (d2, MoS2, MC) + dynamic eval","DeepMind,University of Oxford",2019-09-04,2019,2019.674,0,,Confident,No,,0,0,0,0
+"Mogrifier (d2, MC) + dynamic eval",DeepMind,2019-09-04,2019,2019.674,0,,Confident,No,,0,0,0,0
+Xiaoice,Microsoft Research Asia,2019-09-14,2019,2019.7014,0,,Unknown,No,,0,0,0,0
+Megatron-BERT,Nvidia,2019-09-17,2019,2019.7096,1,22.3424,Confident,No,True,0,0,0,0
+Megatron-LM (8.3B),Nvidia,2019-09-17,2019,2019.7096,1,21.959,Likely,No,True,0,0,0,0
+Megatron-LM (2.5B),Nvidia,2019-09-17,2019,2019.7096,1,21.3727,Likely,No,,0,0,0,0
+Megatron-LM (355M),Nvidia,2019-09-17,2019,2019.7096,1,20.525,Confident,Yes,,0,0,0,0
+Megatron-LM (1.2B),Nvidia,2019-09-17,2019,2019.7096,1,21.0532,Confident,No,,0,0,0,0
+Alleviated TOI 10 (WT103),"Ecole Polytechnique F´ed´erale de Lausanne (EPFL),Swisscom,University of Freiburg",2019-09-18,2019,2019.7123,0,,Unknown,No,,0,0,0,0
+Alleviated TOI 10 (PTB),"Ecole Polytechnique F´ed´erale de Lausanne (EPFL),Swisscom,University of Freiburg",2019-09-18,2019,2019.7123,0,,Unknown,No,,0,0,0,0
+Alleviated TOI 10 (WT2),"Ecole Polytechnique F´ed´erale de Lausanne (EPFL),Swisscom,University of Freiburg",2019-09-18,2019,2019.7123,0,,Unknown,No,,0,0,0,0
+Transformer-XL+AdamGapAware(GA),Technion - Israel Institute of Technology,2019-09-24,2019,2019.7288,0,,,No,,0,0,0,0
+Adaptive Inputs + LayerDrop,"Facebook AI Research,LORIA",2019-09-25,2019,2019.7315,0,,Confident,Yes,,0,0,0,0
+ALBERT,"Toyota Technological Institute at Chicago,Google Research",2019-09-26,2019,2019.7342,0,,Confident,Yes,,0,0,0,0
+DistilBERT,Hugging Face,2019-10-02,2019,2019.7507,1,19.0949,Confident,Yes,,0,0,0,0
+dense-IndRNN+dynamic eval,"Shandong University,University of Wollongong",2019-10-11,2019,2019.7753,0,,,No,,0,0,0,0
+M4-50B,Google,2019-10-11,2019,2019.7753,0,,Confident,No,,0,0,0,0
+RMSNorm (Transformer-base),"University of Edinburgh,University of Zurich",2019-10-16,2019,2019.789,1,18.4404,Confident,No,,0,0,0,0
+LSTM(large)+Sememe+cell,"Tsinghua University,Beijing University of Posts and Telecommunications,Huawei Noah's Ark Lab",2019-10-20,2019,2019.8,1,16.3625,Likely,No,,0,0,0,0
+LSTM(medium)+Sememe+cell (WT2),"Tsinghua University,Beijing University of Posts and Telecommunications,Huawei Noah's Ark Lab",2019-10-20,2019,2019.8,0,,Confident,No,,0,0,0,0
+T5-3B,Google,2019-10-23,2019,2019.8082,1,21.9542,Confident,Yes,True,0,0,0,0
+T5-11B,Google,2019-10-23,2019,2019.8082,1,22.5185,Confident,Yes,True,0,0,0,0
+Amended-DARTS,"Tsinghua University,Huawei,Tongji University",2019-10-25,2019,2019.8137,0,,,No,,0,0,0,0
+BART-large,Facebook AI,2019-10-29,2019,2019.8247,0,,Likely,Yes,,0,0,0,0
+Base LM + kNN LM + Continuous Cache,"Stanford University,Facebook AI Research",2019-11-01,2019,2019.8329,1,19.4847,Likely,No,,0,0,0,0
+XLM-RoBERTa,Facebook AI,2019-11-05,2019,2019.8438,1,22.3172,Confident,Yes,True,0,0,0,0
+Sandwich Transformer,"Allen Institute for AI,Facebook AI Research",2019-11-10,2019,2019.8575,1,19.3711,Speculative,No,,0,0,0,0
+CamemBERT,"Facebook,INRIA,Sorbonne University",2019-11-10,2019,2019.8575,1,20.9191,Confident,Yes,,0,0,0,0
+Long-range sequence Compressive Transformers,DeepMind,2019-11-13,2019,2019.8658,1,20.0087,Confident,No,,0,0,0,0
+Transformer-XL DeFINE (141M),"University of Washington,Allen Institute for AI",2019-11-27,2019,2019.9041,1,18.2412,Speculative,No,,0,0,0,0
+Transformer-XL DeFINE (107M),University of Washington,2019-11-27,2019,2019.9041,0,,Confident,No,,0,0,0,0
+Adaptive LSTM + DeFINE,University of Washington,2019-11-27,2019,2019.9041,0,,Confident,No,,0,0,0,0
+AWD-LSTM + DeFINE,University of Washington,2019-11-27,2019,2019.9041,0,,Confident,No,,0,0,0,0
+bRSM + cache,"Numenta,Incubator 491",2019-12-02,2019,2019.9178,1,14.44,Speculative,No,,0,0,0,0
+MMLSTM (WT-103),"Beijing University of Posts and Telecommunications,University of West London",2019-12-05,2019,2019.926,1,18.365,Likely,No,,0,0,0,0
+MMLSTM (WT-2),"Beijing University of Posts and Telecommunications,University of West London",2019-12-05,2019,2019.926,1,17.2874,Likely,No,,0,0,0,0
+MMLSTM (PTB),"Beijing University of Posts and Telecommunications,University of West London",2019-12-05,2019,2019.926,1,16.7657,Likely,No,,0,0,0,0
+"MicroNet (Adaptive, Cache)","Massachusetts Institute of Technology (MIT),Harvard University",2020-01-01,2020,2020,0,,,Yes,,0,0,0,0
+Meena,Google Brain,2020-01-28,2020,2020.0738,1,23.0492,Confident,No,True,1,0,0,0
+Theseus 6/768,"University of California San Diego,Beihang University,Microsoft",2020-02-07,2020,2020.1011,0,,Confident,Yes,,0,0,0,0
+Perceiver IO (optical flow),DeepMind,2020-02-08,2020,2020.1038,0,,Confident,No,,0,0,0,0
+TaLK Convolution,Carleton University,2020-02-08,2020,2020.1038,1,19.4312,Likely,No,,0,0,0,0
+ALBERT-xxlarge,"Toyota Technological Institute at Chicago,Google",2020-02-09,2020,2020.1066,1,21.3784,Speculative,Yes,,0,0,0,0
+Turing-NLG,Microsoft,2020-02-13,2020,2020.1175,1,22.1959,Likely,No,,0,0,0,0
+FFN SwiGLU,Google,2020-02-14,2020,2020.1202,1,19.5275,Confident,No,,0,0,0,0
+Feedback Transformer,"LORIA,University of Lorraine,Facebook AI Research",2020-02-21,2020,2020.1393,1,18.886,Speculative,No,,0,0,0,0
+TCAN (WT2),"Nanjing University,Ant Group",2020-02-28,2020,2020.1585,0,,Confident,No,,0,0,0,0
+TCAN (PTB),Ant Group,2020-02-28,2020,2020.1585,0,,Confident,No,,0,0,0,0
+LSTM-3-layer+Gadam,"University of Oxford,University of Bristol,University of Cambridge",2020-03-02,2020,2020.1667,1,16.4196,Likely,No,,0,0,0,0
+TransformerXL + spectrum control,"University of California Los Angeles (UCLA),JD.com",2020-03-11,2020,2020.1913,1,19.4198,Speculative,No,,0,0,0,0
+Routing Transformer (WT-103),Google Research,2020-03-12,2020,2020.194,0,,Confident,Yes,,0,0,0,0
+Local Transformer (WT103),Google Research,2020-03-12,2020,2020.194,0,,Confident,No,,0,0,0,0
+Tensor-Transformer(1core)+PN (WT103),University of California (UC) Berkeley,2020-03-17,2020,2020.2077,1,18.1987,Confident,Yes,,0,0,0,0
+Tensor-Transformer(1core)+PN (PTB),University of California (UC) Berkeley,2020-03-17,2020,2020.2077,0,,Unknown,No,,0,0,0,0
+ELECTRA,"Stanford University,Google,Google Brain",2020-03-23,2020,2020.224,1,21.4914,Likely,Yes,,0,0,0,0
+AraBERT,American University of Beirut,2020-03-30,2020,2020.2432,1,19.502,Confident,Yes,,0,0,0,0
+AraBERT LArge v2,American University of Beirut,2020-03-30,2020,2020.2432,1,21.1875,Confident,Yes,,0,0,0,0
+DiffStk-MRNN,"Pennsylvania State University,Rochester Institute of Technology",2020-04-04,2020,2020.2568,1,14.4416,Likely,No,,0,0,0,0
+MobileBERT,"Carnegie Mellon University (CMU),Google Brain",2020-04-06,2020,2020.2623,0,,,Yes,,0,0,0,0
+"Segatron XL large, M=384","University of Waterloo,Peking University,RSVP.ai",2020-04-30,2020,2020.3279,1,19.4237,Confident,Yes,,0,0,0,0
+"Segatron XL base, M=384","University of Waterloo,RSVP.ai,Peking University",2020-04-30,2020,2020.3279,1,19.4237,Confident,Yes,,0,0,0,0
+UnifiedQA,"Allen Institute for AI,University of Washington",2020-05-02,2020,2020.3333,1,19.2175,Confident,Yes,,0,0,0,0
+NAS+ESS (156M),"Northeastern University (China),Chinese Academy of Sciences,NiuTrans Research,Kingsoft",2020-05-06,2020,2020.3443,1,18.4609,Confident,No,,0,0,0,0
+NAS+ESS (23M),"Northeastern University (China),NiuTrans Research,Kingsoft",2020-05-06,2020,2020.3443,0,,Confident,No,,0,0,0,0
+ONLSTM-SYD,"Westlake University,Institute for Advanced Study,McGill University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),CIFAR AI Research,University of Montreal / Université de Montréal",2020-05-12,2020,2020.3607,1,17.1362,Confident,No,,0,0,0,0
+Decay RNN,Indian Institute of Technology Delhi,2020-05-17,2020,2020.3743,0,,,No,,0,0,0,0
+Specter,"Allen Institute for AI,University of Washington",2020-05-20,2020,2020.3825,0,,Likely,Yes,,0,0,0,0
+rTop-k(distributed setting),Stanford University,2020-05-21,2020,2020.3852,1,16.1569,Likely,No,,0,0,0,0
+Retrieval-Augmented Generator,"Facebook,New York University (NYU),University College London (UCL)",2020-05-22,2020,2020.388,0,,Confident,Yes,,0,0,0,0
+GPT-3 175B (davinci),OpenAI,2020-05-28,2020,2020.4044,1,23.4969,Confident,No,True,1,0,0,0
+GPT3-6.7B (rerun of original),"Microsoft,OpenAI",2020-05-28,2020,2020.4044,1,22.0792,Confident,No,,0,0,0,0
+6-Layer-Tensor-Transformer+AdaHessian,"NERSC, Lawrence Berkeley National Laboratory,University of California (UC) Berkeley",2020-06-01,2020,2020.4153,1,18.1987,Confident,No,,0,0,0,0
+3-Layer-Tensor-Transformer+AdaHessian,"University of California (UC) Berkeley,NERSC, Lawrence Berkeley National Laboratory",2020-06-01,2020,2020.4153,0,,Unknown,No,,0,0,0,0
+SqueezeBERT,University of California (UC) Berkeley,2020-06-10,2020,2020.4399,0,,,,,0,0,0,0
+Transformer-XL+AdamP,"Naver AI Lab,Naver Clova",2020-06-15,2020,2020.4536,0,,,No,,0,0,0,0
+Transformer-XL+WN+AdamP,"Naver AI Lab,Naver Clova",2020-06-15,2020,2020.4536,0,,,No,,0,0,0,0
+GPT-3 6.7B,OpenAI,2020-06-22,2020,2020.4727,1,22.0792,Confident,,,0,0,0,0
+GPT-3 XL,OpenAI,2020-06-22,2020,2020.4727,1,21.3766,Confident,,,0,0,0,0
+GPT-3 Small,OpenAI,2020-06-22,2020,2020.4727,1,20.3522,Confident,,,0,0,0,0
+GPT-3 Medium,OpenAI,2020-06-22,2020,2020.4727,1,20.8069,Confident,,,0,0,0,0
+GPT-3 Large,OpenAI,2020-06-22,2020,2020.4727,1,21.1367,Confident,,,0,0,0,0
+GPT-3 2.7B,OpenAI,2020-06-22,2020,2020.4727,1,21.6785,Confident,,,0,0,0,0
+GPT-3 13B,OpenAI,2020-06-22,2020,2020.4727,1,22.3636,Confident,,,0,0,0,0
+GShard (dense),Google,2020-06-30,2020,2020.4945,1,22.6781,Confident,No,True,0,0,0,0
+GShard (600B),Google,2020-06-30,2020,2020.4945,1,22.1239,Confident,No,,0,0,0,0
+1-layer-LSTM,Harvard University,2020-07-13,2020,2020.5301,0,,,No,,0,0,0,0
+Hopfield Networks (2020),"Johannes Kepler University Linz,Institute of Advanced Research in Artificial Intelligence,University of Oslo",2020-07-16,2020,2020.5383,0,,Unknown,Yes,,0,0,0,0
+TransformerXL-LayerFusion-CA,"University of Liverpool,University of Southern California",2020-07-29,2020,2020.5738,0,,Unknown,No,,0,0,0,0
+GPT2-LayerFusion-WS,"University of Liverpool,University of Southern California",2020-07-29,2020,2020.5738,0,,Unknown,No,,0,0,0,0
+Grown to Prune Two-layer stacked LSTM,"University of Chicago,Toyota Technological Institute at Chicago",2020-07-30,2020,2020.5765,0,,Unknown,No,,0,0,0,0
+mBART-50,Facebook AI,2020-08-02,2020,2020.5847,1,22.1618,Confident,Yes,,0,0,0,0
+DeLighT,"University of Washington,Allen Institute for AI,Facebook AI Research",2020-08-03,2020,2020.5874,1,18.58,Likely,No,,0,0,0,0
+ERNIE-GEN (large),Baidu,2020-08-06,2020,2020.5956,1,20.301,Speculative,Yes,,0,0,0,0
+Transformer+Recurrent Windows of Context,"Toyota Technological Institute at Chicago,University of Chicago",2020-08-16,2020,2020.623,1,20.8997,Speculative,No,,0,0,0,0
+PAR Transformer Large,Nvidia,2020-09-09,2020,2020.6885,0,,Unknown,No,,0,0,0,0
+Integer Transformer,"Northeastern University (China),NiuTrans Research,Chinese Academy of Sciences",2020-09-17,2020,2020.7104,0,,,No,,0,0,0,0
+Frage-AWD-LSTM-MemoryAug-NeuralCache (WT2),"Johns Hopkins University,Xiaomi Corp",2020-09-29,2020,2020.7432,0,,,No,,0,0,0,0
+Frage-AWD-LSTM-MemoryAug-NeuralCache (PTB),"Johns Hopkins University,Xiaomi Corp",2020-09-29,2020,2020.7432,0,,Confident,No,,0,0,0,0
+LSTM-MemoryAug (WT2),"Johns Hopkins University,Xiaomi Corp",2020-09-29,2020,2020.7432,0,,Confident,No,,0,0,0,0
+LSTM-MemoryAug (PTB),"Johns Hopkins University,Xiaomi Corp",2020-09-29,2020,2020.7432,0,,Confident,No,,0,0,0,0
+LUKE,"University of Washington,National Institute of Informatics",2020-10-02,2020,2020.7514,1,22.2587,Likely,Yes,,0,0,0,0
+Memformer (4 encoder + 16 decoder),"UC Davis,Westlake University,Facebook AI",2020-10-14,2020,2020.7842,1,19.0792,Likely,No,,0,0,0,0
+TinyBert,"Huazhong University of Science and Technology,Huawei Noah's Ark Lab,Huawei",2020-10-16,2020,2020.7896,1,18.5999,Confident,Yes,,0,0,0,0
+mT5-XXL,"Google,Google Research",2020-10-20,2020,2020.8005,1,22.9138,Confident,Yes,True,0,0,0,0
+GBERT-Large,"deepset,Bayerische Staatsbibliothek Muenchen",2020-10-21,2020,2020.8033,1,21.3511,Likely,Yes,,0,0,0,0
+German ELECTRA Large,"deepset,Bayerische Staatsbibliothek Muenchen",2020-10-21,2020,2020.8033,1,21.1548,Confident,Yes,,0,0,0,0
+CryptoGRU,Indiana University Bloomington,2020-10-22,2020,2020.806,0,,Unknown,No,,0,0,0,0
+AWD-FWM (WT2),"IDSIA,Microsoft Research",2020-11-16,2020,2020.8743,1,17.8515,Confident,No,,0,0,0,0
+AWD-FWM (PTB),"IDSIA,Microsoft Research",2020-11-16,2020,2020.8743,0,,Confident,No,,0,0,0,0
+KEPLER,"Tsinghua University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),HEC,CIFAR AI Research,Princeton University,University of Montreal / Université de Montréal",2020-11-23,2020,2020.8934,1,21.2201,Confident,No,,0,0,0,0
+CPM-Large,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI",2020-12-01,2020,2020.9153,1,20.4158,Confident,Yes,,0,0,0,0
+DensePhrases,"Korea University,Princeton University",2020-12-23,2020,2020.9754,1,18.3221,Speculative,Yes,,0,0,0,0
+RaSoR,"Korea University,Princeton University",2020-12-23,2020,2020.9754,0,,Unknown,,,0,0,0,0
+CT-MoS (WT2),"Google,National Tsing Hua University",2020-12-25,2020,2020.9809,1,17.7324,Confident,No,,0,0,0,0
+CT-MoS + DynamicEval (WT2),"National Tsing Hua University,Google",2020-12-25,2020,2020.9809,1,17.7324,Confident,No,,0,0,0,0
+CT-MoS (PTB),"National Tsing Hua University,Google",2020-12-25,2020,2020.9809,0,,Confident,No,,0,0,0,0
+CT-MoS + DynamicEval (PTB),"National Tsing Hua University,Google",2020-12-25,2020,2020.9809,0,,Confident,No,,0,0,0,0
+AraGPT2-Mega,American University of Beirut,2020-12-31,2020,2020.9973,1,21.301,Confident,Yes,,0,0,0,0
+Shortformer,"University of Washington,Facebook AI Research,Allen Institute for AI",2020-12-31,2020,2020.9973,1,18.4829,Confident,No,,0,0,0,0
+ERNIE-Doc (247M),Baidu,2020-12-31,2020,2020.9973,1,19.4815,Confident,Yes,,0,0,0,0
+"ERNIE-Doc Base (151M, WT103)",Baidu,2020-12-31,2020,2020.9973,1,18.2404,Confident,Yes,,0,0,0,0
+Subformer (122M),"National Institute of Advanced Industrial Science and Technology (AIST),University of Tokyo",2021-01-01,2021,2021,1,18.7114,Confident,No,,0,0,0,0
+Subformer (83M),"University of Tokyo,National Institute of Advanced Industrial Science and Technology (AIST)",2021-01-01,2021,2021,1,18.5441,Likely,No,,0,0,0,0
+Subformer (96M),"University of Tokyo,National Institute of Advanced Industrial Science and Technology (AIST)",2021-01-01,2021,2021,1,18.6075,Likely,No,,0,0,0,0
+CLIP (ViT L/14@336px),OpenAI,2021-01-05,2021,2021.011,1,22.0212,Confident,Yes,,0,0,0,0
+CLIP (ResNet-50),OpenAI,2021-01-05,2021,2021.011,0,,Likely,Yes,,0,0,0,0
+Transformer-XL + AutoDropout (WT2),"Google Brain,Carnegie Mellon University (CMU)",2021-01-05,2021,2021.011,0,,,No,,0,0,0,0
+Transformer-XL + AutoDropout (PTB),Google Research,2021-01-05,2021,2021.011,1,16.7622,Confident,No,,0,0,0,0
+Switch,Google,2021-01-11,2021,2021.0274,1,22.9149,Confident,Yes,True,0,0,0,0
+Wu Dao - Wen Yuan,Beijing Academy of Artificial Intelligence / BAAI,2021-01-11,2021,2021.0274,1,20.8131,Confident,No,,0,0,0,0
+Selfish-RNN (SNT-ASGD) Stacked LSTMs,"Eindhoven University of Technology,University of Twente",2021-01-22,2021,2021.0575,1,16.0711,Confident,Yes,,0,0,0,0
+Selfish-RNN (ON-LSTM),Eindhoven University of Technology,2021-01-22,2021,2021.0575,0,,Confident,No,,0,0,0,0
+Selfish-RNN (SNT-ASGD)RHNs,Eindhoven University of Technology,2021-01-22,2021,2021.0575,0,,Confident,No,,0,0,0,0
+Selfish-RNN (AWD-LSTM-MoS),Eindhoven University of Technology,2021-01-22,2021,2021.0575,0,,Confident,No,,0,0,0,0
+Linear Transformer (large),IDSIA,2021-02-22,2021,2021.1425,1,18.5899,Confident,No,,0,0,0,0
+Linear Transformer (small),"IDSIA,SUPSI",2021-02-22,2021,2021.1425,1,18.2381,Confident,No,,0,0,0,0
+SRU++ Large,ASAPP,2021-02-24,2021,2021.1479,1,19.3258,Confident,Yes,,0,0,0,0
+SRU++ Base,ASAPP,2021-02-24,2021,2021.1479,1,19.4136,Confident,No,,0,0,0,0
+SRU++ Large only 2 attention layers (k=5) (WT103),ASAPP,2021-02-24,2021,2021.1479,1,19.5519,Confident,No,,0,0,0,0
+Wu Dao - Wen Hui,Beijing Academy of Artificial Intelligence / BAAI,2021-03-01,2021,2021.1616,1,20.0649,Confident,,,0,0,0,0
+Wu Dao - Wen Lan,Beijing Academy of Artificial Intelligence / BAAI,2021-03-01,2021,2021.1616,1,21.8573,Confident,,,0,0,0,0
+M6-10B,"Tsinghua University,Alibaba",2021-03-01,2021,2021.1616,0,,,,,0,0,0,0
+M6-100B,"Tsinghua University,Alibaba",2021-03-01,2021,2021.1616,0,,,,,0,0,0,0
+RFA-GATE-Gaussian-Stateful Big,"University of Washington,DeepMind,Allen Institute for AI,Hebrew University of Jerusalem,The University of Hong Kong",2021-03-03,2021,2021.1671,1,18.8537,Confident,No,,0,0,0,0
+M6-T,Alibaba,2021-03-05,2021,2021.1726,1,21.7404,Likely,No,,0,0,0,0
+Generative BST,Facebook AI Research,2021-03-05,2021,2021.1726,1,22.1611,Confident,Yes,,0,0,0,0
+AraELECTRA,American University of Beirut,2021-03-07,2021,2021.1781,1,20.408,Confident,Yes,,0,0,0,0
+GLM-10B,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI,Massachusetts Institute of Technology (MIT),Shanghai Qi Zhi institute",2021-03-18,2021,2021.2082,1,21.6937,Likely,Yes,,0,0,0,0
+GLM-2B,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI,Massachusetts Institute of Technology (MIT)",2021-03-18,2021,2021.2082,0,,Confident,Yes,,0,0,0,0
+GLM-10B-bidirectional,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI,Massachusetts Institute of Technology (MIT)",2021-03-18,2021,2021.2082,0,,Confident,Yes,,0,0,0,0
+GLM-10B-unidirectional,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI,Massachusetts Institute of Technology (MIT)",2021-03-18,2021,2021.2082,0,,Confident,Yes,,0,0,0,0
+GPT-Neo-2.7B,EleutherAI,2021-03-21,2021,2021.2164,1,21.8976,Confident,Yes,,0,0,0,0
+GPT-Neo-2.7B (finetuned),EleutherAI,2021-03-21,2021,2021.2164,0,,Confident,No,,0,0,0,0
+GPT-Neo-2.7B (finetuned on PTB),EleutherAI,2021-03-21,2021,2021.2164,0,,Confident,No,,0,0,0,0
+GPT-Neo-125M,EleutherAI,2021-03-21,2021,2021.2164,0,,Confident,Yes,,0,0,0,0
+GPT-Neo-1.3B,EleutherAI,2021-03-21,2021,2021.2164,0,,Confident,Yes,,0,0,0,0
+GPT-Neo-125M (finetuned),EleutherAI,2021-03-21,2021,2021.2164,0,,Confident,No,,0,0,0,0
+GPT-Neo-1.3B (finetuned),EleutherAI,2021-03-21,2021,2021.2164,0,,Confident,No,,0,0,0,0
+T2R + Random Init,"University of Washington,Microsoft,DeepMind,Allen Institute for AI",2021-03-24,2021,2021.2247,1,19.4393,Likely,No,,0,0,0,0
+T2R 75% + Pretrain (WT-103),"University of Washington,Microsoft,DeepMind",2021-03-24,2021,2021.2247,1,19.1309,Confident,No,,0,0,0,0
+T2R + Pretrain,"University of Washington,Microsoft,DeepMind",2021-03-24,2021,2021.2247,1,19.1376,Confident,No,,0,0,0,0
+Unicorn,Allen Institute for AI,2021-03-24,2021,2021.2247,0,,Confident,Yes,,0,0,0,0
+TransfoRNN(d=1024)(2-layer) (WT2),Lenovo Research,2021-04-04,2021,2021.2548,0,,,No,,0,0,0,0
+TransfoRNN(d=1024)(2-layer) (PTB),Lenovo Research,2021-04-04,2021,2021.2548,0,,Confident,No,,0,0,0,0
+Transformer-C,University of Massachusetts Amherst,2021-04-08,2021,2021.2658,1,18.2759,Confident,No,,0,0,0,0
+Megatron-LM (1T),"Microsoft Research,Nvidia,Stanford University",2021-04-09,2021,2021.2685,0,,Confident,No,,0,0,0,0
+PLUG,Alibaba,2021-04-19,2021,2021.2959,1,22.5563,Confident,No,,0,0,0,0
+DiffQ Transformer (16L),Meta AI,2021-04-20,2021,2021.2986,1,19.48,Confident,No,,0,0,0,0
+PanGu-α,Huawei Noah's Ark Lab,2021-04-25,2021,2021.3123,1,22.7086,Likely,No,,0,0,0,0
+SPALM + kNN,DeepMind,2021-04-26,2021,2021.3151,0,,Unknown,No,,0,0,0,0
+GPT-J-6B,"EleutherAI,LAION",2021-05-01,2021,2021.3288,1,22.1761,Confident,Yes,,0,0,0,0
+Transformer-XL + SIS,INRIA,2021-05-03,2021,2021.3342,1,20.5781,Speculative,No,,0,0,0,0
+Fairseq + UID: variance,"Google AI,ETH Zurich,University of Cambridge",2021-05-15,2021,2021.3671,0,,Unknown,No,,0,0,0,0
+Multitask Unified Model (MUM),Google,2021-05-18,2021,2021.3753,0,,Unknown,No,,0,0,0,0
+ConSERT,"Meituan University,Beijing University of Posts and Telecommunications",2021-05-25,2021,2021.3945,1,20.4472,Confident,Yes,,0,0,0,0
+ByT5-XXL,"Google,Google Research",2021-05-28,2021,2021.4027,1,22.9085,Likely,Yes,,0,0,0,0
+Wu Dao 2.0,Beijing Academy of Artificial Intelligence / BAAI,2021-05-31,2021,2021.411,1,24.1885,Speculative,No,True,1,1,0,0
+CODA,"The University of Hong Kong,Sun Yat-sen University,Shanghai AI Lab",2021-05-31,2021,2021.411,0,,Confident,No,,0,0,0,0
+GPT2-Large+LHOPT,OpenAI,2021-06-02,2021,2021.4164,1,21.695,Speculative,No,,0,0,0,0
+AFP+FPI (PTB),University of Sheffield,2021-06-04,2021,2021.4219,1,14.349,Likely,No,,0,0,0,0
+AFP+FPI (WT2),University of Sheffield,2021-06-04,2021,2021.4219,1,15.8148,Confident,No,,0,0,0,0
+EMDR,"Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),McGill University,DeepMind",2021-06-09,2021,2021.4356,1,21.281,Confident,Yes,,0,0,0,0
+DeBERTa,Microsoft,2021-06-10,2021,2021.4384,1,22.413,Confident,Yes,,0,0,0,0
+ALIGN,Google Research,2021-06-11,2021,2021.4411,1,22.4148,Confident,No,,0,0,0,0
+Delta RNN (+ full context),"IDSIA,SUPSI,King Abdullah University of Science and Technology (KAUST)",2021-06-11,2021,2021.4411,1,18.0414,Speculative,No,,0,0,0,0
+CPM-2,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI",2021-06-24,2021,2021.4767,1,22.5563,Likely,,,0,0,0,0
+DEQ-Transformer (Post-LN) + Jacobian Regularisation,"Carnegie Mellon University (CMU),Intel Labs",2021-06-28,2021,2021.4877,1,19.4624,Likely,Yes,,0,0,0,0
+Adaptive Input Transformer + RD,"Microsoft Research Asia,Soochow University",2021-06-28,2021,2021.4877,1,19.9335,Likely,No,,0,0,0,0
+ERNIE 3.0,Baidu,2021-07-05,2021,2021.5068,1,22.3522,Confident,Yes,,0,0,0,0
+Codex,OpenAI,2021-07-07,2021,2021.5123,1,22.8659,Likely,No,,0,0,0,0
+FNetAR Medium,X-Mechanics,2021-07-22,2021,2021.5534,0,,,No,,0,0,0,0
+FMMformer (2-kernel fast weight + Band20),"University of California Los Angeles (UCLA),University of Utah",2021-08-05,2021,2021.5918,1,16.393,Speculative,No,,0,0,0,0
+Jurassic-1-Jumbo,AI21 Labs,2021-08-11,2021,2021.6082,1,23.5682,Confident,No,True,1,0,0,0
+Zidong Taichu,"Chinese Academy of Sciences,Wuhan AI Computing Center",2021-08-11,2021,2021.6082,1,20.904,Confident,Yes,,0,0,0,0
+"GPT-2 (1.5B, Curriculum Learning 45K)",Microsoft,2021-08-13,2021,2021.6137,1,21.3768,Likely,No,,0,0,0,0
+"GPT-2 (117M, SLW 110K)",Microsoft,2021-08-13,2021,2021.6137,1,20.0422,Confident,No,,0,0,0,0
+XLMR-XXL,Facebook AI Research,2021-08-17,2021,2021.6247,1,22.5271,Confident,Yes,,0,0,0,0
+"ALiBi (L=3072, Lvalid = 3072)","University of Washington,Facebook AI Research,Allen Institute for AI",2021-08-27,2021,2021.6521,1,20.9085,Confident,Yes,,0,0,0,0
+$\infty$-former (SM),"Universidade de Lisboa (ULisboa),DeepMind",2021-09-01,2021,2021.6658,1,22.0792,Speculative,No,,0,0,0,0
+FLAN 137B,Google Research,2021-09-03,2021,2021.6712,1,24.3111,Confident,No,True,1,1,0,0
+MEB,Microsoft,2021-09-04,2021,2021.674,0,,Confident,No,,0,0,0,0
+RNS-RNN,University of Notre Dame,2021-09-05,2021,2021.6767,0,,Confident,No,,0,0,0,0
+PermuteFormer,Peking University,2021-09-06,2021,2021.6795,1,18.4433,Speculative,No,,0,0,0,0
+NLM,"Carnegie Mellon University (CMU),University of California San Diego",2021-09-09,2021,2021.6877,1,19.4445,Confident,No,,0,0,0,0
+HyperCLOVA 82B,"NAVER,Search Solutions",2021-09-10,2021,2021.6904,1,23.1691,Confident,No,,1,0,0,0
+HyperCLOVA 204B,NAVER,2021-09-10,2021,2021.6904,1,23.301,Speculative,No,True,1,0,0,0
+PLATO-XL,Baidu,2021-09-20,2021,2021.7178,1,21.9956,Confident,Yes,,0,0,0,0
+Turing ULRv5,Microsoft,2021-09-28,2021,2021.7397,1,22.4622,Confident,No,,0,0,0,0
+M6-10T,Alibaba,2021-10-08,2021,2021.7671,1,21.7427,Confident,No,,0,0,0,0
+Megatron-Turing NLG 530B,"Microsoft,Nvidia",2021-10-11,2021,2021.7753,1,23.9338,Confident,No,True,1,0,0,0
+Yuan 1.0,Inspur,2021-10-12,2021,2021.7781,1,23.5488,Confident,No,True,1,0,0,0
+TOME,"University of Southern California,Google",2021-10-12,2021,2021.7781,1,21.0162,Likely,No,,0,0,0,0
+T0-XXL,"Hugging Face,Brown University",2021-10-15,2021,2021.7863,1,20.9629,Confident,Yes,,0,0,0,0
+KnGPT2,"Huawei Noah's Ark Lab,McGill University",2021-10-15,2021,2021.7863,1,20.8998,Speculative,No,,0,0,0,0
+PAGnol-XL,"LightOn,Laboratoire de Physique de l'Ecole Normale (LPENS),INRIA",2021-10-16,2021,2021.789,1,20.4136,Confident,No,,0,0,0,0
+GPT-2 (fine-tuned with HYDRA),University of California San Diego,2021-10-16,2021,2021.789,1,21.2833,Confident,No,,0,0,0,0
+MGK 4 heads (medium),"FPT Software AI Center,University of California Los Angeles (UCLA),VinUniversity,Deezer Research,Rice University,University of Texas at Austin",2021-10-16,2021,2021.789,1,18.9494,Confident,No,,0,0,0,0
+MGK 8 heads (small),"FPT Software AI Center,University of California Los Angeles (UCLA),VinUniversity,Deezer Research,Rice University,University of Texas at Austin",2021-10-16,2021,2021.789,1,18.4722,Confident,No,,0,0,0,0
+base LM+GNN+kNN,"Shannon.AI,Nanjing University,Nanyang Technological University,Zhejiang University (ZJU)",2021-10-17,2021,2021.7918,1,19.7209,Confident,Yes,,0,0,0,0
+base LM+GNN (WT103),"Shannon.AI,Nanjing University,Nanyang Technological University,Zhejiang University (ZJU)",2021-10-17,2021,2021.7918,0,,Confident,No,,0,0,0,0
+WD+LR+M,"University of Cambridge,Alan Turing Institute",2021-10-20,2021,2021.8,0,,Unknown,No,,0,0,0,0
+Cloob,"Johannes Kepler University,HERE Technologies,Institute of Advanced Research in Artificial Intelligence",2021-10-21,2021,2021.8027,0,,,,,0,0,0,0
+Scatterbrain,"Stanford University,Adobe,University at Buffalo",2021-10-28,2021,2021.8219,0,,Unknown,No,,0,0,0,0
+S4,Stanford University,2021-10-31,2021,2021.8301,1,19.8939,Likely,Yes,,0,0,0,0
+CodeT5-base,"Salesforce,Nanyang Technological University",2021-11-01,2021,2021.8329,1,21.1931,Likely,Yes,,0,0,0,0
+GPT2+CoreLM+Fine-Tuning,Aristotle University of Thessaloniki,2021-11-04,2021,2021.8411,1,20.0691,Likely,No,,0,0,0,0
+GPT-2 (AMPS),University of California (UC) Berkeley,2021-11-08,2021,2021.8521,0,,Speculative,,,0,0,0,0
+Japanese dialog transformers,NTT Communication Science Laboratories,2021-11-09,2021,2021.8548,0,,,Yes,,0,0,0,0
+KoGPT,Kakao,2021-11-12,2021,2021.863,0,,Speculative,Yes,,0,0,0,0
+A.X (Adot) 18B,SK Telecom,2021-11-15,2021,2021.8712,1,18.1303,Speculative,,,0,0,0,0
+DeBERTaV3large,Microsoft Research,2021-11-18,2021,2021.8795,1,20.0294,Likely,Yes,,0,0,0,0
+NÜWA,"Microsoft Research,Peking University",2021-11-24,2021,2021.8959,1,21.8601,Confident,No,,0,0,0,0
+Quantized ADMM,"Chinese University of Hong Kong (CUHK),Microsoft",2021-11-29,2021,2021.9096,0,,Unknown,No,,0,0,0,0
+Transformer LM + MinSen,Chinese University of Hong Kong (CUHK),2021-11-29,2021,2021.9096,0,,Unknown,No,,0,0,0,0
+GPT-2-Medium+Pixelfly,"Stanford University,SambaNova Systems, Inc,Peking University,Adobe,University at Buffalo",2021-11-30,2021,2021.9123,1,19.0985,Confident,No,,0,0,0,0
+GPT-2-Small+Pixelfly,"Stanford University,SambaNova Systems, Inc,Peking University,Adobe,University at Buffalo",2021-11-30,2021,2021.9123,1,18.6235,Confident,No,,0,0,0,0
+T-NLRv5 XXL,Microsoft,2021-12-03,2021,2021.9205,0,,Confident,No,,0,0,0,0
+Gopher (280B),DeepMind,2021-12-08,2021,2021.9342,1,23.8,Confident,No,True,1,0,0,0
+Gopher (7.1B),DeepMind,2021-12-08,2021,2021.9342,0,,Confident,No,,0,0,0,0
+Engine-XL(NE),Boston University,2021-12-11,2021,2021.9425,0,,,Yes,,0,0,0,0
+Engine-Base (NE),Boston University,2021-12-11,2021,2021.9425,0,,Confident,Yes,,0,0,0,0
+Engine-Medium(NE),Boston University,2021-12-11,2021,2021.9425,0,,Confident,Yes,,0,0,0,0
+GLaM,Google,2021-12-13,2021,2021.9479,1,23.5607,Confident,No,,1,0,0,0
+EXAONE 1.0,LG,2021-12-14,2021,2021.9507,1,24.2293,Speculative,No,True,1,1,0,0
+LongT5,Google Research,2021-12-15,2021,2021.9534,0,,Confident,Yes,,0,0,0,0
+HSO,Toyota Technological Institute at Chicago,2021-12-16,2021,2021.9562,1,21.3564,Speculative,No,,0,0,0,0
+Contriever,"Meta AI,University College London (UCL),PSL University,Université Grenoble Alpes",2021-12-16,2021,2021.9562,1,20.1959,Likely,Yes,,0,0,0,0
+MoE-1.1T,Meta AI,2021-12-20,2021,2021.9671,1,22.3477,Confident,Yes,,0,0,0,0
+Fairseq-dense 13B,Meta AI,2021-12-20,2021,2021.9671,1,22.5141,Likely,Yes,,0,0,0,0
+XGLM-7.5B,"Meta AI,Facebook AI Research",2021-12-20,2021,2021.9671,1,22.3522,Confident,Yes,,0,0,0,0
+ERNIE 3.0 Titan,"Baidu,Peng Cheng Laboratory",2021-12-23,2021,2021.9753,1,24.0179,Confident,No,True,1,1,0,0
+ERNIE-ViLG,Baidu,2021-12-31,2021,2021.9973,0,,,No,,0,0,0,0
+Japanese-GPT-1B,rinna,2022-01-19,2022,2022.0493,0,,Confident,Yes,,0,0,0,0
+data2vec (language),Meta AI,2022-01-20,2022,2022.0521,0,,Likely,Yes,,0,0,0,0
+OntoProtein,Zhejiang University (ZJU),2022-01-23,2022,2022.0603,0,,Likely,Yes,,0,0,0,0
+Primer (GPT-3 XL-like 1.9B),Google Brain,2022-01-24,2022,2022.063,1,22.3434,Confident,No,,0,0,0,0
+SPALM + RelationLM,"DeepMind,University of Oxford",2022-01-24,2022,2022.063,0,,,No,,0,0,0,0
+Transformer-XL + RelationLM,"DeepMind,University of Oxford",2022-01-24,2022,2022.063,0,,,No,,0,0,0,0
+InstructGPT 175B,OpenAI,2022-01-27,2022,2022.0712,1,23.504,Confident,No,,1,0,0,0
+InstructGPT 6B,OpenAI,2022-01-27,2022,2022.0712,0,,Confident,No,,0,0,0,0
+InstructGPT 1.3B,OpenAI,2022-01-27,2022,2022.0712,0,,Confident,No,,0,0,0,0
+InstructGPT 350M,OpenAI,2022-01-27,2022,2022.0712,0,,Confident,,,0,0,0,0
+AlphaCode,DeepMind,2022-02-02,2022,2022.0877,1,23.3766,Confident,No,,1,0,0,0
+RETRO-7B,DeepMind,2022-02-07,2022,2022.1014,1,22.2253,Confident,No,,0,0,0,0
+GPT-NeoX-20B,EleutherAI,2022-02-09,2022,2022.1068,1,22.9692,Confident,Yes,,0,0,0,0
+LaMDA,Google,2022-02-10,2022,2022.1096,1,23.5502,Confident,No,,1,0,0,0
+ST-MoE,"Google,Google Brain,Google Research",2022-02-17,2022,2022.1288,1,23.4624,Likely,No,,1,0,0,0
+PolyCoder,Carnegie Mellon University (CMU),2022-02-26,2022,2022.1534,1,21.0414,Likely,Yes,,0,0,0,0
+DeepNet,Microsoft Research,2022-03-01,2022,2022.1616,0,,Confident,No,,0,0,0,0
+Statement Curriculum Learning,OpenAI,2022-03-02,2022,2022.1644,1,22.2529,Likely,No,,0,0,0,0
+GPT3-6.7B + muP,"Microsoft,OpenAI",2022-03-07,2022,2022.1781,1,22.1072,Confident,No,,0,0,0,0
+GPT-3.5 (davinci-002),OpenAI,2022-03-15,2022,2022.2,1,24.4113,Speculative,No,True,1,1,0,0
+"Segatron-XL large, M=384 + HCP","Microsoft Research,University of Waterloo",2022-03-21,2022,2022.2164,1,19.4232,Confident,No,,0,0,0,0
+Transformer Large + HCP,"University of Waterloo,Microsoft Research",2022-03-21,2022,2022.2164,1,18.7825,Confident,No,,0,0,0,0
+"Segatron -XL base, M=150 + HCP","Microsoft Research,University of Waterloo",2022-03-21,2022,2022.2164,1,18.2405,Confident,No,,0,0,0,0
+MemSizer (language modeling),"Meta AI,Chinese University of Hong Kong (CUHK)",2022-03-23,2022,2022.2219,1,18.8633,Likely,No,,0,0,0,0
+BaGuaLu,"Tsinghua University,Zhejiang Lab,Beijing Academy of Artificial Intelligence / BAAI,Alibaba",2022-03-28,2022,2022.2356,0,,,,,0,0,0,0
+Chinchilla,DeepMind,2022-03-29,2022,2022.2384,1,23.7604,Confident,No,,1,0,0,0
+NoPos,"Tel Aviv University,University of Washington,Intel Labs,Meta AI",2022-03-30,2022,2022.2411,1,19.3215,Confident,No,,0,0,0,0
+Monarch-GPT-2-Medium,"Stanford University,University at Buffalo,University of Michigan",2022-04-01,2022,2022.2466,1,20.6395,Confident,No,,0,0,0,0
+Monarch-GPT-2-Small,"Stanford University,University at Buffalo,University of Michigan",2022-04-01,2022,2022.2466,1,19.9542,Confident,No,,0,0,0,0
+PaLM (540B),Google Research,2022-04-04,2022,2022.2548,1,24.4026,Confident,No,True,1,1,0,0
+Anthropic LM 52B,Anthropic,2022-04-12,2022,2022.2767,0,,Confident,No,,0,0,0,0
+VLM-4,LightOn,2022-04-12,2022,2022.2767,0,,Unknown,No,,0,0,0,0
+Sparse all-MLP,Meta AI,2022-04-14,2022,2022.2822,1,20.7261,Confident,No,,0,0,0,0
+LaMemo,"Tsinghua University,NetEase,Oppo Mobile Telecommunications",2022-04-15,2022,2022.2849,0,,,Yes,,0,0,0,0
+Flamingo,DeepMind,2022-04-29,2022,2022.3233,1,23.3404,Confident,No,,1,0,0,0
+OPT-175B,Meta AI,2022-05-02,2022,2022.3315,1,23.6335,Confident,Yes,,1,0,0,0
+Jurassic-X,AI21 Labs,2022-05-03,2022,2022.3342,0,,,No,,0,0,0,0
+DeBERTaV3large + KEAR,Microsoft,2022-05-04,2022,2022.337,0,,Confident,No,,0,0,0,0
+UL2,"Google Research,Google Brain",2022-05-10,2022,2022.3534,1,23.0792,Confident,Yes,,1,0,0,0
+Gato,DeepMind,2022-05-12,2022,2022.3589,1,21.6042,Confident,No,,0,0,0,0
+SimCSE,"Princeton University,Tsinghua University",2022-05-18,2022,2022.3753,0,,Likely,Yes,,0,0,0,0
+LSTM+GraB,Cornell University,2022-05-22,2022,2022.3863,0,,Unknown,No,,0,0,0,0
+TRIMELMext (247M),Princeton University,2022-05-25,2022,2022.3945,1,19.4942,Confident,Yes,,0,0,0,0
+TRIMELMext (7M),Princeton University,2022-05-25,2022,2022.3945,1,17.3139,Confident,Yes,,0,0,0,0
+TRIMELMlong (150M),Princeton University,2022-05-25,2022,2022.3945,1,18.8116,Confident,Yes,,0,0,0,0
+GPT-2 Medium (FlashAttention),"Stanford University,University at Buffalo",2022-05-27,2022,2022.4,1,20.9508,Confident,Yes,,0,0,0,0
+B2T connection (16L),"LINE Corporation,Tohoku University",2022-06-01,2022,2022.4137,1,19.4472,Confident,Yes,,0,0,0,0
+LIMoE-H/14,Google,2022-06-06,2022,2022.4274,1,22.2553,Confident,No,,0,0,0,0
+DITTO,"Tsinghua University,Apple,Westlake University,Chinese University of Hong Kong (CUHK)",2022-06-06,2022,2022.4274,1,18.5208,Confident,No,,0,0,0,0
+BIG-G 137B,Google,2022-06-09,2022,2022.4356,1,23.7482,Confident,No,,1,0,0,0
+MetaLM,Microsoft Research,2022-06-13,2022,2022.4466,0,,Speculative,No,,0,0,0,0
+EGRU (WT2),"Ruhr University Bochum,Technische Universität Dresden,University of London",2022-06-13,2022,2022.4466,1,18.3464,Confident,No,,0,0,0,0
+EGRU (PTB),"Ruhr University Bochum,Technische Universität Dresden,University of London",2022-06-13,2022,2022.4466,0,,Confident,No,,0,0,0,0
+Unified-IO (XL),"Allen Institute for AI,University of Washington",2022-06-17,2022,2022.4575,1,21.5441,Speculative,Yes,,0,0,0,0
+OPT-2.7B (finetuned on PTB),Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-1.3B,Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-1.3B (finetuned on PTB),Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-2.7B (finetuned on WT2),Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-125M (finetuned),Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-6.7B,Meta AI,2022-06-21,2022,2022.4685,1,22.0813,Confident,Yes,,0,0,0,0
+OPT-66B,Meta AI,2022-06-21,2022,2022.4685,1,23.0414,Confident,Yes,,1,0,0,0
+OPT-350M,Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-2.7B,Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-125M (finetuned on PTB),Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+OPT-30B,Meta AI,2022-06-21,2022,2022.4685,1,22.7324,Confident,Yes,,0,0,0,0
+OPT-1.3B (finetuned),Meta AI,2022-06-21,2022,2022.4685,0,,Confident,Yes,,0,0,0,0
+CodeGeeX,"Z.ai (Zhipu AI),Tsinghua University",2022-06-22,2022,2022.4712,1,22.8215,Confident,Yes,,0,0,0,0
+YaLM,Yandex,2022-06-23,2022,2022.474,1,23.3424,Likely,Yes,,1,0,0,0
+CodeWhisperer,Amazon,2022-06-24,2022,2022.4767,0,,Unknown,No,,0,0,0,0
+GPT-SW3,"AI Sweden,RISE",2022-06-25,2022,2022.4795,1,21.2218,Confident,No,,0,0,0,0
+Minerva (540B),Google,2022-06-29,2022,2022.4904,1,24.438,Confident,No,True,1,1,0,0
+Drahim PFM AI,Drahim,2022-06-30,2022,2022.4932,0,,Unknown,No,,0,0,0,0
+WebGPT,OpenAI,2022-07-01,2022,2022.4959,0,,Confident,No,,0,0,0,0
+BLOOM-7.1B,"Hugging Face,BigScience",2022-07-05,2022,2022.5068,1,22.1765,Confident,Yes,,0,0,0,0
+CodeT5-large,Salesforce,2022-07-05,2022,2022.5068,1,21.4346,Likely,Yes,,0,0,0,0
+BLOOM-1.7B,"Hugging Face,BigScience",2022-07-05,2022,2022.5068,0,,Confident,Yes,,0,0,0,0
+BLOOM-560M,"Hugging Face,BigScience",2022-07-05,2022,2022.5068,0,,Confident,Yes,,0,0,0,0
+BLOOM-1B,"Hugging Face,BigScience",2022-07-05,2022,2022.5068,0,,Confident,Yes,,0,0,0,0
+BLOOM-3B,"Hugging Face,BigScience",2022-07-05,2022,2022.5068,0,,Confident,Yes,,0,0,0,0
+NLLB,Meta AI,2022-07-06,2022,2022.5096,1,22.2433,Confident,Yes,,0,0,0,0
+BLOOM-176B,"Hugging Face,BigScience",2022-07-11,2022,2022.5233,1,23.5631,Confident,Yes,,1,0,0,0
+Delphi,"Allen Institute for AI,University of Washington",2022-07-12,2022,2022.526,0,,Speculative,No,,0,0,0,0
+Transformer-XL + RMT,"Moscow Institute of Physics and Technology,AIRI Artificial Intelligence Research Institute",2022-07-14,2022,2022.5315,1,18.8315,Speculative,No,,0,0,0,0
+YuYan 11B,"Hong Kong Baptist University,NetEase",2022-07-15,2022,2022.5342,0,,Confident,,,0,0,0,0
+GPT-NeoX-Japanese,Abeja,2022-07-27,2022,2022.5671,0,,Confident,Yes,,0,0,0,0
+AlexaTM 20B,Amazon,2022-08-02,2022,2022.5836,1,23.3104,Confident,No,,1,0,0,0
+GLM-130B,Tsinghua University,2022-08-04,2022,2022.589,1,23.5501,Confident,Yes,,1,0,0,0
+SGPT BE 5.8B,Peking University,2022-08-05,2022,2022.5918,0,,Confident,Yes,,0,0,0,0
+BlenderBot 3,"McGill University,Meta AI,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2022-08-10,2022,2022.6055,1,23.6335,Likely,Yes,,1,0,0,0
+Luminous-supreme,Aleph Alpha,2022-08-15,2022,2022.6192,1,23.5498,Confident,No,,1,0,0,0
+Luminous-extended,Aleph Alpha,2022-08-15,2022,2022.6192,1,23.0008,Confident,No,,1,0,0,0
+Luminous-base,Aleph Alpha,2022-08-15,2022,2022.6192,1,22.5007,Confident,No,,0,0,0,0
+BEIT-3,Microsoft,2022-08-22,2022,2022.6384,1,19.8451,Likely,Yes,,0,0,0,0
+PaLI,Google,2022-09-14,2022,2022.7014,1,23.2279,Likely,No,,1,0,0,0
+ACT-1,Unknown,2022-09-14,2022,2022.7014,0,,Likely,No,,0,0,0,0
+NeMO Megatron GPT 20B,Nvidia,2022-09-15,2022,2022.7041,0,,Confident,Yes,,0,0,0,0
+CPM-Ant,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI,ModelBest,OpenBMB (Open Lab for Big Model Base)",2022-09-22,2022,2022.7233,1,22.3019,Confident,Yes,,0,0,0,0
+Sparrow,DeepMind,2022-09-28,2022,2022.7397,0,,Confident,No,,0,0,0,0
+NMST+GPT-2,New York University (NYU),2022-10-03,2022,2022.7534,1,20.0806,Confident,No,,0,0,0,0
+VRNS-RNN-3-3-5,University of Notre Dame,2022-10-04,2022,2022.7562,0,,,No,,0,0,0,0
+Decaying Fast Weights Transformer (WT-103),Jenni,2022-10-09,2022,2022.7699,1,19.8976,Confident,No,,0,0,0,0
+TPM-LVD,University of California Los Angeles (UCLA),2022-10-10,2022,2022.7726,0,,,No,,0,0,0,0
+Instruct-GPT + Mind's Eye,"Google,Dartmouth College",2022-10-11,2022,2022.7753,0,,Confident,No,,0,0,0,0
+GPT-2 + Progressive LRD,"Huawei,Huawei Noah's Ark Lab",2022-10-12,2022,2022.7781,1,20.8996,Speculative,No,,0,0,0,0
+U-PaLM (540B),Google,2022-10-20,2022,2022.8,1,24.4031,Confident,No,True,1,1,0,0
+LMSI-Palm,"Google,University of Illinois Urbana-Champaign (UIUC)",2022-10-20,2022,2022.8,0,,Confident,No,,0,0,0,0
+Flan-PaLM 540B,Google,2022-10-20,2022,2022.8,1,24.4048,Confident,No,True,1,1,0,0
+Flan-T5 11B,Google,2022-10-20,2022,2022.8,1,22.5185,Confident,Yes,,0,0,0,0
+Verbatim Memory Transformer (182M),"Johns Hopkins University,New York University (NYU)",2022-10-24,2022,2022.811,0,,,No,,0,0,0,0
+Verbatim Memory Transformer (117M),"Johns Hopkins University,New York University (NYU)",2022-10-24,2022,2022.811,0,,Confident,No,,0,0,0,0
+Verbatim Memory Transformer (108M),"Johns Hopkins University,New York University (NYU)",2022-10-24,2022,2022.811,1,17.9941,Confident,No,,0,0,0,0
+Tk-Instruct,"University of Washington,Arizona State University,Allen Institute for AI",2022-10-24,2022,2022.811,0,,Speculative,Yes,,0,0,0,0
+ADP-FAIRSEQ + NGRAMRES,"Nara Institute of Science and Technology,Chinese University of Hong Kong (CUHK),Tsinghua University",2022-10-26,2022,2022.8164,1,17.1752,Speculative,No,,0,0,0,0
+XY-LENTXL,Microsoft,2022-10-26,2022,2022.8164,1,21.8573,Confident,No,,0,0,0,0
+retrieval-quality-kNN-LMs,University of Massachusetts Amherst,2022-10-28,2022,2022.8219,0,,,No,,0,0,0,0
+Transformer-XL + PowerSGD + L-Greco,"Institute of Science and Technology Austria (ISTA),Neural Magic",2022-10-31,2022,2022.8301,1,18.1189,Confident,No,,0,0,0,0
+Mogrifier RLSTM (WT2),DeepMind,2022-11-03,2022,2022.8384,1,17.1461,Confident,No,,0,0,0,0
+Mogrifier RLSTM (PTB),DeepMind,2022-11-03,2022,2022.8384,1,16.8534,Confident,No,,0,0,0,0
+BLOOMZ-176B,Hugging Face,2022-11-03,2022,2022.8384,0,,Likely,Yes,,0,0,0,0
+mT0-13B,"Hugging Face,BigScience",2022-11-03,2022,2022.8384,0,,Confident,Yes,,0,0,0,0
+AltCLIP_M9,Beijing Academy of Artificial Intelligence / BAAI,2022-11-12,2022,2022.863,0,,Unknown,Yes,,0,0,0,0
+Galactica,Meta AI,2022-11-16,2022,2022.874,1,23.5105,Likely,Yes,,1,0,0,0
+Luminous Sparse,"Aleph Alpha,Graphcore",2022-11-16,2022,2022.874,0,,Confident,No,,0,0,0,0
+Fusion in Encoder,Samsung,2022-11-18,2022,2022.8795,1,20.1139,Likely,No,,0,0,0,0
+ALM 1.0,Beijing Academy of Artificial Intelligence / BAAI,2022-11-28,2022,2022.9068,0,,Speculative,No,,0,0,0,0
+GPT-3.5 (davinci-003),OpenAI,2022-11-28,2022,2022.9068,0,,Likely,,,0,0,0,0
+Transformer + GFM,Nanjing University,2022-12-01,2022,2022.9151,1,18.8886,Confident,No,,0,0,0,0
+Vega v2,"Wuhan University,JD Explore Academy,Shanghai AI Lab,Nanyang Technological University,Washington University in St Louis,Chongqing University of Posts and Telecommunications,University of Sydney",2022-12-04,2022,2022.9233,1,22.8899,Confident,No,,0,0,0,0
+Transformer-XL + FWL,Google Research,2022-12-05,2022,2022.926,0,,,No,,0,0,0,0
+text-embedding-ada-002,OpenAI,2022-12-15,2022,2022.9534,0,,Unknown,,,0,0,0,0
+OPT-IML (175B),Meta AI,2022-12-22,2022,2022.9726,1,23.6335,Likely,Yes,,1,0,0,0
+Hybrid H3-2.7B,"Stanford University,University at Buffalo",2022-12-28,2022,2022.989,1,21.8116,Likely,Yes,,0,0,0,0
+Hybrid H3-125M,"Stanford University,University at Buffalo",2022-12-28,2022,2022.989,0,,Confident,Yes,,0,0,0,0
+Hybrid H3-355M,"Stanford University,University at Buffalo",2022-12-28,2022,2022.989,0,,Confident,Yes,,0,0,0,0
+Hybrid H3-1.3B,"Stanford University,University at Buffalo",2022-12-28,2022,2022.989,0,,Confident,Yes,,0,0,0,0
+SparseOPT-175B,"Institute of Science and Technology Austria (ISTA),Neural Magic",2023-01-02,2023,2023.0027,1,23.1987,Confident,No,,1,0,0,0
+SparseOPT-66B,Institute of Science and Technology Austria (ISTA),2023-01-02,2023,2023.0027,0,,Confident,No,,0,0,0,0
+SparseOPT-13B,Institute of Science and Technology Austria (ISTA),2023-01-02,2023,2023.0027,0,,Confident,No,,0,0,0,0
+SparseOPT-30B,Institute of Science and Technology Austria (ISTA),2023-01-02,2023,2023.0027,0,,Confident,No,,0,0,0,0
+SantaCoder,"Hugging Face,ServiceNow,Massachusetts Institute of Technology (MIT),Wellesley College,Saama,EleutherAI,Huawei Noah's Ark Lab,Carnegie Mellon University (CMU)",2023-01-09,2023,2023.0219,1,21.3222,Confident,Yes,,0,0,0,0
+Operator,OpenAI,2023-01-23,2023,2023.0603,0,,Unknown,No,,0,0,0,0
+GPT-2+Active-SGD (WT2),University of Montreal / Université de Montréal,2023-01-24,2023,2023.063,1,17.4736,Likely,No,,0,0,0,0
+mini-GPT-2+Active-AdamW,HEC Montreal,2023-01-24,2023,2023.063,0,,Unknown,No,,0,0,0,0
+Flan T5-XXL + BLIP-2,Salesforce Research,2023-01-30,2023,2023.0795,0,,Confident,Yes,,0,0,0,0
+BLIP-2 (Q-Former),Salesforce Research,2023-01-30,2023,2023.0795,1,21.0792,Confident,Yes,,0,0,0,0
+CD-GraB (WT103),Cornell University,2023-02-02,2023,2023.0877,0,,,No,,0,0,0,0
+CD-GraB (WT2),Cornell University,2023-02-02,2023,2023.0877,0,,Unknown,No,,0,0,0,0
+ProteinDT,"University of California (UC) Berkeley,California Institute of Technology,University of Toronto,University of Wisconsin Madison,Texas A&M,Nvidia,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-09,2023,2023.1068,0,,Likely,Yes,,0,0,0,0
+ToolFormer,Meta AI,2023-02-09,2023,2023.1068,0,,Confident,,,0,0,0,0
+Anthropic LM 175B,Anthropic,2023-02-15,2023,2023.1233,0,,Confident,No,,0,0,0,0
+E-SPA,"University of Oxford,DeepMind",2023-02-20,2023,2023.137,0,,,No,,0,0,0,0
+Hyena-3-slim,"Stanford University,University of Montreal / Université de Montréal,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-21,2023,2023.1397,0,,Unknown,No,,0,0,0,0
+Hyena 1.3B,"Stanford University,University of Montreal / Université de Montréal,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-21,2023,2023.1397,1,19.6776,Likely,No,,0,0,0,0
+Hyena-2 355M,"Stanford University,University of Montreal / Université de Montréal,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-21,2023,2023.1397,1,19.5944,Confident,No,,0,0,0,0
+Hyena-2 153M,"Stanford University,University of Montreal / Université de Montréal,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-21,2023,2023.1397,1,19.2718,Confident,Yes,,0,0,0,0
+LLaMA-65B,Meta AI,2023-02-24,2023,2023.1479,1,23.7404,Confident,Yes,,1,0,0,0
+LLaMA-7B,Meta AI,2023-02-24,2023,2023.1479,1,22.6021,Confident,Yes,,0,0,0,0
+CodeGen-Mono 16.1B,Salesforce,2023-02-27,2023,2023.1562,0,,Likely,Yes,,0,0,0,0
+LLaMA-13B,Meta AI,2023-02-27,2023,2023.1562,1,22.8921,Confident,Yes,,0,0,0,0
+LLaMA-33B,Meta AI,2023-02-27,2023,2023.1562,1,23.4362,Confident,Yes,,1,0,0,0
+Cohere Command,Cohere,2023-03-01,2023,2023.1616,0,,Speculative,No,,0,0,0,0
+Palmyra Large 20B,Writer,2023-03-01,2023,2023.1616,1,22.9823,Speculative,Yes,,0,0,0,0
+Jurassic-2 Jumbo,AI21 Labs,2023-03-01,2023,2023.1616,0,,,No,,0,0,0,0
+gpt-sw3-40b,AI Sweden,2023-03-01,2023,2023.1616,1,22.8854,Confident,Yes,,0,0,0,0
+MengziGPT-General-7B,Langboat,2023-03-01,2023,2023.1616,0,,Confident,,,0,0,0,0
+Kosmos-1,Microsoft,2023-03-01,2023,2023.1616,1,21.5386,Likely,No,,0,0,0,0
+Flan UL2,Google Brain,2023-03-03,2023,2023.1671,0,,Confident,Yes,,0,0,0,0
+PaLM-E,"Google,TU Berlin",2023-03-06,2023,2023.1753,0,,Likely,No,,0,0,0,0
+Pythia-Chat-Base-7B-v0.16,Together,2023-03-08,2023,2023.1808,0,,Confident,Yes,,0,0,0,0
+Alpaca,Stanford University,2023-03-13,2023,2023.1945,0,,Confident,Yes,,0,0,0,0
+Claude,Anthropic,2023-03-14,2023,2023.1973,0,,Unknown,No,,0,0,0,0
+GPT-4 (Mar 2023),OpenAI,2023-03-15,2023,2023.2,1,25.3222,Likely,No,True,1,1,1,0
+Falcon-40B,Technology Innovation Institute,2023-03-15,2023,2023.2,1,23.3802,Confident,Yes,,1,0,0,0
+RIO,West Lake Xinchen / Xinchen AI / 西湖心辰（杭州）科技有限公司,2023-03-15,2023,2023.2,0,,Likely,,,0,0,0,0
+PanGu-Σ,Huawei Noah's Ark Lab,2023-03-20,2023,2023.2137,1,23.6693,Confident,No,,1,0,0,0
+Sparse Wide GPT-3 Small,Cerebras Systems,2023-03-21,2023,2023.2164,1,18.273,Speculative,No,,0,0,0,0
+LightOn Mini,LightOn,2023-03-21,2023,2023.2164,1,23.3802,Confident,No,,1,0,0,0
+CPM-Bee,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI,ModelBest,OpenBMB (Open Lab for Big Model Base)",2023-03-24,2023,2023.2247,1,22.779,Confident,Yes,,0,0,0,0
+minChatGPT,Stanford University,2023-03-24,2023,2023.2247,0,,Confident,Yes,,0,0,0,0
+BELLE-7B-0.6M,KE Holdings Inc. (“Beike”),2023-03-26,2023,2023.2301,0,,Confident,Yes,,0,0,0,0
+Vicuna-13B v0,"Large Model Systems Organization,University of California (UC) Berkeley",2023-03-30,2023,2023.2411,0,,Likely,Yes,,0,0,0,0
+BloombergGPT,"Bloomberg,Johns Hopkins University",2023-03-30,2023,2023.2411,1,23.3729,Confident,No,,1,0,0,0
+Vicuna-7B v0,"Large Model Systems Organization,University of California (UC) Berkeley",2023-03-30,2023,2023.2411,0,,Likely,Yes,,0,0,0,0
+Yiye Qingzhou,EFFYIC (识因智能),2023-04-01,2023,2023.2466,0,,Confident,,,0,0,0,0
+Pythia-12b,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,22.3343,Confident,Yes,,0,0,0,0
+Pythia-2.8b,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,21.7023,Confident,Yes,,0,0,0,0
+Pythia-6.9b,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,22.0941,Confident,Yes,,0,0,0,0
+Pythia-160m,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,20.4592,Confident,Yes,,0,0,0,0
+Pythia-1b,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,21.255,Confident,Yes,,0,0,0,0
+Pythia-1.4b,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,21.4012,Confident,Yes,,0,0,0,0
+Pythia-70m,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,20.1004,Confident,Yes,,0,0,0,0
+Pythia-410m,"EleutherAI,Booz Allen Hamilton, McLean,University of Cambridge,Indraprastha Institute of Information Technology
+Delhi,Stability AI,datasaur.ai,University of Amsterdam",2023-04-03,2023,2023.2521,1,20.8679,Confident,Yes,,0,0,0,0
+BELLE-7B-0.2M,KE Holdings Inc. (“Beike”),2023-04-05,2023,2023.2575,0,,Confident,Yes,,0,0,0,0
+BELLE-7B-1M,KE Holdings Inc. (“Beike”),2023-04-05,2023,2023.2575,0,,Confident,Yes,,0,0,0,0
+BELLE-7B-2M,KE Holdings Inc. (“Beike”),2023-04-05,2023,2023.2575,0,,Confident,Yes,,0,0,0,0
+Cerebras-GPT-13B,Cerebras Systems,2023-04-06,2023,2023.2603,1,22.3617,Confident,Yes,,0,0,0,0
+Incoder-6.7B,"Facebook AI Research,University of Washington,University of California (UC) Berkeley,Carnegie Mellon University (CMU),Toyota Technological Institute at Chicago",2023-04-09,2023,2023.2685,1,21.4771,Confident,Yes,,0,0,0,0
+SenseChat,SenseTime,2023-04-10,2023,2023.2712,1,24.5899,Speculative,No,True,1,1,0,0
+Dolly 2.0-12b,Databricks,2023-04-12,2023,2023.2767,0,,Confident,Yes,,0,0,0,0
+HuaTuo,Harbin Institute of Technology,2023-04-14,2023,2023.2822,0,,Confident,Yes,,0,0,0,0
+BELLE-LLaMA-EXT-7B,KE Holdings Inc. (“Beike”),2023-04-16,2023,2023.2877,0,,Confident,Yes,,0,0,0,0
+LLaVA,"University of Wisconsin Madison,Microsoft Research,Columbia University",2023-04-17,2023,2023.2904,1,22.8924,Confident,Yes,,0,0,0,0
+Claude 1.3,Anthropic,2023-04-18,2023,2023.2932,0,,Unknown,No,,0,0,0,0
+AiLMe-100B v3,"Qilin Hesheng Network Technology Co., Ltd. (APUS)",2023-04-18,2023,2023.2932,0,,Confident,No,,0,0,0,0
+MOSS-Moon-003,Fudan University,2023-04-19,2023,2023.2959,1,22.8241,Confident,Yes,,0,0,0,0
+MiniGPT4 (Vicuna finetune),King Abdullah University of Science and Technology (KAUST),2023-04-20,2023,2023.2986,0,,Confident,Yes,,0,0,0,0
+WizardLM-7B,"Microsoft,Peking University",2023-04-24,2023,2023.3096,1,22.6042,Confident,Yes,,0,0,0,0
+Falcon-7B,Technology Innovation Institute,2023-04-24,2023,2023.3096,1,22.7993,Confident,Yes,,0,0,0,0
+WizardLM 70B,"Microsoft,Peking University",2023-04-24,2023,2023.3096,0,,Confident,Yes,,0,0,0,0
+ruGPT-3.5 13B,Sber,2023-04-24,2023,2023.3096,1,23.0294,Confident,Yes,,1,0,0,0
+GigaChat,Sber,2023-04-24,2023,2023.3096,0,,Unknown,No,,0,0,0,0
+Shishuo,4Paradigm,2023-04-27,2023,2023.3178,0,,Unknown,No,,0,0,0,0
+OpenLLaMA-13B,OpenLM Research,2023-05-01,2023,2023.3288,1,22.8921,Confident,Yes,,0,0,0,0
+CodeGen2,Salesforce,2023-05-03,2023,2023.3342,0,,Confident,Yes,,0,0,0,0
+MPT-7B,MosaicML,2023-05-05,2023,2023.3397,1,22.6232,Confident,Yes,,0,0,0,0
+Otter,Nanyang Technological University,2023-05-05,2023,2023.3397,0,,Likely,Yes,,0,0,0,0
+Spark,iFlytek,2023-05-06,2023,2023.3425,0,,Unknown,,,0,0,0,0
+StarCoder,"Hugging Face,ServiceNow,Northeastern University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),Carnegie Mellon University (CMU),Johns Hopkins University,Leipzig University,ScaDS.AI,Queen Mary University of London,Roblox,Sea AI Lab,Technion - Israel Institute of Technology,Monash University,CSIRO,Data61,McGill University,Saama,University of British Columbia (UBC),Massachusetts Institute of Technology (MIT),Technical University of Munich,IBM,University of Vermont,UnfoldML,SAP,University of Notre Dame,Columbia University,New York University (NYU),University of Allahabad,Discover Dollar,Toloka,Telefonica,Stanford University,Weizmann Institute of Science,Alan Turing Institute,Wellesley College,EleutherAI,Forschungszentrum Julich",2023-05-09,2023,2023.3507,1,22.9274,Confident,Yes,,0,0,0,0
+ImageBind,Meta AI,2023-05-09,2023,2023.3507,0,,Likely,Yes,,0,0,0,0
+PaLM 2,Google,2023-05-10,2023,2023.3534,1,24.8657,Likely,No,True,1,1,0,0
+PaLM-2 Bison,Google,2023-05-10,2023,2023.3534,0,,Unknown,No,,0,0,0,0
+PaLM-2 Unicorn,Google,2023-05-10,2023,2023.3534,0,,Unknown,No,,0,0,0,0
+PaLM-2 Gecko,Google,2023-05-10,2023,2023.3534,0,,Unknown,No,,0,0,0,0
+PaLM-2 Otter,Google,2023-05-10,2023,2023.3534,0,,Unknown,No,,0,0,0,0
+InstructBLIP,"Salesforce Research,Hong Kong University of Science and Technology (HKUST),Nanyang Technological University",2023-05-11,2023,2023.3562,1,20.2878,Confident,Yes,,0,0,0,0
+LMRec,"NAVER,Naver AI Lab",2023-05-13,2023,2023.3616,1,18.2963,Likely,,,0,0,0,0
+OpenCALM,CyberAgent,2023-05-15,2023,2023.3671,1,19.9519,Speculative,Yes,,0,0,0,0
+A.X (Adot) 39B,SK Telecom,2023-05-15,2023,2023.3671,0,,Speculative,No,,0,0,0,0
+WeLM,WeChat AI,2023-05-16,2023,2023.3699,1,22.3952,Confident,,,0,0,0,0
+Med-PaLM 2,"Google Research,DeepMind",2023-05-16,2023,2023.3699,0,,Likely,No,,0,0,0,0
+CoEdiT-xxl,"University of Minnesota,Grammarly",2023-05-17,2023,2023.3726,0,,Likely,Yes,,0,0,0,0
+ONE-PEACE,"Alibaba,Huazhong University of Science and Technology",2023-05-18,2023,2023.3753,1,20.2553,Speculative,Yes,,0,0,0,0
+LIMA,"Meta AI,Carnegie Mellon University (CMU),University of Southern California,Tel Aviv University",2023-05-18,2023,2023.3753,1,23.7404,Confident,No,,1,0,0,0
+CongRong (从容大模型),CloudWalk Technology,2023-05-18,2023,2023.3753,0,,Unknown,,,0,0,0,0
+XuanYuan 2.0,Du Xiaoman,2023-05-19,2023,2023.3781,0,,Confident,Yes,,0,0,0,0
+CodeT5+,Salesforce,2023-05-20,2023,2023.3808,0,,Confident,Yes,,0,0,0,0
+RWKV-4 14B,RWKV Foundation,2023-05-22,2023,2023.3863,1,22.444,Confident,,,0,0,0,0
+LLaMA-7B (LoRA finetuned),NAVER,2023-05-23,2023,2023.389,0,,Confident,No,,0,0,0,0
+LLaMA-65B (LoRA finetuned),NAVER,2023-05-23,2023,2023.389,0,,Confident,No,,0,0,0,0
+LLaMA-13B (LoRA finetuned),NAVER,2023-05-23,2023,2023.389,0,,Confident,No,,0,0,0,0
+LLaMA-33B (LoRA finetuned),NAVER,2023-05-23,2023,2023.389,0,,Confident,No,,0,0,0,0
+Goat-7B,National University of Singapore,2023-05-23,2023,2023.389,0,,Speculative,Yes,,0,0,0,0
+Guanaco-65B,University of Washington,2023-05-23,2023,2023.389,1,23.7404,Confident,Yes,,1,0,0,0
+BiomedGPT (182M),"Lehigh University,University of Georgia,Samsung Research America,Harvard Medical School,University of Pennsylvania",2023-05-23,2023,2023.389,0,,Confident,Yes,,0,0,0,0
+HuatuoGPT,"Shenzhen Research Institue of Big Data,Chinese University of Hong Kong (CUHK)",2023-05-24,2023,2023.3918,0,,Speculative,Yes,,0,0,0,0
+Shanhai,Unisound,2023-05-24,2023,2023.3918,0,,Unknown,No,,0,0,0,0
+30B-Lazarus,Caldera AI,2023-05-27,2023,2023.4,0,,Confident,Yes,,0,0,0,0
+PaLI-X,Google Research,2023-05-29,2023,2023.4055,1,23.7482,Likely,No,,1,0,0,0
+DPO on Pythia-2.8B,"Stanford University,CZ Biohub Network",2023-05-29,2023,2023.4055,0,,Confident,No,,0,0,0,0
+Baichuan1-7B,Baichuan,2023-06-01,2023,2023.4137,1,22.7024,Confident,Yes,,0,0,0,0
+Polyglot-Ko-12.8B,EleutherAI,2023-06-04,2023,2023.4219,1,22.1072,Confident,Yes,,0,0,0,0
+RedPajama-INCITE-7B-Base,Together,2023-06-06,2023,2023.4274,1,22.6128,Confident,Yes,,0,0,0,0
+LTM-1,Magic,2023-06-06,2023,2023.4274,0,,Unknown,No,,0,0,0,0
+PolySphere-1,AI inside,2023-06-08,2023,2023.4329,0,,Likely,No,,0,0,0,0
+Wu Dao Aquila-7B,Beijing Academy of Artificial Intelligence / BAAI,2023-06-10,2023,2023.4384,0,,Confident,Yes,,0,0,0,0
+Wu Dao Aquila-33B,Beijing Academy of Artificial Intelligence / BAAI,2023-06-10,2023,2023.4384,0,,Confident,No,,0,0,0,0
+BELLE-LLaMA-7B-0.6M-enc,KE Holdings Inc. (“Beike”),2023-06-12,2023,2023.4438,0,,Confident,Yes,,0,0,0,0
+BELLE-LLaMA-7B-2M-enc ,KE Holdings Inc. (“Beike”),2023-06-12,2023,2023.4438,0,,Confident,Yes,,0,0,0,0
+BELLE-LLaMA-13B-2M-enc,KE Holdings Inc. (“Beike”),2023-06-12,2023,2023.4438,0,,Confident,Yes,,0,0,0,0
+GPT-4 (Jun 2023),OpenAI,2023-06-13,2023,2023.4466,1,25.3222,Likely,No,True,1,1,1,0
+GPT-3.5 Turbo,OpenAI,2023-06-13,2023,2023.4466,0,,Likely,No,,0,0,0,0
+WizardCoder-15.5B,Microsoft,2023-06-14,2023,2023.4493,1,23.0492,Likely,Yes,,1,0,0,0
+MPT-30B,MosaicML,2023-06-22,2023,2023.4712,1,23.2765,Confident,Yes,,1,0,0,0
+Vicuna-33B-v1.3,"Large Model Systems Organization,University of California (UC) Berkeley",2023-06-22,2023,2023.4712,0,,Confident,Yes,,0,0,0,0
+Vicuna-13B-v1.3,"Large Model Systems Organization,University of California (UC) Berkeley",2023-06-22,2023,2023.4712,0,,Confident,Yes,,0,0,0,0
+Vicuna-7B-v1.3,"Large Model Systems Organization,University of California (UC) Berkeley",2023-06-22,2023,2023.4712,0,,Confident,Yes,,0,0,0,0
+Inflection-1,Inflection AI,2023-06-23,2023,2023.474,1,24,Speculative,No,,1,1,0,0
+Llama-2-Chinese 13B,FlagAlpha,2023-06-25,2023,2023.4795,0,,Likely,Yes,,0,0,0,0
+RWKV-4 World (7B),RWKV Foundation,2023-06-26,2023,2023.4822,0,,Confident,Yes,,0,0,0,0
+Kosmos-2,Microsoft,2023-06-26,2023,2023.4822,1,20.658,Likely,Yes,,0,0,0,0
+ERNIE 3.5,Baidu,2023-06-27,2023,2023.4849,0,,Unknown,No,,0,0,0,0
+Multilingual-E5-large,Microsoft,2023-06-30,2023,2023.4932,1,18.5277,Likely,Yes,,0,0,0,0
+LongNet,"Microsoft,Xi’an Jiaotong University",2023-07-05,2023,2023.5068,1,21.6866,Confident,No,,0,0,0,0
+InternLM,"Shanghai AI Lab,SenseTime",2023-07-06,2023,2023.5096,1,23.9993,Confident,No,,1,0,0,0
+CodeGen2.5,Salesforce,2023-07-06,2023,2023.5096,1,22.7709,Confident,Yes,,0,0,0,0
+NEC LLM 13B,NEC Laboratories,2023-07-06,2023,2023.5096,0,,Confident,,,0,0,0,0
+TeleChat,China Telecom,2023-07-07,2023,2023.5123,0,,Unknown,No,,0,0,0,0
+Pangu 3.0,Huawei,2023-07-07,2023,2023.5123,0,,Likely,No,,0,0,0,0
+West Lake (“Xīhú / 西湖大模型”),West Lake Xinchen / Xinchen AI / 西湖心辰（杭州）科技有限公司,2023-07-09,2023,2023.5178,0,,Unknown,Yes,,0,0,0,0
+Claude 2,Anthropic,2023-07-11,2023,2023.5233,1,24.5873,Speculative,No,True,1,1,0,0
+Emu1 (BAAI),"Beijing Academy of Artificial Intelligence / BAAI,Tsinghua University,Peking University",2023-07-11,2023,2023.5233,1,21.4314,Confident,Yes,,0,0,0,0
+Baichuan 1-13B,Baichuan,2023-07-11,2023,2023.5233,1,22.9713,Confident,Yes,,0,0,0,0
+Med-PaLM,"Google Research,National Library of Medicine,DeepMind",2023-07-12,2023,2023.526,0,,Confident,No,,0,0,0,0
+ChatRhino,JD.com,2023-07-13,2023,2023.5288,0,,Confident,,,0,0,0,0
+BaiLing,Ant Group,2023-07-15,2023,2023.5342,0,,Unknown,No,,0,0,0,0
+RetNet,"Microsoft Research,Tsinghua University",2023-07-17,2023,2023.5397,1,21.6042,Confident,No,,0,0,0,0
+Llama 2-70B,Meta AI,2023-07-18,2023,2023.5425,1,23.9085,Confident,Yes,,1,0,0,0
+Llama 2-34B,Meta AI,2023-07-18,2023,2023.5425,1,23.6107,Confident,No,,1,0,0,0
+Llama 2-7B,Meta AI,2023-07-18,2023,2023.5425,1,22.9243,Confident,Yes,,0,0,0,0
+Llama 2-13B,Meta AI,2023-07-18,2023,2023.5425,1,23.2041,Confident,Yes,,1,0,0,0
+GPT3-2.7B (FlashAttention-2),"Stanford University,Princeton University",2023-07-18,2023,2023.5425,0,,Confident,No,,0,0,0,0
+EXAONE 2.0,LG AI Research,2023-07-19,2023,2023.5452,0,,Speculative,No,,0,0,0,0
+Stable Beluga 2,Stability AI,2023-07-20,2023,2023.5479,0,,Likely,Yes,,0,0,0,0
+Stable Beluga 1,Stability AI,2023-07-21,2023,2023.5507,0,,Confident,Yes,,0,0,0,0
+YAYI-13B-Llama2,Yayi (Wenge),2023-07-22,2023,2023.5534,0,,Likely,Yes,,0,0,0,0
+YAYI-7B-Llama2,Yayi (Wenge),2023-07-22,2023,2023.5534,0,,Likely,Yes,,0,0,0,0
+WizardLM 13B v1.2,"Microsoft,Peking University",2023-07-25,2023,2023.5616,0,,Confident,Yes,,0,0,0,0
+BELLE-Llama2-13B-chat-0.4M,KE Holdings Inc. (“Beike”),2023-07-27,2023,2023.5671,0,,Confident,Yes,,0,0,0,0
+Zi Yue,NetEase,2023-07-28,2023,2023.5699,0,,Unknown,,,0,0,0,0
+Zi Yue 2.0,NetEase,2023-07-28,2023,2023.5699,0,,Unknown,,,0,0,0,0
+bilingual-gpt-neox-4b,rinna,2023-07-31,2023,2023.5781,1,22.0792,Likely,Yes,,0,0,0,0
+JIANG,K.D. Feddersen (KDF),2023-08-01,2023,2023.5808,1,22.6053,Confident,Yes,,0,0,0,0
+Vicuna-7B-v1.5,"Large Model Systems Organization,University of California (UC) Berkeley",2023-08-01,2023,2023.5808,0,,Likely,Yes,,0,0,0,0
+Vicuna-13B-v1.5,"Large Model Systems Organization,University of California (UC) Berkeley",2023-08-01,2023,2023.5808,0,,Likely,Yes,,0,0,0,0
+YuLan-Chat-2 (13B),Renmin University of China,2023-08-02,2023,2023.5836,0,,Confident,,,0,0,0,0
+Weblab-10B,Matsuo Lab,2023-08-04,2023,2023.589,1,22.5563,Confident,Yes,,0,0,0,0
+StableLM-Base-Alpha-7B,Stability AI,2023-08-05,2023,2023.5918,1,22.6532,Confident,Yes,,0,0,0,0
+Baichuan2-53B,Baichuan,2023-08-09,2023,2023.6027,1,23.9174,Likely,No,,1,0,0,0
+Claude Instant,Anthropic,2023-08-09,2023,2023.6027,0,,Unknown,No,,0,0,0,0
+Japanese StableLM Base Alpha 7B,Stability AI,2023-08-10,2023,2023.6055,1,22.4983,Confident,Yes,,0,0,0,0
+Platypus-70B,Boston University,2023-08-14,2023,2023.6164,0,,Confident,Yes,,0,0,0,0
+Code Llama-34B,Meta AI,2023-08-14,2023,2023.6164,1,23.7243,Confident,Yes,,1,0,0,0
+Japanese-LM-3.6B,LINE Corporation,2023-08-14,2023,2023.6164,0,,Likely,Yes,,0,0,0,0
+Code Llama-7B,Meta AI,2023-08-14,2023,2023.6164,1,23.0414,Confident,Yes,,1,0,0,0
+Code Llama-13B,Meta AI,2023-08-14,2023,2023.6164,0,,Confident,Yes,,0,0,0,0
+DeciCoder-1B,Deci AI,2023-08-15,2023,2023.6192,1,21.4624,Confident,Yes,,0,0,0,0
+Konan LLM 13B,Konan Technology,2023-08-15,2023,2023.6192,1,22.5874,Likely,No,,0,0,0,0
+A.X (Adot) 7B,SK Telecom,2023-08-15,2023,2023.6192,0,,Speculative,,,0,0,0,0
+KwaiYii 13B,Kuaishou Technology,2023-08-16,2023,2023.6219,0,,Likely,No,,0,0,0,0
+VARCO LLM 2.0 base,NCSOFT,2023-08-16,2023,2023.6219,1,23.0962,Likely,No,,1,0,0,0
+VARCO LLM 2.0 small Finetuning,NCSOFT,2023-08-16,2023,2023.6219,1,22.8274,Likely,No,,0,0,0,0
+VARCO LLM KO/EN-13B-IST ver.1,NCSOFT,2023-08-16,2023,2023.6219,1,22.4362,Likely,No,,0,0,0,0
+Dou Bao,ByteDance,2023-08-18,2023,2023.6274,0,,Unknown,No,,0,0,0,0
+IDEFICS-80B,Hugging Face,2023-08-22,2023,2023.6384,1,23.0642,Confident,Yes,,1,0,0,0
+IDEFICS-9B,Hugging Face,2023-08-22,2023,2023.6384,0,,Confident,Yes,,0,0,0,0
+PULI GPTrio,Hungarian Research Centre for Linguistics,2023-08-23,2023,2023.6411,1,21.7634,Confident,Yes,,0,0,0,0
+MathGPT,TAL Education Group (Xueersi),2023-08-24,2023,2023.6438,0,,Unknown,No,,0,0,0,0
+HyperCLOVA X,NAVER,2023-08-24,2023,2023.6438,0,,Speculative,No,,0,0,0,0
+Qwen-VL,Alibaba,2023-08-24,2023,2023.6438,0,,Likely,Yes,,0,0,0,0
+airoboros-l2-70b-2.1,Unknown,2023-08-24,2023,2023.6438,0,,Confident,Yes,,0,0,0,0
+Mengzi-Lite,Langboat,2023-08-25,2023,2023.6466,0,,Unknown,,,0,0,0,0
+Open-Assistant Llama2 70B SFT v10,Unknown,2023-08-25,2023,2023.6466,0,,Confident,Yes,,0,0,0,0
+MengziGPT-General-40B,Langboat,2023-08-27,2023,2023.6521,0,,Confident,,,0,0,0,0
+Mengzi-Fin-7B,Langboat,2023-08-27,2023,2023.6521,0,,Confident,,,0,0,0,0
+Mengzi-Fin-13B,Langboat,2023-08-27,2023,2023.6521,0,,Confident,,,0,0,0,0
+Jais,"Cerebras Systems,Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Inception G42",2023-08-29,2023,2023.6575,1,22.6897,Confident,Yes,,0,0,0,0
+Refact-1.6B,Refact AI,2023-08-29,2023,2023.6575,1,22.0615,Likely,Yes,,0,0,0,0
+ABAB,MiniMax,2023-08-30,2023,2023.6603,0,,Unknown,No,,0,0,0,0
+360 Smart Brain,360 Security Technology,2023-09-04,2023,2023.674,0,,Likely,,,0,0,0,0
+Falcon-180B,Technology Innovation Institute,2023-09-06,2023,2023.6795,1,24.5752,Confident,Yes,True,1,1,0,0
+Baichuan2-13B,Baichuan,2023-09-06,2023,2023.6795,1,23.3075,Confident,Yes,,1,0,0,0
+TigerBot-70B,Tigerobo,2023-09-06,2023,2023.6795,1,24.0086,Confident,Yes,,1,1,0,0
+Persimmon-8B,Adept,2023-09-07,2023,2023.6822,1,22.6141,Confident,Yes,,0,0,0,0
+FLM-101B,"Chinese Academy of Sciences,Harbin Institute of Technology,Nanyang Technological University,Beijing Academy of Artificial Intelligence / BAAI",2023-09-07,2023,2023.6822,1,22.7574,Confident,Yes,,0,0,0,0
+XGen-7B,Salesforce,2023-09-07,2023,2023.6822,1,22.9042,Confident,Yes,,0,0,0,0
+Hunyuan,Tencent,2023-09-07,2023,2023.6822,1,24.0792,Confident,No,,1,1,0,0
+MADLAD-400 10B,"Google DeepMind,Google Research",2023-09-09,2023,2023.6877,1,22.2055,Confident,Yes,,0,0,0,0
+Phi-1.5,Microsoft,2023-09-11,2023,2023.6932,1,21.0682,Confident,Yes,,0,0,0,0
+DeciLM 6B,Deci AI,2023-09-13,2023,2023.6986,1,22.0111,Likely,Yes,,0,0,0,0
+bge-reranker-large,"Beijing Academy of Artificial Intelligence / BAAI,Hugging Face",2023-09-14,2023,2023.7014,0,,Confident,Yes,,0,0,0,0
+BTLM-3B,Cerebras Systems,2023-09-20,2023,2023.7178,1,21.9912,Confident,Yes,,0,0,0,0
+DreamLLM,"Xi’an Jiaotong University,Megvii Inc,Tsinghua University,Huazhong University of Science and Technology",2023-09-20,2023,2023.7178,1,20.8778,Confident,,,0,0,0,0
+Baichuan 2-7B,Baichuan,2023-09-20,2023,2023.7178,1,23.0382,Confident,Yes,,1,0,0,0
+OpenChat-13b,"Tsinghua University,Shanghai AI Lab,01.AI",2023-09-20,2023,2023.7178,1,22.8924,Confident,Yes,,0,0,0,0
+PengCheng Mind (鹏城脑海),Peng Cheng Laboratory,2023-09-21,2023,2023.7205,0,,Confident,Yes,,0,0,0,0
+GPT-4V,OpenAI,2023-09-25,2023,2023.7315,0,,Unknown,No,,0,0,0,0
+InternLM-XComposer,Shanghai AI Lab,2023-09-26,2023,2023.7342,1,21.7226,Confident,Yes,,0,0,0,0
+Qwen-14B,Alibaba,2023-09-28,2023,2023.7397,1,23.3979,Confident,Yes,,1,0,0,0
+Amazon Titan,Amazon,2023-09-28,2023,2023.7397,1,24.6812,Likely,No,True,1,1,0,0
+Qwen-7B,Alibaba,2023-09-28,2023,2023.7397,1,23.0043,Confident,Yes,,1,0,0,0
+PLaMo-13B,Preferred Networks Inc,2023-09-28,2023,2023.7397,1,23.0682,Confident,Yes,,1,0,0,0
+GPT-3.5 Turbo Instruct,OpenAI,2023-09-28,2023,2023.7397,0,,Likely,No,,0,0,0,0
+StableLM-3B-4E1T,Stability AI,2023-09-29,2023,2023.7425,1,22.7931,Confident,Yes,,0,0,0,0
+GAIA-1,Wayve,2023-09-29,2023,2023.7425,1,22.0662,Confident,No,,0,0,0,0
+TinyLlama-1.1B (1T token checkpoint),Singapore University of Technology & Design,2023-10-01,2023,2023.7479,1,21.8601,Confident,Yes,,0,0,0,0
+TinyLlama-1.1B (3T token checkpoint),Singapore University of Technology & Design,2023-10-01,2023,2023.7479,1,22.3372,Confident,Yes,,0,0,0,0
+LLaMA-7B (protein-oriented instruction-tuned),Zhejiang University (ZJU),2023-10-02,2023,2023.7507,1,22.444,Confident,Yes,,0,0,0,0
+Phi-1,Microsoft Research,2023-10-02,2023,2023.7507,1,20.5216,Confident,Yes,,0,0,0,0
+New Intelligent Q&A,Unknown,2023-10-02,2023,2023.7507,0,,Unknown,No,,0,0,0,0
+FinGPT-13B,"University of California Los Angeles (UCLA),Columbia University,New York University (NYU)",2023-10-07,2023,2023.7644,1,23.2041,Likely,Yes,,1,0,0,0
+Mistral 7B,Mistral AI,2023-10-10,2023,2023.7726,0,,Confident,Yes,,0,0,0,0
+CodeFuse-13B,Ant Group,2023-10-10,2023,2023.7726,1,23.49,Confident,Yes,,1,0,0,0
+Ferret (13B),"Columbia University,Apple",2023-10-11,2023,2023.7753,0,,Confident,Yes,,0,0,0,0
+Jiutian,China Mobile,2023-10-12,2023,2023.7781,1,23.2222,Likely,Yes,,1,0,0,0
+Aquila2 34B,Beijing Academy of Artificial Intelligence / BAAI,2023-10-13,2023,2023.7808,0,,Likely,Yes,,0,0,0,0
+Table-GPT,Microsoft Research,2023-10-13,2023,2023.7808,0,,Confident,No,,0,0,0,0
+Llemma 34B,"Princeton University,University of Toronto,Vector Institute,University of Cambridge,Carnegie Mellon University (CMU),University of Washington,EleutherAI",2023-10-16,2023,2023.789,1,23.7346,Confident,Yes,,1,0,0,0
+Llemma 7B,"Princeton University,EleutherAI,University of Toronto,Vector Institute,University of Cambridge,Carnegie Mellon University (CMU),University of Washington",2023-10-16,2023,2023.789,1,23.0721,Confident,Yes,,1,0,0,0
+ERNIE 4.0,Baidu,2023-10-17,2023,2023.7918,0,,Unknown,No,,0,0,0,0
+Fuyu-8B,Adept,2023-10-17,2023,2023.7918,0,,Confident,Yes,,0,0,0,0
+PaLI-3,"Google DeepMind,Google Research,Google Cloud",2023-10-17,2023,2023.7918,0,,Confident,No,,0,0,0,0
+KwaiYiiMath,Kuaishou Technology,2023-10-19,2023,2023.7973,0,,Confident,No,,0,0,0,0
+CausalLM 14B,CausalLM,2023-10-22,2023,2023.8055,0,,Confident,Yes,,0,0,0,0
+Stockmark-13B,Stockmark,2023-10-23,2023,2023.8082,1,22.2345,Likely,Yes,,0,0,0,0
+Spark 3.0,iFlytek,2023-10-24,2023,2023.811,0,,Likely,,,0,0,0,0
+QMoE: compressed SwitchTransformer,"Institute of Science and Technology Austria (ISTA),Neural Magic",2023-10-25,2023,2023.8137,0,,Confident,Yes,,0,0,0,0
+Xinghan Foundation Model,Dahua Technology,2023-10-25,2023,2023.8137,0,,Unknown,,,0,0,0,0
+Zephyr 7B,Hugging Face,2023-10-25,2023,2023.8137,0,,Confident,Yes,,0,0,0,0
+CODEFUSION (Python),"Microsoft,Microsoft Research",2023-10-26,2023,2023.8164,1,18.8987,Confident,No,,0,0,0,0
+ChatGLM3-6B,Z.ai (Zhipu AI),2023-10-27,2023,2023.8192,1,22.7024,Speculative,Yes,,0,0,0,0
+Skywork-13B,Kunlun Inc.,2023-10-30,2023,2023.8274,1,23.3979,Confident,Yes,,1,0,0,0
+Spec-Drafter,"Peking University,Microsoft Research Asia",2023-10-30,2023,2023.8274,1,20.0718,Confident,Yes,,0,0,0,0
+BlueLM 7B,vivo AI lab,2023-10-31,2023,2023.8301,1,23.0382,Confident,Yes,,1,0,0,0
+Tongyi Qianwen 2.0,Alibaba,2023-10-31,2023,2023.8301,0,,Unknown,No,,0,0,0,0
+Mi:dm 200B,KT,2023-10-31,2023,2023.8301,1,24.0792,Confident,No,,1,1,0,0
+Nanbeige-16B,Nanbeige LLM Lab,2023-11-01,2023,2023.8329,1,23.3802,Likely,Yes,,1,0,0,0
+LingoWhale-8B,DeepLang AI,2023-11-01,2023,2023.8329,0,,Confident,Yes,,0,0,0,0
+Calm2-7B,CyberAgent,2023-11-01,2023,2023.8329,1,22.7372,Confident,Yes,,0,0,0,0
+OpenChat 3.5-7B,Tsinghua University,2023-11-01,2023,2023.8329,0,,Confident,Yes,,0,0,0,0
+MuggleMath,"University of Science and Technology of China (USTC),Alibaba",2023-11-01,2023,2023.8329,0,,Confident,Yes,,0,0,0,0
+YaRN (Llama 2 13B),"Nous Research,EleutherAI,University of Geneva",2023-11-01,2023,2023.8329,1,20.2833,Confident,Yes,,0,0,0,0
+YaRN (Llama 2 70B),"Nous Research,EleutherAI,University of Geneva",2023-11-01,2023,2023.8329,1,21.0128,Likely,Yes,,0,0,0,0
+DeepSeek Coder 33B,"DeepSeek,Peking University",2023-11-02,2023,2023.8356,1,23.5977,Likely,Yes,,1,0,0,0
+Yi-34B,01.AI,2023-11-02,2023,2023.8356,1,23.7853,Confident,Yes,,1,0,0,0
+Cohere Embed,Cohere,2023-11-02,2023,2023.8356,0,,Unknown,No,,0,0,0,0
+BlueLM 70B,vivo AI lab,2023-11-02,2023,2023.8356,1,23.6232,Confident,No,,1,0,0,0
+BlueLM 130B,vivo AI lab,2023-11-02,2023,2023.8356,1,23.8921,Confident,No,,1,0,0,0
+BlueLM 175B,vivo AI lab,2023-11-02,2023,2023.8356,1,24.0212,Confident,No,,1,1,0,0
+Yi 6B,01.AI,2023-11-02,2023,2023.8356,1,23.1004,Confident,Yes,,1,0,0,0
+DeepSeek Coder 1.3B,"DeepSeek,Peking University",2023-11-02,2023,2023.8356,1,22.1931,Likely,Yes,,0,0,0,0
+DeepSeek Coder 6.7B,"DeepSeek,Peking University",2023-11-02,2023,2023.8356,1,22.9053,Likely,Yes,,0,0,0,0
+BLUUMI,"University of Turku,Hugging Face",2023-11-03,2023,2023.8384,0,,Likely,Yes,,0,0,0,0
+Grok-1,xAI,2023-11-04,2023,2023.8411,1,24.4624,Likely,Yes,,1,1,0,0
+Grok-0,xAI,2023-11-04,2023,2023.8411,0,,Likely,No,,0,0,0,0
+Sequence Monkey (序列猴子),Mobvoi,2023-11-04,2023,2023.8411,0,,Unknown,,,0,0,0,0
+ZhihaiTu AI (知海图),Beijing Zhizhe Tianxia Technology,2023-11-04,2023,2023.8411,0,,Unknown,,,0,0,0,0
+LLaVA 1.5,"University of Wisconsin Madison,Microsoft Research",2023-11-05,2023,2023.8438,1,22.8925,Confident,Yes,,0,0,0,0
+XVERSE-13B-2,"XVERSE Technology,Shenzhen Yuanxiang Technology",2023-11-06,2023,2023.8466,0,,Likely,Yes,,0,0,0,0
+GPT-4 Turbo (Nov 2023),OpenAI,2023-11-06,2023,2023.8466,0,,Unknown,No,True,0,0,0,0
+CogVLM-17B,"Tsinghua University,Z.ai (Zhipu AI),Beihang University",2023-11-06,2023,2023.8466,1,22.8015,Confident,Yes,,0,0,0,0
+OmniVec,TensorTour,2023-11-07,2023,2023.8493,0,,Unknown,No,,0,0,0,0
+mPLUG-Owl2,Alibaba,2023-11-07,2023,2023.8493,0,,Speculative,Yes,,0,0,0,0
+OtterHD-8B,Nanyang Technological University,2023-11-07,2023,2023.8493,0,,Confident,,,0,0,0,0
+Samsung Gauss Language,Samsung,2023-11-08,2023,2023.8521,0,,Unknown,,,0,0,0,0
+Samsung Gauss Code,Samsung,2023-11-08,2023,2023.8521,0,,Unknown,,,0,0,0,0
+HGRN 1B (WT 103),"Shanghai AI Lab,Massachusetts Institute of Technology (MIT)",2023-11-08,2023,2023.8521,1,19.2936,Confident,Yes,,0,0,0,0
+Jais-30b (phase 1),"Cerebras Systems,Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Inception G42,G42",2023-11-08,2023,2023.8521,1,23.0159,Confident,Yes,,1,0,0,0
+RoFormer,Zhuiyi Technology,2023-11-08,2023,2023.8521,1,18.335,Confident,No,,0,0,0,0
+SPHINX (Llama 2 13B),"Shanghai AI Lab,Chinese University of Hong Kong (CUHK),ShanghaiTech University",2023-11-13,2023,2023.8658,1,22.4829,Likely,Yes,,0,0,0,0
+Volcano 13B,"Korea University,Korea Advanced Institute of Science and Technology (KAIST),LG",2023-11-13,2023,2023.8658,1,22.659,Likely,Yes,,0,0,0,0
+LLaVA + LVIS-INSTRUCT4V,"Fudan University,University of Maryland",2023-11-13,2023,2023.8658,0,,Likely,Yes,,0,0,0,0
+Intel Aurora 1T,"Intel,Argonne National Laboratory",2023-11-13,2023,2023.8658,0,,Confident,No,,0,0,0,0
+Qwen-Audio-Chat,Alibaba,2023-11-14,2023,2023.8685,0,,Likely,Yes,,0,0,0,0
+Nemotron-3-8B,Nvidia,2023-11-15,2023,2023.8712,1,23.2553,Confident,Yes,,1,0,0,0
+Mi:dm 7B,KT,2023-11-15,2023,2023.8712,0,,Confident,Yes,,0,0,0,0
+Mistral 7B + OVM,Chinese University of Hong Kong (CUHK),2023-11-16,2023,2023.874,0,,Confident,Yes,,0,0,0,0
+AndesGPT,Oppo Mobile Telecommunications,2023-11-16,2023,2023.874,0,,Unknown,No,,0,0,0,0
+Tulu V2 DPO 70B,"Allen Institute for AI,University of Washington",2023-11-20,2023,2023.8849,0,,Likely,Yes,,0,0,0,0
+Claude 2.1,Anthropic,2023-11-21,2023,2023.8877,0,,Unknown,No,,0,0,0,0
+Orca 2-13B,Microsoft Research,2023-11-21,2023,2023.8877,1,22.6628,Confident,Yes,,0,0,0,0
+Inflection-2,Inflection AI,2023-11-22,2023,2023.8904,1,25.0004,Confident,No,True,1,1,1,0
+OmniFusion-7B (InternViT-6B-448px V1-2),"AIRI Artificial Intelligence Research Institute,Sber,Skolkovo Institute of Science and Technology",2023-11-22,2023,2023.8904,0,,Confident,Yes,,0,0,0,0
+TAIWAN-LLM 13B,National Taiwan University,2023-11-23,2023,2023.8932,0,,Confident,,,0,0,0,0
+TAIWAN-LLM 7B,National Taiwan University,2023-11-23,2023,2023.8932,0,,Confident,,,0,0,0,0
+Belle VL,KE Holdings Inc. (“Beike”),2023-11-24,2023,2023.8959,0,,Confident,Yes,,0,0,0,0
+Infinity (无涯),Transwarp Technology,2023-11-24,2023,2023.8959,0,,Unknown,,,0,0,0,0
+Starling-LM-7B-alpha,University of California (UC) Berkeley,2023-11-25,2023,2023.8986,0,,Confident,Yes,,0,0,0,0
+Yuan 2.0,Inspur,2023-11-27,2023,2023.9041,1,23.2504,Confident,Yes,,1,0,0,0
+StripedHyena-Hessian-7B,"Together,Nous Research",2023-11-27,2023,2023.9041,1,19.9031,Confident,Yes,,0,0,0,0
+Meditron-70B,Ecole Polytechnique F´ed´erale de Lausanne (EPFL),2023-11-27,2023,2023.9041,0,,Confident,Yes,,0,0,0,0
+PPLX-70B-Online,Perplexity,2023-11-29,2023,2023.9096,0,,Likely,No,,0,0,0,0
+Amazon Titan Text Express,Amazon,2023-11-29,2023,2023.9096,0,,Unknown,No,,0,0,0,0
+Amazon Titan Text Lite,Amazon,2023-11-29,2023,2023.9096,0,,Unknown,No,,0,0,0,0
+Llama-3-Taiwan-70B,National Taiwan University,2023-11-29,2023,2023.9096,0,,Likely,Yes,,0,0,0,0
+Qwen-72B,Alibaba,2023-11-30,2023,2023.9123,1,24.1139,Confident,Yes,,1,1,0,0
+Granite 13B,IBM,2023-11-30,2023,2023.9123,1,23.3874,Likely,No,,1,0,0,0
+Cohere Command Light,Cohere,2023-11-30,2023,2023.9123,1,22.0004,Speculative,No,,0,0,0,0
+Mamba-2.8B,"Carnegie Mellon University (CMU),Princeton University",2023-12-01,2023,2023.9151,1,21.7324,Likely,Yes,,0,0,0,0
+tsuzumi 7B,NTT Communication Science Laboratories,2023-12-01,2023,2023.9151,0,,Confident,,,0,0,0,0
+NASA SMD,"NASA,IBM",2023-12-01,2023,2023.9151,0,,Speculative,Yes,,0,0,0,0
+SEA-LION V1 3B,AI Singapore,2023-12-01,2023,2023.9151,1,22.3403,Confident,Yes,,0,0,0,0
+SEA-LION V1 7B,AI Singapore,2023-12-01,2023,2023.9151,1,22.6365,Confident,Yes,,0,0,0,0
+SeaLLM-7B-v2,Alibaba DAMO Academy,2023-12-01,2023,2023.9151,0,,Confident,Yes,,0,0,0,0
+SeaLLM-7B-v2.5,Alibaba DAMO Academy,2023-12-01,2023,2023.9151,0,,Confident,Yes,,0,0,0,0
+AzeroGPT,SoundAI,2023-12-01,2023,2023.9151,0,,Confident,No,,0,0,0,0
+Baize-v2-13B (白泽),"University of California San Diego,Sun Yat-sen University,Microsoft Research Asia",2023-12-02,2023,2023.9178,0,,Confident,Yes,,0,0,0,0
+NexusRaven-V2,Nexusflow,2023-12-05,2023,2023.926,0,,Confident,Yes,,0,0,0,0
+Gemini 1.0 Ultra,Google DeepMind,2023-12-06,2023,2023.9288,1,25.699,Speculative,No,True,1,1,1,0
+Gemini 1.0 Pro,Google DeepMind,2023-12-06,2023,2023.9288,0,,Speculative,No,,0,0,0,0
+OneLLM,"Chinese University of Hong Kong (CUHK),Shanghai AI Lab",2023-12-06,2023,2023.9288,0,,Likely,Yes,,0,0,0,0
+Llama Guard,Meta AI,2023-12-07,2023,2023.9315,1,23.2041,Confident,Yes,,1,0,0,0
+StableLM - Zephyr 3B,Stability AI,2023-12-07,2023,2023.9315,0,,Confident,Yes,,0,0,0,0
+XVERSE-65B-2,"XVERSE Technology,Shenzhen Yuanxiang Technology",2023-12-08,2023,2023.9342,1,24.0962,Confident,Yes,,1,1,0,0
+SeamlessM4T,"Facebook,INRIA,University of California (UC) Berkeley",2023-12-08,2023,2023.9342,0,,Confident,Yes,,0,0,0,0
+Mixtral 8x7B,Mistral AI,2023-12-11,2023,2023.9425,1,23.8887,Speculative,Yes,,1,0,0,0
+Mistral Medium,Mistral AI,2023-12-11,2023,2023.9425,0,,Unknown,No,,0,0,0,0
+CRYSTALCODER,"Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Petuum,University of Southern California,Carnegie Mellon University (CMU),University of Illinois Urbana-Champaign (UIUC),University of California San Diego,LLM360",2023-12-11,2023,2023.9425,1,22.7447,Confident,Yes,,0,0,0,0
+Amber,"Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Petuum,University of Southern California,Carnegie Mellon University (CMU),University of Illinois Urbana-Champaign (UIUC),University of California San Diego,LLM360",2023-12-11,2023,2023.9425,1,22.6803,Confident,Yes,,0,0,0,0
+Phi-2,Microsoft,2023-12-12,2023,2023.9452,1,22.356,Confident,Yes,,0,0,0,0
+VILA-13B,"Nvidia,Massachusetts Institute of Technology (MIT)",2023-12-12,2023,2023.9452,1,21.3618,Confident,Yes,,0,0,0,0
+GigaChat Pro,Sber,2023-12-13,2023,2023.9479,0,,Confident,No,,0,0,0,0
+MedLM,Google Cloud,2023-12-13,2023,2023.9479,0,,Unknown,No,,0,0,0,0
+Poro 34B,"High-Performance Language Technologies (HPLT),University of Turku",2023-12-14,2023,2023.9507,1,23.3122,Confident,Yes,,1,0,0,0
+CogAgent,"Tsinghua University,Z.ai (Zhipu AI)",2023-12-14,2023,2023.9507,1,22.8265,Likely,Yes,,0,0,0,0
+FunSearch,Google DeepMind,2023-12-14,2023,2023.9507,1,23.5877,Speculative,Yes,,1,0,0,0
+Lyra-Fr 10B,LightOn,2023-12-15,2023,2023.9534,0,,Likely,No,,0,0,0,0
+Konan LLM 41B,Konan Technology,2023-12-15,2023,2023.9534,1,23.236,Likely,No,,1,0,0,0
+Gemini Nano-2,Google DeepMind,2023-12-19,2023,2023.9644,0,,Confident,No,,0,0,0,0
+Gemini Nano-1,Google DeepMind,2023-12-19,2023,2023.9644,0,,Confident,No,,0,0,0,0
+VideoPoet,"Google Research,Carnegie Mellon University (CMU),Google DeepMind",2023-12-21,2023,2023.9699,0,,Confident,No,,0,0,0,0
+nekomata-14b,rinna,2023-12-21,2023,2023.9699,1,23.4076,Confident,Yes,,1,0,0,0
+YaYi 2.0,Yayi (Wenge),2023-12-22,2023,2023.9726,1,23.6785,Likely,Yes,,1,0,0,0
+Solar-10.7B (Solar Mini),Upstage,2023-12-23,2023,2023.9753,0,,Likely,Yes,,0,0,0,0
+GQA-8-XXL,Google Research,2023-12-23,2023,2023.9753,1,22.543,Confident,No,,0,0,0,0
+Nous-Hermes-2-Yi-34B,Nous Research,2023-12-25,2023,2023.9808,0,,Confident,Yes,,0,0,0,0
+Elyza,Elyza,2023-12-27,2023,2023.9863,0,,Likely,Yes,,0,0,0,0
+Mengzi-Code-6.7B,Langboat,2023-12-28,2023,2023.989,0,,Confident,,,0,0,0,0
+MengziGPT-General-13B,Langboat,2023-12-28,2023,2023.989,0,,Confident,,,0,0,0,0
+Qarasu-14B,Lightblue,2023-12-29,2023,2023.9918,0,,Confident,Yes,,0,0,0,0
+CoRe,Tsinghua University,2023-12-29,2023,2023.9918,0,,Speculative,No,,0,0,0,0
+Palmyra X 003,Writer,2024-01-01,2024,2024,0,,,No,,0,0,0,0
+Kimi Explorer,Moonshot,2024-01-01,2024,2024,0,,Unknown,No,,0,0,0,0
+babbage-002,OpenAI,2024-01-04,2024,2024.0082,0,,Unknown,,,0,0,0,0
+DeepSeek LLM 67B,DeepSeek,2024-01-05,2024,2024.0109,1,23.9053,Confident,Yes,,1,0,0,0
+DeepSeek-LLM-1.3b-base,DeepSeek,2024-01-05,2024,2024.0109,1,21.5911,Confident,No,,0,0,0,0
+DeepSeek LLM 7B,DeepSeek,2024-01-05,2024,2024.0109,1,22.9243,Confident,Yes,,0,0,0,0
+Xingrui AI (星睿AI),Geely Automobile Research Institute (Ningbo) Company,2024-01-05,2024,2024.0109,0,,Likely,,,0,0,0,0
+Stable Code 3B,Stability AI,2024-01-09,2024,2024.0219,1,22.3235,Likely,Yes,,0,0,0,0
+Magic LLM (魔法大模型),Shenzhen Honor Software Technology,2024-01-10,2024,2024.0246,0,,Confident,,,0,0,0,0
+DeepSeekMoE-16B,DeepSeek,2024-01-11,2024,2024.0273,1,22.5315,Likely,Yes,,0,0,0,0
+InternLM2-20B,"Shanghai AI Lab,SenseTime,Chinese University of Hong Kong (CUHK),Fudan University",2024-01-12,2024,2024.0301,1,23.4942,Confident,Yes,,1,0,0,0
+DeciCoder-6B,Deci AI,2024-01-15,2024,2024.0383,1,21.8785,Likely,Yes,,0,0,0,0
+InternViT-6B,"Shanghai AI Lab,Nanjing University,The University of Hong Kong,Tsinghua University,SenseTime,University of Science and Technology of China (USTC)",2024-01-15,2024,2024.0383,0,,Confident,,,0,0,0,0
+Yiye Qingzhou-0.7B,EFFYIC (识因智能),2024-01-15,2024,2024.0383,0,,Confident,No,,0,0,0,0
+Yiye Qingzhou-45B,EFFYIC (识因智能),2024-01-15,2024,2024.0383,0,,Confident,No,,0,0,0,0
+InternVL,"Shanghai AI Lab,Nanjing University,The University of Hong Kong,Tsinghua University,SenseTime,University of Science and Technology of China (USTC)",2024-01-15,2024,2024.0383,1,23.2418,Likely,Yes,,1,0,0,0
+GLM-4 (0116),Z.ai (Zhipu AI),2024-01-17,2024,2024.0437,0,,Likely,No,True,0,0,0,0
+GLM-4,Z.ai (Zhipu AI),2024-01-17,2024,2024.0437,0,,Confident,No,,0,0,0,0
+Skiff LLM (一叶轻舟大语言模型),"Shiyin Intelligent Technology Co., Ltd.",2024-01-17,2024,2024.0437,0,,Confident,,,0,0,0,0
+StableLM-2-1.6B,Stability AI,2024-01-18,2024,2024.0464,1,22.2833,Confident,Yes,,0,0,0,0
+Orion Star (猎户星空大模型),"Beijing OrionStar Technology Co., Ltd.",2024-01-21,2024,2024.0546,0,,Confident,Yes,,0,0,0,0
+Yi-VL-34B,01.AI,2024-01-23,2024,2024.0601,1,22.2676,Confident,Yes,,0,0,0,0
+voyage-code-2,Voyage AI,2024-01-23,2024,2024.0601,0,,Unknown,No,,0,0,0,0
+Fuyu-Heavy,Adept,2024-01-24,2024,2024.0628,0,,Speculative,No,,0,0,0,0
+Qwen-VL-Max,Alibaba,2024-01-25,2024,2024.0656,0,,Confident,No,,0,0,0,0
+text-embedding-3-small,OpenAI,2024-01-25,2024,2024.0656,0,,Unknown,No,,0,0,0,0
+text-embedding-3-large,OpenAI,2024-01-25,2024,2024.0656,0,,Unknown,No,,0,0,0,0
+Karakuri LM,KARAKURI Inc.,2024-01-26,2024,2024.0683,0,,Confident,Yes,,0,0,0,0
+Yan,Rock AI / Shanghai Stonehill Technology,2024-01-26,2024,2024.0683,0,,Unknown,No,,0,0,0,0
+Code Llama-70B,Meta AI,2024-01-29,2024,2024.0765,1,24.1004,Confident,Yes,,1,1,0,0
+Baichuan3,Baichuan,2024-01-29,2024,2024.0765,0,,Likely,No,,0,0,0,0
+LLaVA-NeXT-34B (LLaVA-1.6),"University of Wisconsin Madison,ByteDance,Nanyang Technological University,University of California (UC) Berkeley",2024-01-30,2024,2024.0792,1,20.4129,Likely,Yes,,0,0,0,0
+BGE-M3 Embedding,Beijing Academy of Artificial Intelligence / BAAI,2024-01-30,2024,2024.0792,0,,Likely,Yes,,0,0,0,0
+Hanhai (瀚海),"Shuchi Information Technology ( Shanghai ) Co. , Ltd.",2024-01-31,2024,2024.082,0,,Unknown,,,0,0,0,0
+OLMo-7B,"Allen Institute for AI,University of Washington",2024-02-01,2024,2024.0847,1,23.0142,Confident,Yes,,1,0,0,0
+OLMo-1B,"Allen Institute for AI,University of Washington",2024-02-01,2024,2024.0847,1,22.0792,Confident,Yes,,0,0,0,0
+Qwen1.5-72B,Alibaba,2024-02-04,2024,2024.0929,1,24.1139,Confident,Yes,,1,1,0,0
+Qwen1.5-7B,Alibaba,2024-02-04,2024,2024.0929,1,23.2253,Confident,Yes,,1,0,0,0
+Qwen1.5-14B,Alibaba,2024-02-04,2024,2024.0929,1,23.5263,Confident,Yes,,1,0,0,0
+Qwen1.5-32B,Alibaba,2024-02-05,2024,2024.0956,0,,Confident,Yes,,0,0,0,0
+DeepSeekMath 7B,"DeepSeek,Tsinghua University,Peking University",2024-02-05,2024,2024.0956,1,23.006,Confident,Yes,,1,0,0,0
+SenseChat-DataAnalysis V4,SenseTime,2024-02-06,2024,2024.0984,0,,Unknown,No,,0,0,0,0
+SenseChat-Medical V4,SenseTime,2024-02-06,2024,2024.0984,0,,Unknown,No,,0,0,0,0
+SenseChat-Vision V4,SenseTime,2024-02-06,2024,2024.0984,0,,Confident,No,,0,0,0,0
+SenseChat 4.0,SenseTime,2024-02-06,2024,2024.0984,0,,Unknown,No,,0,0,0,0
+Qwen Plus,Alibaba,2024-02-06,2024,2024.0984,0,,Unknown,No,,0,0,0,0
+Qwen-Turbo,Alibaba,2024-02-06,2024,2024.0984,0,,Unknown,No,,0,0,0,0
+CausalLM 34B β,CausalLM,2024-02-06,2024,2024.0984,0,,Confident,Yes,,0,0,0,0
+RecGPT / Xingchen LLM (淘宝（中国）软件有限公司),Alibaba,2024-02-07,2024,2024.1011,0,,Likely,No,,0,0,0,0
+Aya,"Cohere Labs (formerly Cohere for AI),Brown University,Cohere,Carnegie Mellon University (CMU),Massachusetts Institute of Technology (MIT)",2024-02-12,2024,2024.1148,0,,Speculative,Yes,,0,0,0,0
+KwaiYii 175B,Kuaishou Technology,2024-02-14,2024,2024.1202,0,,Confident,,,0,0,0,0
+Gemini 1.5 Pro,Google DeepMind,2024-02-15,2024,2024.123,0,,Speculative,No,True,0,0,0,0
+Gemini 1.0 Pro Vision,Google DeepMind,2024-02-15,2024,2024.123,0,,Unknown,No,,0,0,0,0
+Me Llama 70B,"Yale School of Medicine,University of Florida,University of Texas Health Science Center",2024-02-20,2024,2024.1366,0,,Confident,Yes,,0,0,0,0
+Me Llama 13B,"Yale School of Medicine,University of Florida,University of Texas Health Science Center",2024-02-20,2024,2024.1366,0,,Confident,Yes,,0,0,0,0
+Gemma 7B,Google DeepMind,2024-02-21,2024,2024.1393,1,23.4871,Confident,Yes,,1,0,0,0
+Gemma 2B,Google DeepMind,2024-02-21,2024,2024.1393,1,22.6543,Confident,Yes,,0,0,0,0
+MegaScale (175B),"ByteDance,Peking University",2024-02-23,2024,2024.1448,1,23.4375,Confident,No,,1,0,0,0
+MegaScale (530B),"ByteDance,Peking University",2024-02-23,2024,2024.1448,1,23.9864,Confident,No,,1,0,0,0
+MegaScale (Production),"ByteDance,Peking University",2024-02-23,2024,2024.1448,1,24.5911,Speculative,No,,1,1,0,0
+Gemma 1.1 7B Instruct,Google,2024-02-24,2024,2024.1475,1,23.4878,Confident,Yes,,1,0,0,0
+Mistral Large,Mistral AI,2024-02-26,2024,2024.153,0,,Speculative,No,,0,0,0,0
+BitNet b1.58,"University of Chinese Academy of Sciences,Microsoft Research",2024-02-27,2024,2024.1557,1,22.4584,Confident,,,0,0,0,0
+Nemotron-4 15B,Nvidia,2024-02-27,2024,2024.1557,1,23.8751,Confident,No,,1,0,0,0
+Palmyra Vision,Writer,2024-02-27,2024,2024.1557,0,,Unknown,No,,0,0,0,0
+StarCoder 2 15B,"Hugging Face,ServiceNow,Nvidia,BigCode",2024-02-29,2024,2024.1612,1,23.5877,Confident,Yes,,1,0,0,0
+StarCoder 2 7B,"Hugging Face,ServiceNow,Nvidia,BigCode",2024-02-29,2024,2024.1612,1,23.1903,Confident,Yes,,1,0,0,0
+StarCoder 2 3B,"Hugging Face,ServiceNow,Nvidia,BigCode",2024-02-29,2024,2024.1612,1,22.7738,Confident,Yes,,0,0,0,0
+Griffin,Google DeepMind,2024-02-29,2024,2024.1612,1,22.2,Confident,No,,0,0,0,0
+Hawk,Google DeepMind,2024-02-29,2024,2024.1612,1,21.5966,Confident,No,,0,0,0,0
+Step-2,StepFun,2024-03-01,2024,2024.1639,0,,Likely,No,,0,0,0,0
+Ovis2 16B,Alibaba,2024-03-01,2024,2024.1639,0,,Confident,,,0,0,0,0
+Ovis2 34B,Alibaba,2024-03-01,2024,2024.1639,0,,Confident,,,0,0,0,0
+Claude 3 Haiku,Anthropic,2024-03-04,2024,2024.1721,0,,Unknown,No,,0,0,0,0
+Claude 3 Sonnet,Anthropic,2024-03-04,2024,2024.1721,0,,Unknown,No,,0,0,0,0
+Claude 3 Opus,Anthropic,2024-03-04,2024,2024.1721,0,,Speculative,No,True,0,0,0,0
+Aramco Metabrain AI,Saudi Aramco,2024-03-04,2024,2024.1721,1,25.0212,Likely,No,,1,1,1,0
+GroundingGPT,"ByteDance,Fudan University",2024-03-05,2024,2024.1749,0,,Confident,Yes,,0,0,0,0
+Inflection-2.5,Inflection AI,2024-03-07,2024,2024.1803,1,24.9031,Likely,No,,1,1,0,0
+DeepSeek-VL-7B,DeepSeek,2024-03-08,2024,2024.1831,1,23.0114,Confident,Yes,,1,0,0,0
+DeepSeek-VL-1.3B,DeepSeek,2024-03-08,2024,2024.1831,1,21.9373,Confident,Yes,,0,0,0,0
+Command R,"Cohere,Cohere Labs (formerly Cohere for AI)",2024-03-11,2024,2024.1913,0,,Confident,Yes,,0,0,0,0
+MM1-30B,Apple,2024-03-14,2024,2024.1995,1,23.6866,Likely,No,,1,0,0,0
+Quiet-STaR,Stanford University,2024-03-14,2024,2024.1995,0,,Unknown,,,0,0,0,0
+Xinghai (星海),Hisense,2024-03-15,2024,2024.2022,0,,Unknown,,,0,0,0,0
+MiniGPT4 + LRV-Instruction,"University of Maryland,Microsoft",2024-03-19,2024,2024.2131,0,,Speculative,Yes,,0,0,0,0
+JetFire (GPT2-LARGE),Tsinghua University,2024-03-19,2024,2024.2131,0,,Confident,,,0,0,0,0
+Xuanji Yuheng (璇玑玉衡),Zhuoshi Technology,2024-03-20,2024,2024.2158,0,,Confident,,,0,0,0,0
+MultiVerse 70B,MTS,2024-03-25,2024,2024.2295,0,,Confident,Yes,,0,0,0,0
+DBRX,Databricks,2024-03-27,2024,2024.235,1,24.415,Confident,Yes,,1,1,0,0
+Grok-1.5,xAI,2024-03-28,2024,2024.2377,1,24.9666,Speculative,No,,1,1,0,0
+Grok-1.5V,xAI,2024-03-28,2024,2024.2377,0,,Speculative,No,,0,0,0,0
+YandexGPT 3,Yandex,2024-03-28,2024,2024.2377,0,,Unknown,No,,0,0,0,0
+Jamba,AI21 Labs,2024-03-28,2024,2024.2377,0,,Confident,Yes,,0,0,0,0
+ReALM,Apple,2024-03-29,2024,2024.2404,0,,Confident,No,,0,0,0,0
+TeleChat-7B,China Telecom,2024-04-01,2024,2024.2486,1,22.6232,Confident,Yes,,0,0,0,0
+TeleChat-3B,China Telecom,2024-04-01,2024,2024.2486,1,22.1584,Confident,No,,0,0,0,0
+TeleChat-12B,China Telecom,2024-04-01,2024,2024.2486,1,22.9365,Confident,Yes,,0,0,0,0
+TW3-JRGL-v2,"French Engineering School ECE,TW3 Partners",2024-04-01,2024,2024.2486,0,,Confident,Yes,,0,0,0,0
+Le_Triomphant-ECE-TW3,"French Engineering School ECE,TW3 Partners",2024-04-01,2024,2024.2486,0,,Confident,Yes,,0,0,0,0
+Mixture-of-Depths,"Google DeepMind,McGill University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2024-04-02,2024,2024.2514,1,20,Confident,No,,0,0,0,0
+POKE´LLMON,Georgia Institute of Technology,2024-04-02,2024,2024.2514,0,,Unknown,No,,0,0,0,0
+XVERSE-MoE-A4.2B,"XVERSE Technology,Shenzhen Yuanxiang Technology",2024-04-02,2024,2024.2514,0,,Confident,Yes,,0,0,0,0
+APUS-xDAN-4.0(MoE),"Qilin Hesheng Network Technology Co., Ltd. (APUS)",2024-04-02,2024,2024.2514,0,,Confident,Yes,,0,0,0,0
+Youyuanjian (邮远见),"China Post Consumer Finance Co., Ltd.",2024-04-02,2024,2024.2514,0,,Unknown,,,0,0,0,0
+Command R+,"Cohere,Cohere Labs (formerly Cohere for AI)",2024-04-04,2024,2024.2568,0,,Confident,Yes,,0,0,0,0
+Viking,"Silo AI,University of Turku",2024-04-04,2024,2024.2568,1,23.4106,Confident,Yes,,1,0,0,0
+Sailor-7B-Chat,"Sea AI Lab,Singapore University of Technology & Design",2024-04-04,2024,2024.2568,1,23.2486,Confident,Yes,,1,0,0,0
+Stable LM 2 12B,Stability AI,2024-04-08,2024,2024.2678,1,23.4639,Confident,Yes,,1,0,0,0
+OpenThaiGPT v1.0.0 (13B),"Mahidol University,AI Entrepreneurs Association of Thailand",2024-04-08,2024,2024.2678,1,21.7084,Confident,Yes,,0,0,0,0
+OpenThaiGPT v1.0.0 (7B),"Mahidol University,AI Entrepreneurs Association of Thailand",2024-04-08,2024,2024.2678,1,21.4249,Confident,Yes,,0,0,0,0
+SambaLingo-Thai-Chat (7B),"SambaNova Systems, Inc",2024-04-08,2024,2024.2678,1,22.933,Confident,Yes,,0,0,0,0
+SambaLingo-Thai-Chat-70B,"SambaNova Systems, Inc",2024-04-08,2024,2024.2678,1,23.9094,Confident,Yes,,1,0,0,0
+WeituAI 1.0,Weitu AI,2024-04-09,2024,2024.2705,0,,Confident,,,0,0,0,0
+GPT-4 Turbo (Apr 2024),OpenAI,2024-04-09,2024,2024.2705,0,,Unknown,No,True,0,0,0,0
+Zephyr 141B-A39B,"Hugging Face,Korea Advanced Institute of Science and Technology (KAIST),Argilla",2024-04-10,2024,2024.2732,0,,Confident,Yes,,0,0,0,0
+tsuzumi 7B upgrade 2024,NTT Communication Science Laboratories,2024-04-11,2024,2024.276,1,22.6232,Likely,,,0,0,0,0
+HGRN2 3B,"Shanghai AI Lab,Massachusetts Institute of Technology (MIT),Taptap",2024-04-11,2024,2024.276,1,21.2405,Confident,,,0,0,0,0
+HGRN2 1B,"Shanghai AI Lab,Massachusetts Institute of Technology (MIT),Taptap",2024-04-11,2024,2024.276,1,21.7782,Confident,,,0,0,0,0
+Bencao Zhiku,Chengdu University of Traditional Chinese Medicine,2024-04-12,2024,2024.2787,0,,Speculative,No,,0,0,0,0
+NOMI GPT,NIO,2024-04-12,2024,2024.2787,0,,Unknown,,,0,0,0,0
+Reka Core,Reka AI,2024-04-15,2024,2024.2869,1,24.9243,Speculative,No,,1,1,0,0
+Reka Flash,Reka AI,2024-04-15,2024,2024.2869,1,23.7993,Likely,No,,1,0,0,0
+WizardLM-2 8x22B,Microsoft,2024-04-15,2024,2024.2869,0,,Confident,Yes,,0,0,0,0
+WizardLM-2 70B,Microsoft,2024-04-15,2024,2024.2869,0,,Confident,No,,0,0,0,0
+WizardLM-2 7B,Microsoft,2024-04-15,2024,2024.2869,0,,Confident,Yes,,0,0,0,0
+Mixtral 8x22B,Mistral AI,2024-04-17,2024,2024.2923,1,24.3692,Speculative,Yes,,1,1,0,0
+GRITLM 7B,"Contextual AI,The University of Hong Kong,Microsoft",2024-04-17,2024,2024.2923,0,,Confident,Yes,,0,0,0,0
+GRITLM 8x7B,"Contextual AI,The University of Hong Kong,Microsoft",2024-04-17,2024,2024.2923,0,,Confident,Yes,,0,0,0,0
+Tiangong 3.0 (MoE),Kunlun Inc.,2024-04-17,2024,2024.2923,0,,Confident,,,0,0,0,0
+abab6.5,MiniMax,2024-04-17,2024,2024.2923,0,,Confident,No,,0,0,0,0
+OLMo 1.7-7B,Allen Institute for AI,2024-04-17,2024,2024.2923,0,,,Yes,,0,0,0,0
+LINGO-2,Wayve,2024-04-17,2024,2024.2923,0,,Unknown,No,,0,0,0,0
+Llama 3-70B,Meta AI,2024-04-18,2024,2024.2951,1,24.8955,Confident,Yes,,1,1,0,0
+Llama 3-8B,Meta AI,2024-04-18,2024,2024.2951,1,23.8573,Confident,Yes,,1,0,0,0
+FRED-T5-XL,Sber,2024-04-18,2024,2024.2951,1,22.4025,Confident,Yes,,0,0,0,0
+LLaMA-3-Instruct-8B,Meta AI,2024-04-18,2024,2024.2951,0,,Confident,Yes,,0,0,0,0
+Reka Edge,Reka AI,2024-04-18,2024,2024.2951,1,23.2765,Likely,No,,1,0,0,0
+phi-3-mini 3.8B,Microsoft,2024-04-23,2024,2024.3087,1,22.8764,Confident,Yes,,0,0,0,0
+phi-3-medium 14B,Microsoft,2024-04-23,2024,2024.3087,1,23.6055,Likely,Yes,,1,0,0,0
+SenseChat 5.0,SenseTime,2024-04-23,2024,2024.3087,0,,Likely,No,,0,0,0,0
+phi-3-small 7.4B,Microsoft,2024-04-23,2024,2024.3087,1,23.3286,Confident,Yes,,1,0,0,0
+Phi-3.5-mini,Microsoft,2024-04-23,2024,2024.3087,1,22.5694,Confident,Yes,,0,0,0,0
+Phi-3.5-MoE,Microsoft,2024-04-23,2024,2024.3087,1,23.48,Confident,Yes,,1,0,0,0
+Arctic,Snowflake,2024-04-24,2024,2024.3115,1,23.5837,Confident,Yes,,1,0,0,0
+NEC cotomi,NEC Corporation,2024-04-24,2024,2024.3115,0,,Unknown,,,0,0,0,0
+Yuanjing LLM (联通元景大模型),China Unicom,2024-04-24,2024,2024.3115,0,,Unknown,,,0,0,0,0
+Qwen1.5-110B,Alibaba,2024-04-25,2024,2024.3142,0,,Confident,Yes,,0,0,0,0
+Swallow,Tokyo Institute of Technology,2024-04-27,2024,2024.3197,0,,Confident,Yes,,0,0,0,0
+Insights into Human Harmony (洞见人和),"Zhejiang Lianxin Digital Co., Ltd.",2024-04-27,2024,2024.3197,0,,Unknown,,,0,0,0,0
+TAIDE-LX-7B,National Science and Technology Council,2024-04-29,2024,2024.3251,0,,Confident,,,0,0,0,0
+TAIDE LX-13B,National Science and Technology Council,2024-04-29,2024,2024.3251,0,,Confident,,,0,0,0,0
+Llama 3-TAIDE-LX-8B-Chat-Alpha1,National Science and Technology Council,2024-04-29,2024,2024.3251,0,,Confident,,,0,0,0,0
+InternVL1.5,"Shanghai AI Lab,SenseTime,Tsinghua University,Nanjing University,Fudan University,Chinese University of Hong Kong (CUHK)",2024-04-29,2024,2024.3251,0,,Confident,Yes,,0,0,0,0
+Multi-Token Prediction 7B,Facebook AI Research,2024-04-30,2024,2024.3279,1,23.5845,Likely,Yes,,1,0,0,0
+Multi-Token Prediction 13B,Facebook AI Research,2024-04-30,2024,2024.3279,1,23.1865,Likely,No,,1,0,0,0
+Amazon Q Developer,Amazon,2024-04-30,2024,2024.3279,0,,Unknown,No,,0,0,0,0
+Med-Gemini-M 1.5,"Google DeepMind,Google Research",2024-05-01,2024,2024.3306,0,,Unknown,No,,0,0,0,0
+OpenELM-1.1B,Apple,2024-05-02,2024,2024.3333,1,22.022,Confident,Yes,,0,0,0,0
+OpenELM-3B,Apple,2024-05-02,2024,2024.3333,1,22.5337,Confident,Yes,,0,0,0,0
+OpenELM-450M,Apple,2024-05-02,2024,2024.3333,1,21.8004,Confident,Yes,,0,0,0,0
+OpenELM-270M,Apple,2024-05-02,2024,2024.3333,1,21.4389,Confident,Yes,,0,0,0,0
+MetaMath 70B,"University of Cambridge,Southern University of Science and Technology (SUSTech),Hong Kong University of Science and Technology (HKUST),Huawei Noah's Ark Lab,Alan Turing Institute,Max Planck Institute for Intelligent Systems",2024-05-03,2024,2024.3361,0,,Likely,Yes,,0,0,0,0
+MetaMath 7B (LLaMa finetune),"University of Cambridge,Southern University of Science and Technology (SUSTech),Hong Kong University of Science and Technology (HKUST),Huawei Noah's Ark Lab,Alan Turing Institute,Max Planck Institute for Intelligent Systems",2024-05-03,2024,2024.3361,0,,Confident,Yes,,0,0,0,0
+MetaMath 7B (Mistral finetune),"University of Cambridge,Southern University of Science and Technology (SUSTech),Hong Kong University of Science and Technology (HKUST),Huawei Noah's Ark Lab,Alan Turing Institute,Max Planck Institute for Intelligent Systems",2024-05-03,2024,2024.3361,0,,Confident,Yes,,0,0,0,0
+Idefics2,"Hugging Face,Sorbonne University",2024-05-03,2024,2024.3361,0,,Confident,Yes,,0,0,0,0
+VILA1.5-13B,"Nvidia,Massachusetts Institute of Technology (MIT)",2024-05-03,2024,2024.3361,1,21.3618,Confident,Yes,,0,0,0,0
+Microsoft MAI-1 (2024 unreleased),Microsoft,2024-05-06,2024,2024.3443,1,22.2049,Confident,No,,0,0,0,0
+DeepSeek-V2 (MoE-236B),DeepSeek,2024-05-07,2024,2024.347,1,24.0086,Confident,Yes,,1,1,0,0
+xLSTM 1.4B,Johannes Kepler University Linz,2024-05-07,2024,2024.347,1,18.4082,Confident,,,0,0,0,0
+Amazon Titan Text Premier,Amazon,2024-05-07,2024,2024.347,0,,Unknown,No,,0,0,0,0
+Emu2,"Beijing Academy of Artificial Intelligence / BAAI,Tsinghua University,Peking University",2024-05-08,2024,2024.3497,0,,Confident,Yes,,0,0,0,0
+Falcon 2 11B,Technology Innovation Institute,2024-05-09,2024,2024.3525,1,23.5563,Confident,Yes,,1,0,0,0
+Fugaku-LLM,"Tohoku University,CyberAgent,Tokyo Institute of Technology,Fujitsu,RIKEN,Nagoya University,Kotoba Technologies",2024-05-10,2024,2024.3552,1,22.4719,Confident,Yes,,0,0,0,0
+Gemini 1.5 Flash,Google DeepMind,2024-05-10,2024,2024.3552,0,,Unknown,No,,0,0,0,0
+Gemini 1.5 Flash 8B,Google DeepMind,2024-05-10,2024,2024.3552,0,,Confident,No,,0,0,0,0
+llama-3-airoboros-70b-3.3,Unknown,2024-05-12,2024,2024.3607,0,,Confident,Yes,,0,0,0,0
+Yi-Large,01.AI,2024-05-13,2024,2024.3634,1,24.2553,Speculative,No,,1,1,0,0
+GPT-4o,OpenAI,2024-05-13,2024,2024.3634,0,,Speculative,No,True,0,0,0,0
+Yi-1.5-34B,01.AI,2024-05-13,2024,2024.3634,1,23.8659,Confident,Yes,,1,0,0,0
+Yi-1.5-9B,01.AI,2024-05-13,2024,2024.3634,1,23.2804,Confident,Yes,,1,0,0,0
+Digivio (迪智伟奥DIGIVIO),"Shanghai Digivio Information Technology Co., Ltd.",2024-05-13,2024,2024.3634,0,,Unknown,,,0,0,0,0
+Yuanshi (元石大模型),"Beijing Yuanshi Technology Co., Ltd.",2024-05-13,2024,2024.3634,0,,Unknown,,,0,0,0,0
+Xiaoyu Q&A,"Xiaoyu Intelligence Information Technology (Yunnan) Co., Ltd",2024-05-13,2024,2024.3634,0,,Unknown,,,0,0,0,0
+Xinyuan (心元大模型),"Beijing Lituo Feiyuan Technology Co., Ltd.,Cylingo Group",2024-05-13,2024,2024.3634,0,,Confident,Yes,,0,0,0,0
+LearnLM-Tutor,"Google Research,Google DeepMind,Google,Arizona State University,Lund University,University of Oxford",2024-05-14,2024,2024.3661,0,,Unknown,No,,0,0,0,0
+Doubao-lite,ByteDance,2024-05-15,2024,2024.3689,0,,Unknown,No,,0,0,0,0
+Doubao Role-Playing Model,ByteDance,2024-05-15,2024,2024.3689,0,,Unknown,No,,0,0,0,0
+Doubao Function Call Model,ByteDance,2024-05-15,2024,2024.3689,0,,Unknown,No,,0,0,0,0
+Doubao Vectorization Model,ByteDance,2024-05-15,2024,2024.3689,0,,Unknown,No,,0,0,0,0
+Doubao Real-Time translation model,ByteDance,2024-05-15,2024,2024.3689,0,,Unknown,No,,0,0,0,0
+VILA1.5-40B,"Nvidia,Massachusetts Institute of Technology (MIT)",2024-05-15,2024,2024.3689,0,,Confident,Yes,,0,0,0,0
+VILA-7B,"Nvidia,Massachusetts Institute of Technology (MIT)",2024-05-15,2024,2024.3689,0,,Confident,No,,0,0,0,0
+Chameleon-34B,Facebook AI Research,2024-05-16,2024,2024.3716,1,24.2163,Confident,Yes,,1,1,0,0
+FragLlama: Next-fragment prediction for molecular design,Facebook AI Research,2024-05-16,2024,2024.3716,1,23.5237,Confident,Yes,,1,0,0,0
+GLM-4 (0520),Z.ai (Zhipu AI),2024-05-20,2024,2024.3825,0,,Likely,No,,0,0,0,0
+ALLaM adapted13B,Saudi Data and Artificial Intelligence Authority,2024-05-21,2024,2024.3852,1,23.2345,Confident,No,,1,0,0,0
+ALLaM adapted 70B,Saudi Data and Artificial Intelligence Authority,2024-05-21,2024,2024.3852,1,24.0261,Confident,No,,1,1,0,0
+ALLaM 7B,Saudi Data and Artificial Intelligence Authority,2024-05-21,2024,2024.3852,1,22.9562,Confident,Yes,,0,0,0,0
+ALLaM 34B,Saudi Data and Artificial Intelligence Authority,2024-05-21,2024,2024.3852,1,24.0256,Confident,No,,1,1,0,0
+360Zhinao-7B,360 Security Technology,2024-05-22,2024,2024.388,1,23.1547,Confident,Yes,,1,0,0,0
+OMNI-EPIC,"Imperial College London,University of British Columbia (UBC)",2024-05-24,2024,2024.3934,1,17.3617,Confident,,,0,0,0,0
+Xingchen Jianwei Security Model (星辰·见微安全大 模型),China Telecom,2024-05-25,2024,2024.3962,0,,Unknown,No,,0,0,0,0
+Zamba2-7B,Zyphra,2024-05-26,2024,2024.3989,1,22.9455,Confident,Yes,,0,0,0,0
+Llama-3-70B-Synthia-v3.5,Unknown,2024-05-26,2024,2024.3989,0,,Confident,Yes,,0,0,0,0
+NV-Embed-v1,Nvidia,2024-05-27,2024,2024.4016,0,,Confident,Yes,,0,0,0,0
+LUXIA-21.4B-Alignment,SaltLux,2024-05-27,2024,2024.4016,0,,Confident,Yes,,0,0,0,0
+Nanbeige2-16B-Chat,Nanbeige LLM Lab,2024-05-28,2024,2024.4044,1,23.6075,Confident,Yes,,1,0,0,0
+Codestral,Mistral AI,2024-05-29,2024,2024.4071,0,,Confident,Yes,,0,0,0,0
+ChunkLlama2-13B,"Alibaba,The University of Hong Kong,Fudan University",2024-05-29,2024,2024.4071,0,,Confident,No,,0,0,0,0
+"Mamba 2, 2.7B","Princeton University,Carnegie Mellon University (CMU)",2024-05-31,2024,2024.4126,1,21.6866,Confident,Yes,,0,0,0,0
+Granite 20B,IBM Research,2024-05-31,2024,2024.4126,1,23.4771,Confident,Yes,,1,0,0,0
+Ark LLM (方舟大模型),Zhuhai Wujiefangzhou Intelligent Technology,2024-05-31,2024,2024.4126,0,,Unknown,,,0,0,0,0
+MiniCPM-2.4B,"Tsinghua University,ModelBest",2024-06-03,2024,2024.4208,1,22.1998,Confident,Yes,,0,0,0,0
+MiniCPM-3-4B,"Tsinghua University,ModelBest",2024-06-03,2024,2024.4208,0,,Confident,Yes,,0,0,0,0
+MiniCPM-1.2B,"Tsinghua University,ModelBest",2024-06-03,2024,2024.4208,1,21.8987,Confident,Yes,,0,0,0,0
+Qwen2-72B,Alibaba,2024-06-07,2024,2024.4317,1,24.48,Confident,Yes,,1,1,0,0
+Qwen2-7B,Alibaba,2024-06-07,2024,2024.4317,1,23.4683,Confident,Yes,,1,0,0,0
+Qwen2-57B-A14B,Alibaba,2024-06-07,2024,2024.4317,1,23.5775,Confident,Yes,,1,0,0,0
+Qwen2-1.5B,Alibaba,2024-06-07,2024,2024.4317,1,22.7993,Confident,Yes,,0,0,0,0
+Qwen2-0.5B,Alibaba,2024-06-07,2024,2024.4317,1,22.5563,Confident,Yes,,0,0,0,0
+Samba 3.8B,"Microsoft,University of Illinois Urbana-Champaign (UIUC)",2024-06-11,2024,2024.4426,1,22.8633,Confident,No,,0,0,0,0
+Mamba2-Hybrid,Nvidia,2024-06-12,2024,2024.4454,1,23.2597,Likely,Yes,,1,0,0,0
+Megrez-3B-Omni,"Infinigence AI,Tsinghua University,Shanghai Jiao Tong University",2024-06-12,2024,2024.4454,1,22.5563,Confident,Yes,,0,0,0,0
+OpenVLA,"Stanford University,University of California (UC) Berkeley,Toyota Research Institute,Google DeepMind,Massachusetts Institute of Technology (MIT),Physical Intelligence",2024-06-13,2024,2024.4481,1,23.0414,Confident,Yes,,1,0,0,0
+Nemotron-4 340B,Nvidia,2024-06-14,2024,2024.4508,1,25.2553,Confident,Yes,True,1,1,1,0
+PLaMo-100B,Preferred Networks Inc,2024-06-14,2024,2024.4508,1,24.0792,Confident,No,,1,1,0,0
+DigiRL,"University of California (UC) Berkeley,University of Illinois Urbana-Champaign (UIUC),Google DeepMind",2024-06-14,2024,2024.4508,0,,Confident,Yes,,0,0,0,0
+JIUTIAN-139MoE,China Mobile,2024-06-15,2024,2024.4536,1,23.6394,Confident,Yes,,1,0,0,0
+DeepSeek-Coder-V2 236B,DeepSeek,2024-06-17,2024,2024.459,1,24.109,Confident,Yes,,1,1,0,0
+Ovis-7B,"Alibaba,Nanjing University",2024-06-17,2024,2024.459,1,23.2304,Confident,Yes,,1,0,0,0
+GLM-4V-9B,"Z.ai (Zhipu AI),Tsinghua University",2024-06-18,2024,2024.4617,0,,Likely,Yes,,0,0,0,0
+Claude 3.5 Sonnet,Anthropic,2024-06-20,2024,2024.4672,1,25.4314,Speculative,No,True,1,1,1,0
+Hermes 2 Theta Llama-3 70B,"Nous Research,Arcee AI",2024-06-20,2024,2024.4672,0,,Confident,Yes,,0,0,0,0
+Code Droid,Factory,2024-06-22,2024,2024.4727,0,,Unknown,No,,0,0,0,0
+Gemma 2 9B,Google DeepMind,2024-06-24,2024,2024.4781,1,23.6355,Confident,Yes,,1,0,0,0
+Gemma 2 27B,Google DeepMind,2024-06-24,2024,2024.4781,1,24.3235,Confident,Yes,,1,1,0,0
+Gemma 2 2B,Google DeepMind,2024-06-24,2024,2024.4781,1,22.4942,Confident,Yes,,0,0,0,0
+Cambrian-1-34B,New York University (NYU),2024-06-24,2024,2024.4781,0,,Confident,Yes,,0,0,0,0
+Cambrian-1-13B,New York University (NYU),2024-06-24,2024,2024.4781,0,,Confident,Yes,,0,0,0,0
+Cambrian-1-8B,New York University (NYU),2024-06-24,2024,2024.4781,0,,Confident,Yes,,0,0,0,0
+CriticGPT,OpenAI,2024-06-27,2024,2024.4863,0,,Unknown,,,0,0,0,0
+Index-1.9B,"Shanghai Kuanyu Digital Technology Co., Ltd. (Bilibili)",2024-06-27,2024,2024.4863,0,,Confident,,,0,0,0,0
+ChatBit,"Beijing Institute of Technology,Academy of Military Science,Minzu University of China",2024-06-28,2024,2024.4891,0,,Likely,No,,0,0,0,0
+Ernie 4.0 Turbo,Baidu,2024-06-28,2024,2024.4891,0,,Unknown,No,,0,0,0,0
+Llama-SEA-LION-v2-8B-IT,AI Singapore,2024-07-01,2024,2024.4973,0,,Confident,Yes,,0,0,0,0
+Smaug-34B,Abacus AI,2024-07-03,2024,2024.5027,0,,Likely,Yes,,0,0,0,0
+Smaug-72B,Abacus AI,2024-07-03,2024,2024.5027,0,,Likely,Yes,,0,0,0,0
+InternVL2 26B,Shanghai AI Lab,2024-07-04,2024,2024.5055,0,,Confident,Yes,,0,0,0,0
+InternVL2-40B,Shanghai AI Lab,2024-07-04,2024,2024.5055,0,,Confident,Yes,,0,0,0,0
+SenseChat 5.5,SenseTime,2024-07-06,2024,2024.5109,0,,Confident,No,,0,0,0,0
+OpenDiLoCo 150M,Prime Intellect,2024-07-10,2024,2024.5219,1,19.6183,Confident,No,,0,0,0,0
+OpenDiLoCo 1.1B,Prime Intellect,2024-07-10,2024,2024.5219,1,20.7846,Confident,No,,0,0,0,0
+MAP-Neo,"University of Waterloo,01.AI,Wuhan University",2024-07-10,2024,2024.5219,1,23.2765,Confident,Yes,,1,0,0,0
+Qwen2-Audio,Alibaba,2024-07-15,2024,2024.5355,0,,Likely,Yes,,0,0,0,0
+InternVL2-Llama3-76B,Shanghai AI Lab,2024-07-15,2024,2024.5355,0,,Confident,Yes,,0,0,0,0
+Cygnet,Gray Swan,2024-07-16,2024,2024.5383,0,,Confident,No,,0,0,0,0
+Codestral Mamba,Mistral AI,2024-07-16,2024,2024.5383,0,,Confident,Yes,,0,0,0,0
+DeepL LLM,DeepL,2024-07-16,2024,2024.5383,0,,Unknown,No,,0,0,0,0
+Mathstral,Mistral AI,2024-07-16,2024,2024.5383,0,,Confident,Yes,,0,0,0,0
+LLaVA-NeXT-32B-Qwen,LMMs-Lab,2024-07-16,2024,2024.5383,0,,Confident,Yes,,0,0,0,0
+SmolLM-1.7B,Unknown,2024-07-16,2024,2024.5383,1,22.0128,Confident,Yes,,0,0,0,0
+Nebula (星云大模型),ZTE,2024-07-16,2024,2024.5383,0,,Confident,,,0,0,0,0
+Mistral NeMo,Mistral AI,2024-07-18,2024,2024.5437,0,,Confident,Yes,,0,0,0,0
+GPT-4o mini,OpenAI,2024-07-18,2024,2024.5437,0,,Speculative,No,,0,0,0,0
+ChatLing (灵犀大模型),Beijing 58 Information Technology,2024-07-18,2024,2024.5437,0,,Unknown,,,0,0,0,0
+Zhizhe Qianwen (智者千问大语言模型),"Beijing Zhijing Yunchuang Technology Co., Ltd.",2024-07-18,2024,2024.5437,0,,Unknown,,,0,0,0,0
+Beiruan (北软大模型),"Beijing Beida Software Engineering Co., Ltd.",2024-07-18,2024,2024.5437,0,,Unknown,,,0,0,0,0
+Xingchen Multimodal Model (中电信人工智能科技（北京）有限公司),China Telecom,2024-07-18,2024,2024.5437,0,,Likely,No,,0,0,0,0
+Athene-70B,Nexusflow,2024-07-19,2024,2024.5464,0,,Confident,Yes,,0,0,0,0
+DCLM 7B,Apple,2024-07-20,2024,2024.5492,1,23.0212,Confident,Yes,,1,0,0,0
+Zhiwei (知微大模型),Beijing Weimeng Chuangke Network Technology,2024-07-20,2024,2024.5492,0,,Unknown,,,0,0,0,0
+Llama 3.1-405B,Meta AI,2024-07-23,2024,2024.5574,1,25.5798,Confident,Yes,True,1,1,1,0
+Llama 3.1-70B,Meta AI,2024-07-23,2024,2024.5574,1,24.8992,Confident,Yes,,1,1,0,0
+Llama 3.1-8B,Meta AI,2024-07-23,2024,2024.5574,1,24.0878,Likely,Yes,,1,1,0,0
+CarrotAI (CarrotAI大模型),"Jiangsu Huizhi Intelligent Digital Technology Co., Ltd.",2024-07-23,2024,2024.5574,0,,Confident,Yes,,0,0,0,0
+Mistral Large 2,Mistral AI,2024-07-24,2024,2024.5601,0,,Likely,Yes,,0,0,0,0
+Palmyra Fin,Writer,2024-07-24,2024,2024.5601,0,,Confident,No,,0,0,0,0
+Palmyra Med,Writer,2024-07-24,2024,2024.5601,0,,Confident,Yes,,0,0,0,0
+AlphaGeometry 2,Google DeepMind,2024-07-25,2024,2024.5628,0,,Unknown,No,,0,0,0,0
+SaulLM-large,Equall.ai,2024-07-28,2024,2024.571,0,,Likely,Yes,,0,0,0,0
+AFM-on-device,Apple,2024-07-29,2024,2024.5738,1,23.6544,Confident,No,,1,0,0,0
+AFM-server,Apple,2024-07-29,2024,2024.5738,1,24.6335,Likely,No,,1,1,0,0
+Llama SEA-LION V2 8B,AI Singapore,2024-07-30,2024,2024.5765,1,23.8591,Confident,Yes,,1,0,0,0
+InternLM2.5,Shanghai AI Lab,2024-08-01,2024,2024.582,0,,Confident,Yes,,0,0,0,0
+Jais-70B ,"G42,Inception G42",2024-08-05,2024,2024.5929,1,23.9847,Confident,Yes,,1,0,0,0
+MiniCPM-V 2.6,OpenBMB (Open Lab for Big Model Base),2024-08-06,2024,2024.5956,0,,Confident,Yes,,0,0,0,0
+LLaVA-OV-7B,"ByteDance,Nanyang Technological University,Chinese University of Hong Kong (CUHK),Hong Kong University of Science and Technology (HKUST)",2024-08-06,2024,2024.5956,0,,Confident,Yes,,0,0,0,0
+LLaVA-OV-72B,"ByteDance,Nanyang Technological University,Chinese University of Hong Kong (CUHK),Hong Kong University of Science and Technology (HKUST)",2024-08-06,2024,2024.5956,1,24.4824,Confident,Yes,,1,1,0,0
+GPT-4o (Aug 2024),OpenAI,2024-08-06,2024,2024.5956,0,,Speculative,No,True,0,0,0,0
+EXAONE 3.0,LG AI Research,2024-08-07,2024,2024.5984,1,23.6021,Confident,Yes,,1,0,0,0
+Qwen2-Math-1.5B,Alibaba,2024-08-09,2024,2024.6038,0,,Confident,Yes,,0,0,0,0
+Qwen2-Math-72B,Alibaba,2024-08-09,2024,2024.6038,0,,Confident,Yes,,0,0,0,0
+Qwen2-Math-7B,Alibaba,2024-08-09,2024,2024.6038,0,,Confident,Yes,,0,0,0,0
+Tencent Search LLM (腾讯搜索大模型),Tencent,2024-08-09,2024,2024.6038,0,,Unknown,,,0,0,0,0
+LTM-2-mini,Magic,2024-08-09,2024,2024.6038,0,,Unknown,No,,0,0,0,0
+Cosine Genie,Cosine,2024-08-12,2024,2024.612,0,,Unknown,No,,0,0,0,0
+Falcon Mamba,Technology Innovation Institute,2024-08-12,2024,2024.612,1,23.5954,Confident,Yes,,1,0,0,0
+Grok-2,xAI,2024-08-13,2024,2024.6148,1,25.4713,Confident,No,True,1,1,1,0
+Grok-2 mini,xAI,2024-08-13,2024,2024.6148,0,,Unknown,No,,0,0,0,0
+Hermes 3 405B,Nous Research,2024-08-14,2024,2024.6175,0,,Confident,Yes,,0,0,0,0
+Hermes 3 70B,Nous Research,2024-08-14,2024,2024.6175,0,,Confident,Yes,,0,0,0,0
+Hermes 3 8B,Nous Research,2024-08-14,2024,2024.6175,0,,Confident,Yes,,0,0,0,0
+Zhiye LLM (浪潮知业大模型),Inspur,2024-08-14,2024,2024.6175,0,,Unknown,,,0,0,0,0
+DeepSeek-Prover-V1.5,DeepSeek,2024-08-15,2024,2024.6202,0,,Confident,Yes,,0,0,0,0
+xGen-MM (BLIP-3),"Salesforce Research,University of Washington",2024-08-16,2024,2024.623,1,21.3802,Confident,,,0,0,0,0
+LongVILA-7B,"Nvidia,Massachusetts Institute of Technology (MIT),University of California (UC) Berkeley,UT Austin",2024-08-19,2024,2024.6311,0,,Confident,Yes,,0,0,0,0
+Hybrid-Phi-Mamba-1.5B,"Carnegie Mellon University (CMU),Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Cartesia",2024-08-19,2024,2024.6311,1,21.0846,Confident,No,,0,0,0,0
+Kosmos-2.5,Microsoft,2024-08-21,2024,2024.6366,1,21.3428,Confident,Yes,,0,0,0,0
+Jamba 1.5-Large,AI21 Labs,2024-08-22,2024,2024.6393,0,,Confident,Yes,,0,0,0,0
+Jamba 1.5 Mini,AI21 Labs,2024-08-22,2024,2024.6393,0,,Confident,Yes,,0,0,0,0
+Xinyu,"Zhejiang University (ZJU),Institute for Advanced Algorithms Research,Northeastern University (China),China Telecom,State Key Laboratory of Media Convergence Production Technology and Systems",2024-08-23,2024,2024.6421,0,,Confident,No,,0,0,0,0
+Pharia-1-LLM-7B,Aleph Alpha,2024-08-26,2024,2024.6503,1,23.6464,Confident,Yes,,1,0,0,0
+DISTRO,Nous Research,2024-08-26,2024,2024.6503,1,20.8543,Confident,,,0,0,0,0
+GLA Transformer 1.3B,"MIT-IBM Watson AI Lab,Massachusetts Institute of Technology (MIT)",2024-08-27,2024,2024.653,1,20.8921,Confident,Yes,,0,0,0,0
+GLA Transformer 340M,"MIT-IBM Watson AI Lab,Massachusetts Institute of Technology (MIT)",2024-08-27,2024,2024.653,1,19.4857,Confident,Yes,,0,0,0,0
+Bielik-11B-v2,"SpeakLeash,Cyfronet AGH",2024-08-28,2024,2024.6557,0,,Confident,Yes,,0,0,0,0
+GLM-4-Plus,Z.ai (Zhipu AI),2024-08-29,2024,2024.6585,0,,Speculative,No,True,0,0,0,0
+Hairuo,Inspur,2024-08-29,2024,2024.6585,0,,Unknown,No,,0,0,0,0
+NV-Embed-v2,Nvidia,2024-08-30,2024,2024.6612,0,,Likely,Yes,,0,0,0,0
+Moonshot-v1,Moonshot,2024-09-01,2024,2024.6667,0,,Unknown,,,0,0,0,0
+OLMoE,"Allen Institute for AI,Contextual AI,University of Washington,Princeton University",2024-09-03,2024,2024.6721,1,22.7138,Confident,Yes,,0,0,0,0
+Hunyuan Turbo,Tencent,2024-09-05,2024,2024.6776,0,,Unknown,No,,0,0,0,0
+Harrison.rad.1,Harrison.ai,2024-09-05,2024,2024.6776,0,,Unknown,No,,0,0,0,0
+DeepSeek-V2.5,DeepSeek,2024-09-06,2024,2024.6803,1,24.2527,Confident,Yes,,1,1,0,0
+xLAM-8x22B,Salesforce,2024-09-06,2024,2024.6803,0,,Confident,Yes,,0,0,0,0
+MiniCPM3.0,Mianbi Intelligence,2024-09-06,2024,2024.6803,0,,Confident,,,0,0,0,0
+Aristotle,Harmonic,2024-09-07,2024,2024.6831,0,,Unknown,No,,0,0,0,0
+Solar Pro,Upstage,2024-09-11,2024,2024.694,0,,Confident,No,,0,0,0,0
+Galaxy (星汉Galaxy大模型),Dahan Software / Hanweb,2024-09-11,2024,2024.694,0,,Confident,,,0,0,0,0
+o1-mini,OpenAI,2024-09-12,2024,2024.6967,0,,Unknown,No,,0,0,0,0
+o1-preview,OpenAI,2024-09-12,2024,2024.6967,0,,Unknown,No,,0,0,0,0
+DataGemma,Google,2024-09-12,2024,2024.6967,0,,Confident,Yes,,0,0,0,0
+Ovis1.6-Gemma2-9B,Alibaba,2024-09-16,2024,2024.7077,0,,Confident,Yes,,0,0,0,0
+Mistral Small v24.09,Mistral AI,2024-09-17,2024,2024.7104,0,,Confident,Yes,,0,0,0,0
+Pixtral 12B,Mistral AI,2024-09-17,2024,2024.7104,0,,Confident,Yes,,0,0,0,0
+Qwen2.5-32B,Alibaba,2024-09-17,2024,2024.7104,1,24.5453,Confident,Yes,,1,1,0,0
+Qwen2-VL-72B,Alibaba,2024-09-18,2024,2024.7131,1,23.7816,Confident,Yes,,1,0,0,0
+Qwen2-VL-2B,Alibaba,2024-09-18,2024,2024.7131,1,22.2253,Confident,Yes,,0,0,0,0
+Qwen2-VL-7B,Alibaba,2024-09-18,2024,2024.7131,1,22.8274,Confident,Yes,,0,0,0,0
+Qwen2.5-Coder (7B),Alibaba,2024-09-18,2024,2024.7131,1,23.3999,Confident,Yes,,1,0,0,0
+Qwen2.5-Coder (1.5B),Alibaba,2024-09-18,2024,2024.7131,1,22.706,Confident,Yes,,0,0,0,0
+Qwen2.5-72B,Alibaba,2024-09-19,2024,2024.7158,1,24.8921,Confident,Yes,,1,1,0,0
+Qwen2.5 Instruct (7B),Alibaba,2024-09-19,2024,2024.7158,0,,Confident,Yes,,0,0,0,0
+Qwen2.5 Instruct (72B),Alibaba,2024-09-19,2024,2024.7158,1,24.895,Confident,Yes,,1,1,0,0
+Qwen2.5-3B,Alibaba,2024-09-19,2024,2024.7158,1,23.5234,Confident,Yes,,1,0,0,0
+Qwen2.5-7B,Alibaba,2024-09-19,2024,2024.7158,1,23.9148,Confident,Yes,,1,0,0,0
+Qwen2.5-1.5B,Alibaba,2024-09-19,2024,2024.7158,1,23.2209,Confident,Yes,,1,0,0,0
+Qwen2.5-14B,Alibaba,2024-09-19,2024,2024.7158,1,24.2007,Confident,Yes,,1,1,0,0
+Qwen2.5-Math-7B-Base,Alibaba,2024-09-19,2024,2024.7158,1,23.9365,Confident,Yes,,1,0,0,0
+Oryx 34B,"Tsinghua University,Tencent,Nanyang Technological University",2024-09-19,2024,2024.7158,0,,Confident,Yes,,0,0,0,0
+Oryx 7B,"Tsinghua University,Tencent,Nanyang Technological University",2024-09-19,2024,2024.7158,0,,Confident,Yes,,0,0,0,0
+Qwen2.5 Instruct (32B),Alibaba,2024-09-19,2024,2024.7158,0,,Confident,Yes,,0,0,0,0
+Qwen2.5-Math-1.5B,Alibaba,2024-09-19,2024,2024.7158,1,23.2438,Confident,Yes,,1,0,0,0
+Telechat2-115B,China Telecom,2024-09-20,2024,2024.7186,1,24.8388,Confident,Yes,,1,1,0,0
+Spark 4.0,iFlytek,2024-09-23,2024,2024.7268,0,,Unknown,No,,0,0,0,0
+Llama 3.2 11B,Meta AI,2024-09-24,2024,2024.7295,1,23.7627,Confident,Yes,,1,0,0,0
+Llama 3.2 90B,Meta AI,2024-09-24,2024,2024.7295,0,,Confident,Yes,,0,0,0,0
+Llama 3.2 1B,Meta AI,2024-09-24,2024,2024.7295,1,22.8223,Confident,Yes,,0,0,0,0
+Llama 3.2 3B,Meta AI,2024-09-24,2024,2024.7295,1,23.2389,Confident,Yes,,1,0,0,0
+Molmo 72B,"Allen Institute for AI,University of Washington",2024-09-25,2024,2024.7322,1,22.1258,Confident,Yes,,0,0,0,0
+RWKV-5 (Eagle) 7B,"RWKV Foundation,EleutherAI,Ohio State University,University of California Santa Barbara (UCSB),Wroclaw Tech (Wrocław University of Science and Technology),Guangdong Laboratory of Artificial Intelligence and Digital Economy (Pazhou Lab),New York University (NYU),Harvard University,Contextual AI,University of Chinese Academy of Sciences,University of California Santa Cruz,Tsinghua University,University of Edinburgh,University of British Columbia (UBC),Pennsylvania State University",2024-09-26,2024,2024.735,1,22.6975,Confident,Yes,,0,0,0,0
+RWKV-6 (Finch) 3B,"RWKV Foundation,EleutherAI,Ohio State University,University of California Santa Barbara (UCSB),Wroclaw Tech (Wrocław University of Science and Technology),Guangdong Laboratory of Artificial Intelligence and Digital Economy (Pazhou Lab),New York University (NYU),Harvard University,Contextual AI,University of Chinese Academy of Sciences,University of California Santa Cruz,Tsinghua University,University of Edinburgh,University of British Columbia (UBC),Pennsylvania State University",2024-09-26,2024,2024.735,1,22.3211,Confident,Yes,,0,0,0,0
+LFM 40B,Liquid,2024-09-30,2024,2024.7459,0,,Confident,No,,0,0,0,0
+Takane,"Fujitsu,Cohere",2024-09-30,2024,2024.7459,0,,Unknown,No,,0,0,0,0
+Aria,Rhymes AI,2024-10-08,2024,2024.7678,1,23.1547,Confident,Yes,,1,0,0,0
+Palmyra X 004,Writer,2024-10-09,2024,2024.7705,0,,,No,,0,0,0,0
+Baichuan-Omni,"Baichuan,Westlake University,Zhejiang University (ZJU)",2024-10-11,2024,2024.776,0,,Confident,No,,0,0,0,0
+Llama-3.1-Nemotron-70B-Instruct,"Nvidia,Meta AI",2024-10-12,2024,2024.7787,1,24.8992,Confident,Yes,,1,1,0,0
+Alibaba-NLP (mGTE),"Alibaba,Hong Kong Polytechnic University",2024-10-14,2024,2024.7842,0,,Confident,,,0,0,0,0
+Yi-Lightning,01.AI,2024-10-16,2024,2024.7896,1,24.1761,Confident,No,,1,1,0,0
+Ministral 3B,Mistral AI,2024-10-16,2024,2024.7896,0,,Confident,No,,0,0,0,0
+Ministral 8B,Mistral AI,2024-10-16,2024,2024.7896,0,,Confident,Yes,,0,0,0,0
+Marco-o1,Alibaba,2024-10-16,2024,2024.7896,0,,Confident,Yes,,0,0,0,0
+Janus 1.3B,"DeepSeek,The University of Hong Kong,Peking University",2024-10-17,2024,2024.7923,0,,Confident,Yes,,0,0,0,0
+TeleChat2-35B,China Telecom,2024-10-18,2024,2024.7951,0,,Confident,Yes,,0,0,0,0
+Granite 3.0 8B,IBM,2024-10-21,2024,2024.8033,1,23.7658,Confident,Yes,,1,0,0,0
+Granite 3.0 2B,IBM,2024-10-21,2024,2024.8033,1,23.2553,Confident,Yes,,1,0,0,0
+Emu3,Beijing Academy of Artificial Intelligence / BAAI,2024-10-21,2024,2024.8033,0,,Confident,Yes,,0,0,0,0
+Taiyi (旷视太乙),Megvii Inc,2024-10-21,2024,2024.8033,0,,Unknown,No,,0,0,0,0
+Zhiyun Culture LLM (智云文化大模型) ,"Xinhua Zhiyun Technology Co., Ltd.",2024-10-21,2024,2024.8033,0,,Unknown,No,,0,0,0,0
+NVLM-D 72B,Nvidia,2024-10-22,2024,2024.806,1,24.48,Confident,Yes,,1,1,0,0
+NVLM-H 72B,Nvidia,2024-10-22,2024,2024.806,1,24.48,Likely,No,,1,1,0,0
+NVLM-X 72B,Nvidia,2024-10-22,2024,2024.806,1,24.4828,Likely,No,,1,1,0,0
+Claude 3.5 Haiku,Anthropic,2024-10-22,2024,2024.806,0,,Unknown,No,,0,0,0,0
+LongVU,"Meta AI,King Abdullah University of Science and Technology (KAUST),Korea University",2024-10-22,2024,2024.806,0,,Confident,Yes,,0,0,0,0
+Claude 3.5 Sonnet (October 2024),Anthropic,2024-10-22,2024,2024.806,0,,Unknown,No,,0,0,0,0
+Aya Expanse 32B,Cohere Labs (formerly Cohere for AI),2024-10-24,2024,2024.8115,1,21.8253,Likely,Yes,,0,0,0,0
+Aya Expanse 8B,Cohere Labs (formerly Cohere for AI),2024-10-24,2024,2024.8115,1,21.2192,Likely,Yes,,0,0,0,0
+Bielik 7B,"SpeakLeash,Cyfronet AGH",2024-10-24,2024,2024.8115,0,,Confident,Yes,,0,0,0,0
+GigaChat MAX,Sber,2024-10-24,2024,2024.8115,0,,Speculative,No,,0,0,0,0
+YandexGPT 4 Pro,Yandex,2024-10-24,2024,2024.8115,0,,Unknown,No,,0,0,0,0
+YandexGPT 4 Lite,Yandex,2024-10-24,2024,2024.8115,0,,Unknown,No,,0,0,0,0
+Doubao-pro,ByteDance,2024-10-28,2024,2024.8224,1,25.3988,Likely,No,,1,1,1,0
+aiXcoder-7B Base,Peking University,2024-10-30,2024,2024.8279,0,,Confident,,,0,0,0,0
+Aha (大模型),"Shanghai Xingzhi Technology Co., Ltd.",2024-10-31,2024,2024.8306,0,,Unknown,,,0,0,0,0
+SimPO,"Princeton University,University of Virginia",2024-11-01,2024,2024.8333,0,,Confident,Yes,,0,0,0,0
+KwooLa,Harbin Institute of Technology,2024-11-02,2024,2024.8361,0,,Confident,No,,0,0,0,0
+Llama-3.1-Minitron-4B,Nvidia,2024-11-04,2024,2024.8415,0,,Confident,Yes,,0,0,0,0
+Minitron 8B,Nvidia,2024-11-04,2024,2024.8415,0,,Confident,Yes,,0,0,0,0
+Minitron 4B,Nvidia,2024-11-04,2024,2024.8415,0,,Confident,Yes,,0,0,0,0
+Hunyuan-Large,Tencent,2024-11-06,2024,2024.847,1,24.5431,Confident,Yes,,1,1,0,0
+Mistral Moderation,Mistral AI,2024-11-07,2024,2024.8497,0,,Unknown,No,,0,0,0,0
+TeleChat2-7B,China Telecom,2024-11-08,2024,2024.8525,0,,Confident,Yes,,0,0,0,0
+TeleChat2-3B,China Telecom,2024-11-08,2024,2024.8525,0,,Confident,Yes,,0,0,0,0
+Qwen2.5-Coder (32B),Alibaba,2024-11-12,2024,2024.8634,1,24.0304,Confident,Yes,,1,1,0,0
+Athene-V2,Nexusflow,2024-11-14,2024,2024.8689,0,,Confident,Yes,,0,0,0,0
+Gemma2 9B CPT Sahabat-AI,"Indosat,Tech Mahindra,AI Singapore,GoTo",2024-11-14,2024,2024.8689,0,,Confident,Yes,,0,0,0,0
+Gemini-Exp-1114,Google DeepMind,2024-11-15,2024,2024.8716,0,,Unknown,No,,0,0,0,0
+LLaVA-CoT,"Peking University,Tsinghua University,Peng Cheng Laboratory,Alibaba DAMO Academy,Lehigh University",2024-11-15,2024,2024.8716,0,,Confident,Yes,,0,0,0,0
+bailing-pro-1120,Ant Group,2024-11-15,2024,2024.8716,0,,Unknown,No,,0,0,0,0
+Qwen2.5-Turbo,Alibaba,2024-11-15,2024,2024.8716,0,,Unknown,No,,0,0,0,0
+Mistral Large 2.1,Mistral AI,2024-11-15,2024,2024.8716,0,,Unknown,Yes,,0,0,0,0
+k0-math,Moonshot,2024-11-16,2024,2024.8743,0,,Unknown,No,,0,0,0,0
+Pixtral Large,Mistral AI,2024-11-18,2024,2024.8798,0,,Confident,Yes,,0,0,0,0
+360Zhinao2-7B,360 Security Technology,2024-11-18,2024,2024.8798,1,23.6276,Confident,Yes,,1,0,0,0
+SK Telecom Telco,SK Telecom,2024-11-18,2024,2024.8798,0,,Unknown,,,0,0,0,0
+DeepSeek-R1-Lite-Preview,DeepSeek,2024-11-20,2024,2024.8852,0,,Unknown,No,,0,0,0,0
+GPT-4o (Nov 2024),OpenAI,2024-11-20,2024,2024.8852,0,,Speculative,No,True,0,0,0,0
+Tulu 3 (Tülu 3) 70B,"Allen Institute for AI,University of Washington",2024-11-21,2024,2024.888,0,,Confident,Yes,,0,0,0,0
+Gauss2,Samsung,2024-11-21,2024,2024.888,0,,Unknown,No,,0,0,0,0
+Tulu 3 8B,"Allen Institute for AI,University of Washington",2024-11-21,2024,2024.888,0,,Confident,Yes,,0,0,0,0
+Hymba,Nvidia,2024-11-22,2024,2024.8907,1,22.1303,Confident,Yes,,0,0,0,0
+Fugatto 1,Nvidia,2024-11-25,2024,2024.8989,0,,Confident,No,,0,0,0,0
+Ovis1.6-Gemma2-27B,Alibaba,2024-11-26,2024,2024.9016,0,,Confident,Yes,,0,0,0,0
+DeepThought-8B,Ruliad,2024-11-27,2024,2024.9044,0,,Confident,No,,0,0,0,0
+INTELLECT-1,"Prime Intellect,Hugging Face,Arcee AI",2024-11-29,2024,2024.9098,1,22.7782,Confident,,,0,0,0,0
+360gpt2-pro,360 Security Technology,2024-11-29,2024,2024.9098,0,,Unknown,,,0,0,0,0
+abab7,MiniMax,2024-11-29,2024,2024.9098,0,,Unknown,No,,0,0,0,0
+Mingzhi Guwen,"Shanghai Shuheng Information Technology Co., Ltd.",2024-11-29,2024,2024.9098,0,,Unknown,,,0,0,0,0
+MiLi (米粒),CreditEase,2024-11-29,2024,2024.9098,0,,Unknown,,,0,0,0,0
+HaiYue (浪潮通用软件有限公司),Inspur,2024-11-29,2024,2024.9098,0,,Confident,,,0,0,0,0
+Poolside Malibu,Poolside,2024-12-02,2024,2024.918,0,,Unknown,,,0,0,0,0
+Rerank 3.5,Cohere,2024-12-02,2024,2024.918,0,,Unknown,No,,0,0,0,0
+Amazon Nova Pro,Amazon,2024-12-03,2024,2024.9208,1,24.7782,Speculative,No,,1,1,0,0
+Amazon Nova Lite,Amazon,2024-12-03,2024,2024.9208,0,,Unknown,No,,0,0,0,0
+Amazon Nova Micro,Amazon,2024-12-03,2024,2024.9208,0,,Unknown,No,,0,0,0,0
+voyage-code-3,Voyage AI,2024-12-04,2024,2024.9235,0,,Unknown,No,,0,0,0,0
+TokenFlow-XL,ByteDance,2024-12-04,2024,2024.9235,0,,Confident,Yes,,0,0,0,0
+o1,OpenAI,2024-12-05,2024,2024.9262,0,,Unknown,No,,0,0,0,0
+NVILA 15B,"Nvidia,Massachusetts Institute of Technology (MIT),University of California (UC) Berkeley,University of California San Diego,University of Washington,Tsinghua University",2024-12-05,2024,2024.9262,0,,Confident,Yes,,0,0,0,0
+NVILA 8B,"Nvidia,Massachusetts Institute of Technology (MIT),University of California (UC) Berkeley,University of California San Diego,University of Washington,Tsinghua University",2024-12-05,2024,2024.9262,1,21.3578,Likely,Yes,,0,0,0,0
+Pleias 1.0 350m,PleIAs,2024-12-05,2024,2024.9262,1,21.428,Confident,Yes,,0,0,0,0
+Pleias 1.0 1.2B,PleIAs,2024-12-05,2024,2024.9262,1,22.4738,Confident,Yes,,0,0,0,0
+Llama 3.3 70B,Meta AI,2024-12-06,2024,2024.929,1,24.8366,Confident,Yes,,1,1,0,0
+InternVL2_5-26B,"Shanghai AI Lab,SenseTime,Tsinghua University,Nanjing University,Fudan University,Chinese University of Hong Kong (CUHK),Shanghai Jiao Tong University",2024-12-06,2024,2024.929,0,,Confident,Yes,,0,0,0,0
+InternVL2_5-38B,"Shanghai AI Lab,SenseTime,Tsinghua University,Nanjing University,Fudan University,Chinese University of Hong Kong (CUHK),Shanghai Jiao Tong University",2024-12-06,2024,2024.929,0,,Confident,Yes,,0,0,0,0
+InternVL2_5-78B,"Shanghai AI Lab,SenseTime,Tsinghua University,Nanjing University,Fudan University,Chinese University of Hong Kong (CUHK),Shanghai Jiao Tong University",2024-12-06,2024,2024.929,0,,Confident,Yes,,0,0,0,0
+EXAONE 3.5 2.4B,LG AI Research,2024-12-09,2024,2024.9372,1,22.9713,Confident,Yes,,0,0,0,0
+EXAONE 3.5 7.8B,LG AI Research,2024-12-09,2024,2024.9372,1,23.6243,Confident,Yes,,1,0,0,0
+EXAONE 3.5 32B,LG AI Research,2024-12-09,2024,2024.9372,1,24.0969,Confident,Yes,,1,1,0,0
+Gemini 2.0 Flash,"Google DeepMind,Google",2024-12-11,2024,2024.9426,0,,Unknown,No,,0,0,0,0
+Gemini 2.0 Pro,Google DeepMind,2024-12-11,2024,2024.9426,0,,Unknown,No,,0,0,0,0
+Coconut,"Facebook,University of California San Diego",2024-12-11,2024,2024.9426,0,,Unknown,No,,0,0,0,0
+T-Pro,T-Bank,2024-12-11,2024,2024.9426,0,,Confident,Yes,,0,0,0,0
+T-Lite,T-Bank,2024-12-11,2024,2024.9426,0,,Confident,Yes,,0,0,0,0
+Phi-4,Microsoft Research,2024-12-12,2024,2024.9454,1,23.9694,Confident,Yes,,1,0,0,0
+Apollo 3B,"Meta AI,Stanford University",2024-12-13,2024,2024.9481,0,,Confident,No,,0,0,0,0
+Apollo 1.5B,"Meta AI,Stanford University",2024-12-13,2024,2024.9481,0,,Confident,No,,0,0,0,0
+360zhinao2-o1,360 Security Technology,2024-12-13,2024,2024.9481,0,,Unknown,,,0,0,0,0
+Apollo 7B,"Meta AI,Stanford University",2024-12-13,2024,2024.9481,0,,Confident,No,,0,0,0,0
+GigaChat Lite (GigaChat-20B-A3B),Sber,2024-12-13,2024,2024.9481,1,22.9956,Speculative,Yes,,0,0,0,0
+Jinshi (金石大模型),"Wuxi Sixiang Digital Intelligence Technology Co., Ltd.",2024-12-15,2024,2024.9536,0,,Unknown,,,0,0,0,0
+SEA-LION-v1-7B-IT,AI Singapore,2024-12-16,2024,2024.9563,0,,Confident,Yes,,0,0,0,0
+Falcon3-7B,Technology Innovation Institute,2024-12-17,2024,2024.959,1,23.7694,Confident,Yes,,1,0,0,0
+Granite 3.1 2B,IBM,2024-12-18,2024,2024.9617,1,23.2553,Confident,Yes,,1,0,0,0
+Granite 3.1 8B,IBM,2024-12-18,2024,2024.9617,1,23.7658,Confident,Yes,,1,0,0,0
+Gemini 2.0 Flash Thinking,"Google DeepMind,Google",2024-12-19,2024,2024.9645,0,,Unknown,No,,0,0,0,0
+SEA-LION V3 Gemma2 9B,AI Singapore,2024-12-19,2024,2024.9645,1,23.6517,Confident,Yes,,1,0,0,0
+SEA-LION V3 Llama3.1 8B,AI Singapore,2024-12-19,2024,2024.9645,1,24.0911,Confident,Yes,,1,1,0,0
+SEA-LION V3 Llama3.1 70B,AI Singapore,2024-12-19,2024,2024.9645,1,24.9037,Confident,Yes,,1,1,0,0
+Llama 3.1 Typhoon 2 70B,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Speculative,Yes,,0,0,0,0
+Llama 3.1 Typhoon 2 8B,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Likely,Yes,,0,0,0,0
+Typhoon 2 7B,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Likely,Yes,,0,0,0,0
+LLama 3.2 Typhoon 2 3B,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Likely,Yes,,0,0,0,0
+LLama 3..2 Typhoon 2 1B,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Likely,Yes,,0,0,0,0
+Typhoon2-Vision,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Confident,Yes,,0,0,0,0
+Typhoon2-Audio,Typhoon / SCB 10X,2024-12-19,2024,2024.9645,0,,Confident,Yes,,0,0,0,0
+o3,OpenAI,2024-12-20,2024,2024.9672,0,,Unknown,No,,0,0,0,0
+DeepSeek-V3,DeepSeek,2024-12-24,2024,2024.9781,1,24.5185,Confident,Yes,,1,1,0,0
+QVQ,Alibaba,2024-12-25,2024,2024.9809,0,,Confident,Yes,,0,0,0,0
+Jueqing LLM (觉卿大模型),Suzhou Jueqing Diyu Intelligent Technology,2024-12-25,2024,2024.9809,0,,Unknown,,,0,0,0,0
+LinGan VL (临感VL),Beijing 58 Information Technology,2024-12-27,2024,2024.9863,0,,Unknown,,,0,0,0,0
+Xiaomi Edge-side Text (小米端侧文本),Xiaomi Corp,2024-12-27,2024,2024.9863,0,,Unknown,,,0,0,0,0
+Zhaoyan (兆言大语言模型),Shanghai Jiao Tong University,2024-12-30,2024,2024.9945,0,,Unknown,,,0,0,0,0
+OLMo 2 Furious 7B,"Allen Institute for AI,University of Washington,New York University (NYU)",2024-12-31,2024,2024.9973,1,23.2553,Confident,Yes,,1,0,0,0
+OLMo 2 Furious 13B,"Allen Institute for AI,University of Washington,New York University (NYU)",2024-12-31,2024,2024.9973,1,23.6628,Confident,Yes,,1,0,0,0
+Eurus-2-7B-PRIME,"Tsinghua University,University of Illinois Urbana-Champaign (UIUC),Shanghai AI Lab,Peking University,Shanghai Jiao Tong University,CUHK Shenzhen Research Institute",2025-01-02,2025,2025.0027,1,20.6041,Speculative,Yes,,0,0,0,0
+Tiangong 4.0,Kunlun Inc.,2025-01-06,2025,2025.0137,0,,Unknown,,,0,0,0,0
+voyage-3-large,Voyage AI,2025-01-07,2025,2025.0164,0,,Unknown,No,,0,0,0,0
+SenseNova Unified Large Model,SenseTime,2025-01-13,2025,2025.0329,0,,Unknown,,,0,0,0,0
+s1,"Stanford University,University of Washington,Allen Institute for AI,Contextual AI",2025-01-14,2025,2025.0356,0,,Confident,Yes,,0,0,0,0
+MiniMax-Text-01,MiniMax,2025-01-14,2025,2025.0356,1,24.4972,Likely,Yes,,1,1,0,0
+MiniMax-VL-01,MiniMax,2025-01-14,2025,2025.0356,1,24.3271,Likely,Yes,,1,1,0,0
+OpenBioLLM-Llama3-70B,Saama,2025-01-14,2025,2025.0356,0,,Confident,Yes,,0,0,0,0
+OpenBioLLM-Llama3-8B,Saama,2025-01-14,2025,2025.0356,0,,Confident,Yes,,0,0,0,0
+Unichat-32B-c1,China Unicom,2025-01-15,2025,2025.0384,0,,Confident,,,0,0,0,0
+InternLM3,Shanghai AI Lab,2025-01-15,2025,2025.0384,0,,Confident,,,0,0,0,0
+DeepSeek-R1,DeepSeek,2025-01-20,2025,2025.0521,1,24.5185,Confident,Yes,,1,1,0,0
+DeepSeek-R1-Zero,DeepSeek,2025-01-20,2025,2025.0521,1,24.5185,Confident,Yes,,1,1,0,0
+Eagle 2,"Nvidia,Nanjing University,Tsinghua University,Hong Kong Polytechnic University,Johns Hopkins University,New York University (NYU)",2025-01-20,2025,2025.0521,1,22.6735,Confident,Yes,,0,0,0,0
+Hunyuan3D 2.0,Tencent,2025-01-21,2025,2025.0548,0,,Unknown,Yes,,0,0,0,0
+Sonar,Perplexity,2025-01-21,2025,2025.0548,0,,Confident,No,,0,0,0,0
+Doubao-1.5-pro,ByteDance,2025-01-22,2025,2025.0575,0,,Confident,No,,0,0,0,0
+Kimi k1.5,Moonshot,2025-01-22,2025,2025.0575,0,,Unknown,No,,0,0,0,0
+DeepSeek-R1-Distill-Llama-70B,DeepSeek,2025-01-22,2025,2025.0575,0,,Speculative,Yes,,0,0,0,0
+DeepSeek-R1-Distill-Qwen-14B,DeepSeek,2025-01-22,2025,2025.0575,0,,Speculative,Yes,,0,0,0,0
+DeepSeek-R1-Distill-Qwen-1.5B,DeepSeek,2025-01-22,2025,2025.0575,0,,Speculative,Yes,,0,0,0,0
+DeepSeek-R1-Distill-Llama-8B,DeepSeek,2025-01-22,2025,2025.0575,0,,Speculative,Yes,,0,0,0,0
+DeepSeek-R1-Distill-Qwen-32B,DeepSeek,2025-01-22,2025,2025.0575,0,,Speculative,Yes,,0,0,0,0
+DeepSeek-R1-Distill-Qwen-7B,DeepSeek,2025-01-22,2025,2025.0575,0,,Speculative,Yes,,0,0,0,0
+gte-modernbert,Alibaba,2025-01-22,2025,2025.0575,1,21.5654,Likely,Yes,,0,0,0,0
+Computer-Using Agent (CUA),OpenAI,2025-01-23,2025,2025.0603,0,,Unknown,No,,0,0,0,0
+Sonar Pro,Perplexity,2025-01-25,2025,2025.0658,0,,Unknown,No,,0,0,0,0
+Baichuan-Omni-1.5,Baichuan,2025-01-26,2025,2025.0685,1,22.5185,Likely,Yes,,0,0,0,0
+Janus-Pro-7B,DeepSeek,2025-01-27,2025,2025.0712,0,,Confident,Yes,,0,0,0,0
+Janus-Pro-1B,DeepSeek,2025-01-27,2025,2025.0712,0,,Confident,Yes,,0,0,0,0
+Qwen2.5-Max,Alibaba,2025-01-28,2025,2025.074,0,,Unknown,No,,0,0,0,0
+Sonar Reasoning,Perplexity,2025-01-29,2025,2025.0767,0,,Unknown,No,,0,0,0,0
+GPT-4o (Jan 2025),OpenAI,2025-01-29,2025,2025.0767,0,,Speculative,No,True,0,0,0,0
+Mistral Small 3,Mistral AI,2025-01-30,2025,2025.0795,1,24.0615,Confident,Yes,,1,1,0,0
+Tulu 3 405B,"Allen Institute for AI,University of Washington",2025-01-30,2025,2025.0795,0,,Likely,Yes,,0,0,0,0
+o3-mini,OpenAI,2025-01-31,2025,2025.0822,0,,Unknown,No,,0,0,0,0
+s1-32B,"Stanford University,University of Washington,Allen Institute for AI,Contextual AI",2025-01-31,2025,2025.0822,0,,Confident,Yes,,0,0,0,0
+s1.1,"Stanford University,University of Washington,Allen Institute for AI,Contextual AI",2025-01-31,2025,2025.0822,0,,Confident,Yes,,0,0,0,0
+Sonar Reasoning Pro,Perplexity,2025-02-01,2025,2025.0849,0,,Unknown,No,,0,0,0,0
+Gemini 2.0 Flash-Lite,Google DeepMind,2025-02-05,2025,2025.0959,0,,Unknown,No,,0,0,0,0
+OREAL 32B,"Shanghai AI Lab,Shanghai Jiao Tong University,Chinese University of Hong Kong (CUHK),InnoHK",2025-02-10,2025,2025.1096,0,,Likely,Yes,,0,0,0,0
+OREAL 7B,"Shanghai AI Lab,Shanghai Jiao Tong University,Chinese University of Hong Kong (CUHK),InnoHK",2025-02-10,2025,2025.1096,0,,Likely,Yes,,0,0,0,0
+LLaDA,"Renmin University of China,Ant Group",2025-02-14,2025,2025.1205,0,,Confident,,,0,0,0,0
+Deephermes 3 Llama 3 8B Preview,Nous Research,2025-02-14,2025,2025.1205,0,,Speculative,Yes,,0,0,0,0
+Granite Vision 3.2 2B,IBM,2025-02-14,2025,2025.1205,0,,Confident,Yes,,0,0,0,0
+Sonar Deep Research,Perplexity,2025-02-14,2025,2025.1205,0,,Unknown,No,,0,0,0,0
+YAYI-Ultra,Yayi (Wenge),2025-02-15,2025,2025.1233,0,,Unknown,No,,0,0,0,0
+Grok 3,xAI,2025-02-17,2025,2025.1288,1,26.5441,Likely,No,True,1,1,1,1
+Mistral Saba,Mistral AI,2025-02-17,2025,2025.1288,0,,Confident,No,,0,0,0,0
+R1 1776,Perplexity,2025-02-18,2025,2025.1315,0,,Speculative,Yes,,0,0,0,0
+TasiChat (TasiChat大模型),"Chengdu Tasi Technology Co., Ltd.",2025-02-18,2025,2025.1315,0,,Unknown,No,,0,0,0,0
+Brain2Qwerty,"Meta AI,Universite de Technologie de Compiègne – CNRS,Basque Center on Cognition",2025-02-18,2025,2025.1315,1,18.2095,Confident,No,,0,0,0,0
+Step-1,StepFun,2025-02-18,2025,2025.1315,1,23.7952,Confident,No,,1,0,0,0
+Step-Omni,StepFun,2025-02-18,2025,2025.1315,1,24.4064,Confident,No,,1,1,0,0
+Grok-3 mini,xAI,2025-02-19,2025,2025.1342,0,,Unknown,No,,0,0,0,0
+PaliGemma 2 3B Mix 224,Google,2025-02-19,2025,2025.1342,1,22.6064,Confident,Yes,,0,0,0,0
+PaliGemma 2 3B Mix 448,Google,2025-02-19,2025,2025.1342,0,,Confident,Yes,,0,0,0,0
+Qwen2.5-VL-72B,Alibaba,2025-02-19,2025,2025.1342,1,24.981,Confident,Yes,,1,1,0,0
+Qwen2.5-VL-7B,Alibaba,2025-02-19,2025,2025.1342,1,23.9974,Confident,Yes,,1,0,0,0
+Qwen2.5-VL-3B,Alibaba,2025-02-19,2025,2025.1342,1,23.6101,Confident,Yes,,1,0,0,0
+Claude 3.7 Sonnet,Anthropic,2025-02-24,2025,2025.1479,1,25.525,Likely,No,,1,1,1,0
+Bailing-Pro-20250225,Ant Group,2025-02-25,2025,2025.1507,0,,Unknown,No,,0,0,0,0
+Tianxi-7B,Lenovo,2025-02-25,2025,2025.1507,0,,Confident,No,,0,0,0,0
+BFS-Prover,ByteDance,2025-02-25,2025,2025.1507,0,,Confident,Yes,,0,0,0,0
+YandexGPT 5 Pro,Yandex,2025-02-25,2025,2025.1507,0,,Unknown,No,,0,0,0,0
+YandexGPT 5 Lite,Yandex,2025-02-25,2025,2025.1507,1,23.8665,Confident,Yes,,1,0,0,0
+Granite 3.2 8B,IBM,2025-02-26,2025,2025.1534,0,,Confident,Yes,,0,0,0,0
+Granite 3.2 2B,IBM,2025-02-26,2025,2025.1534,0,,Confident,Yes,,0,0,0,0
+Granite Guardian 3.2,IBM,2025-02-26,2025,2025.1534,0,,Unknown,Yes,,0,0,0,0
+Euler (Euler大模型),Unknown,2025-02-26,2025,2025.1534,0,,Confident,,,0,0,0,0
+GPT-4.5,OpenAI,2025-02-27,2025,2025.1562,1,26.5798,Likely,No,True,1,1,1,1
+Kimi 1.6,Moonshot,2025-02-27,2025,2025.1562,0,,Unknown,No,,0,0,0,0
+Mercury,Inception Labs,2025-02-27,2025,2025.1562,0,,Unknown,No,,0,0,0,0
+Phi-4 Mini,Microsoft,2025-03-03,2025,2025.1671,1,22.9981,Confident,Yes,,0,0,0,0
+Phi-4-Multimodal,Microsoft,2025-03-03,2025,2025.1671,1,23.0738,Confident,Yes,,1,0,0,0
+Aya Vision 32B,Cohere,2025-03-03,2025,2025.1671,0,,Confident,Yes,,0,0,0,0
+Spark-X1,iFlytek,2025-03-03,2025,2025.1671,0,,Confident,,,0,0,0,0
+QwQ-32B,Alibaba,2025-03-06,2025,2025.1753,1,24.5453,Speculative,Yes,,1,1,0,0
+Mistral OCR,Mistral AI,2025-03-06,2025,2025.1753,0,,Unknown,No,,0,0,0,0
+Jamba 1.6 Mini,AI21 Labs,2025-03-06,2025,2025.1753,0,,Confident,Yes,,0,0,0,0
+Jamba 1.6 Large,AI21 Labs,2025-03-06,2025,2025.1753,0,,Confident,Yes,,0,0,0,0
+Reka Flash 3,Reka AI,2025-03-10,2025,2025.1863,0,,Confident,Yes,,0,0,0,0
+FoxBrain,Foxconn,2025-03-10,2025,2025.1863,0,,Confident,Yes,,0,0,0,0
+"Ling-lite-1.5 (""Bailing"")",Ant Group,2025-03-10,2025,2025.1863,1,23.1717,Confident,Yes,,1,0,0,0
+"Ling-Plus (""Bailing"")",Ant Group,2025-03-10,2025,2025.1863,1,24.1918,Confident,Yes,,1,1,0,0
+Hunyuan-TurboS,Tencent,2025-03-11,2025,2025.189,1,24.7324,Confident,No,,1,1,0,0
+Gemma 3 27B,Google DeepMind,2025-03-12,2025,2025.1918,1,24.3556,Confident,Yes,,1,1,0,0
+Gemma 3 12B,Google DeepMind,2025-03-12,2025,2025.1918,1,23.9365,Confident,Yes,,1,0,0,0
+Gemma 3 4B,Google DeepMind,2025-03-12,2025,2025.1918,1,22.9823,Confident,Yes,,0,0,0,0
+Gemma 3 1B,Google DeepMind,2025-03-12,2025,2025.1918,1,22.0792,Confident,Yes,,0,0,0,0
+Cohere Command A,Cohere,2025-03-13,2025,2025.1945,0,,Confident,Yes,,0,0,0,0
+OLMo 2 32B,Allen Institute for AI,2025-03-13,2025,2025.1945,1,24.1139,Confident,Yes,,1,1,0,0
+GigaChat 2 MAX,Sber,2025-03-13,2025,2025.1945,0,,Unknown,No,,0,0,0,0
+GigaChat 2 Lite,Sber,2025-03-13,2025,2025.1945,0,,Unknown,No,,0,0,0,0
+GigaChat 2 Pro,Sber,2025-03-13,2025,2025.1945,0,,Unknown,No,,0,0,0,0
+EXAONE 3.5-R 2.4B,LG AI Research,2025-03-14,2025,2025.1973,1,22.9779,Confident,No,,0,0,0,0
+EXAONE 3.5-R 32B,LG AI Research,2025-03-14,2025,2025.1973,1,24.1035,Confident,No,,1,1,0,0
+EXAONE 3.5-R 7.8B,LG AI Research,2025-03-14,2025,2025.1973,1,23.6291,Confident,No,,1,0,0,0
+EXAONE Deep 32B,LG AI Research,2025-03-16,2025,2025.2027,1,24.1004,Confident,Yes,,1,1,0,0
+EXAONE Deep 7.8B,LG AI Research,2025-03-16,2025,2025.2027,1,23.6263,Confident,Yes,,1,0,0,0
+EXAONE Deep 2.4B,LG AI Research,2025-03-16,2025,2025.2027,1,22.9736,Confident,Yes,,0,0,0,0
+ERNIE-4.5-VL-424B-A47B (文心大模型4.5),Baidu,2025-03-16,2025,2025.2027,0,,Confident,Yes,,0,0,0,0
+ERNIE x1 (文心大模型X1),Baidu,2025-03-16,2025,2025.2027,0,,Unknown,,,0,0,0,0
+Mistral Small 3.1,Mistral AI,2025-03-17,2025,2025.2055,0,,Confident,Yes,,0,0,0,0
+Llama Nemotron Nano 8B,Nvidia,2025-03-18,2025,2025.2082,0,,Likely,Yes,,0,0,0,0
+Llama Nemotron Ultra 253B,Nvidia,2025-03-18,2025,2025.2082,1,25.5923,Likely,Yes,True,1,1,1,0
+Llama Nemotron Super 49B,Nvidia,2025-03-18,2025,2025.2082,0,,Likely,Yes,,0,0,0,0
+GR00T N1 2B,Nvidia,2025-03-18,2025,2025.2082,1,22.8527,Confident,Yes,,0,0,0,0
+Gezhi (格致大模型),"Troy Information Technology Co., Ltd.",2025-03-19,2025,2025.211,0,,Unknown,,,0,0,0,0
+o1-pro,OpenAI,2025-03-19,2025,2025.211,0,,Likely,No,,0,0,0,0
+DeepSeek-V3 (Mar 2025),DeepSeek,2025-03-24,2025,2025.2247,1,24.5185,Confident,Yes,,1,1,0,0
+Gemini 2.5 Pro (Mar 2025),Google DeepMind,2025-03-25,2025,2025.2274,0,,Unknown,No,,0,0,0,0
+GAIA-2,Wayve,2025-03-26,2025,2025.2301,1,22.8786,Confident,No,,0,0,0,0
+Qwen2.5-Omni 7B,Alibaba,2025-03-26,2025,2025.2301,0,,Confident,Yes,,0,0,0,0
+Qwen2.5-Omni 3B,Alibaba,2025-03-26,2025,2025.2301,0,,Confident,Yes,,0,0,0,0
+GPT-4o (Mar 2025),OpenAI,2025-03-27,2025,2025.2329,0,,Speculative,No,True,0,0,0,0
+QVQ-Max,Alibaba,2025-03-28,2025,2025.2356,0,,Unknown,,,0,0,0,0
+Lingju Lingnao,Guangzhou Lingju Information Technology Co Ltd.,2025-03-28,2025,2025.2356,0,,Unknown,,,0,0,0,0
+DeepHermes 3 - Mistral 24B,Nous Research,2025-03-29,2025,2025.2384,0,,Confident,Yes,,0,0,0,0
+OpenThaiGPT 1.6 /  OTG-1.6 (72B),"Mahidol University,AI Entrepreneurs Association of Thailand",2025-04-02,2025,2025.2493,0,,Confident,Yes,,0,0,0,0
+OpenThaiGPT R1 32b / OTG-R1 (32B),"Mahidol University,AI Entrepreneurs Association of Thailand",2025-04-02,2025,2025.2493,0,,Confident,Yes,,0,0,0,0
+Llama 4 Scout,Meta AI,2025-04-05,2025,2025.2575,1,24.6107,Likely,Yes,,1,1,0,0
+Llama 4 Maverick,Meta AI,2025-04-05,2025,2025.2575,1,24.351,Likely,Yes,,1,1,0,0
+Llama 4 Behemoth (preview),Meta AI,2025-04-05,2025,2025.2575,1,25.7147,Likely,No,True,1,1,1,0
+QWQ-Plus,Alibaba,2025-04-08,2025,2025.2658,0,,Unknown,No,,0,0,0,0
+TxGemma 27B,"Google DeepMind,Google Research",2025-04-08,2025,2025.2658,1,24.3257,Confident,Yes,,1,1,0,0
+TxGemma 9B,"Google DeepMind,Google Research",2025-04-08,2025,2025.2658,1,23.6391,Confident,Yes,,1,0,0,0
+TxGemma 2B,"Google DeepMind,Google Research",2025-04-08,2025,2025.2658,1,22.5085,Confident,Yes,,0,0,0,0
+Cogito 1 series,Unknown,2025-04-08,2025,2025.2658,0,,Unknown,Yes,,0,0,0,0
+T5Gemma (Gemma 9B-9B),Google DeepMind,2025-04-08,2025,2025.2658,0,,Likely,Yes,,0,0,0,0
+AMIE (Articulate Medical Intelligence Explorer),"Google DeepMind,Google Research",2025-04-09,2025,2025.2685,1,24.8657,Likely,No,,1,1,0,0
+Pangu Ultra,Huawei,2025-04-10,2025,2025.2712,1,25.0291,Confident,No,,1,1,1,0
+SenseNova V6,SenseTime,2025-04-12,2025,2025.2767,0,,Confident,No,,0,0,0,0
+GPT-4.1,OpenAI,2025-04-14,2025,2025.2822,0,,Unknown,No,,0,0,0,0
+GPT-4.1 mini,OpenAI,2025-04-14,2025,2025.2822,0,,Unknown,No,,0,0,0,0
+GPT-4.1 nano,OpenAI,2025-04-14,2025,2025.2822,0,,Unknown,No,,0,0,0,0
+Nemotron-H 8B,Nvidia,2025-04-14,2025,2025.2822,1,23.8573,Confident,Yes,,1,0,0,0
+Nemotron-H 47B,Nvidia,2025-04-14,2025,2025.2822,0,,Confident,Yes,,0,0,0,0
+Nemotron-H 56B,Nvidia,2025-04-14,2025,2025.2822,1,24.8274,Confident,Yes,,1,1,0,0
+GLM-Z1-Rumination-32B-0414,Tsinghua University,2025-04-14,2025,2025.2822,1,24.4594,Confident,Yes,,1,1,0,0
+GLM-4-9B-0414,Tsinghua University,2025-04-14,2025,2025.2822,1,23.9085,Likely,Yes,,1,0,0,0
+360Zhinao3-7B-O1.5,360 Security Technology,2025-04-14,2025,2025.2822,0,,Confident,Yes,,0,0,0,0
+GLM-4-32B-0414,"Z.ai (Zhipu AI),Tsinghua University",2025-04-14,2025,2025.2822,1,24.4594,Confident,Yes,,1,1,0,0
+Cohere Embed 4,Cohere,2025-04-15,2025,2025.2849,0,,Unknown,No,,0,0,0,0
+o4-mini,OpenAI,2025-04-16,2025,2025.2877,0,,Unknown,No,,0,0,0,0
+Digest: Cyber AI Analyst,Darktrace,2025-04-16,2025,2025.2877,0,,Unknown,No,,0,0,0,0
+MAI-DS-R1,Microsoft,2025-04-16,2025,2025.2877,0,,Confident,Yes,,0,0,0,0
+Gemini 2.5 Flash,Google DeepMind,2025-04-17,2025,2025.2904,0,,Unknown,No,,0,0,0,0
+Demist-2,Darktrace,2025-04-17,2025,2025.2904,1,20.6608,Confident,No,,0,0,0,0
+Gemma 3 QAT 4B,Google DeepMind,2025-04-18,2025,2025.2932,0,,Confident,Yes,,0,0,0,0
+Gemma 3 QAT 1B,Google DeepMind,2025-04-18,2025,2025.2932,0,,Confident,Yes,,0,0,0,0
+Gemma 3 QAT 12B,Google DeepMind,2025-04-18,2025,2025.2932,0,,Confident,Yes,,0,0,0,0
+Gemma 3 QAT 27B,Google DeepMind,2025-04-18,2025,2025.2932,0,,Confident,Yes,,0,0,0,0
+Eagle 2.5,"Nvidia,Nanjing University,Hong Kong Polytechnic University,Rutgers University",2025-04-21,2025,2025.3014,0,,Confident,,,0,0,0,0
+Llama-Primus-Nemotron-70B,Trend Micro,2025-04-21,2025,2025.3014,0,,Confident,Yes,,0,0,0,0
+Trillion-7B,Trillion Labs,2025-04-21,2025,2025.3014,1,22.9685,Confident,Yes,,0,0,0,0
+MamayLM,"INSAIT,ETH Zurich",2025-04-23,2025,2025.3068,1,23.6395,Likely,Yes,,1,0,0,0
+Pleias-RAG-350m,PleIAs,2025-04-25,2025,2025.3123,1,21.4344,Confident,Yes,,0,0,0,0
+Pleias-RAG-1B,PleIAs,2025-04-25,2025,2025.3123,1,22.4758,Confident,Yes,,0,0,0,0
+Foundation-sec-8b,Cisco,2025-04-28,2025,2025.3205,1,24.0879,Confident,Yes,,1,1,0,0
+Palmyra X5,Writer,2025-04-28,2025,2025.3205,0,,Unknown,No,,0,0,0,0
+Qwen3-235B-A22B,Alibaba,2025-04-29,2025,2025.3233,1,24.6769,Likely,Yes,,1,1,0,0
+Qwen3-30B-A3B,Alibaba,2025-04-29,2025,2025.3233,1,23.8116,Likely,Yes,,1,0,0,0
+Qwen3-32B,Alibaba,2025-04-29,2025,2025.3233,1,24.8503,Confident,Yes,,1,1,0,0
+Qwen3-14B,Alibaba,2025-04-29,2025,2025.3233,1,24.5047,Confident,Yes,,1,1,0,0
+Qwen3-8B,Alibaba,2025-04-29,2025,2025.3233,1,24.2483,Confident,Yes,,1,1,0,0
+Qwen3-4B,Alibaba,2025-04-29,2025,2025.3233,1,23.9365,Confident,Yes,,1,0,0,0
+Qwen3-1.7B,Alibaba,2025-04-29,2025,2025.3233,1,23.5649,Confident,Yes,,1,0,0,0
+Qwen3-0.6B,Alibaba,2025-04-29,2025,2025.3233,1,23.1126,Confident,Yes,,1,0,0,0
+Phi-4-Reasoning,Microsoft,2025-04-30,2025,2025.326,1,23.9702,Confident,Yes,,1,0,0,0
+Phi-4-Reasoning-plus,Microsoft,2025-04-30,2025,2025.326,0,,Confident,Yes,,0,0,0,0
+DeepSeek-Prover-V2-671B,DeepSeek,2025-04-30,2025,2025.326,0,,Confident,Yes,,0,0,0,0
+DeepSeek-Prover-V2-7B,DeepSeek,2025-04-30,2025,2025.326,0,,Confident,Yes,,0,0,0,0
+Amazon Nova Premier,Amazon,2025-04-30,2025,2025.326,0,,Unknown,No,,0,0,0,0
+GTE-ModernColBERT-v1,LightOn,2025-04-30,2025,2025.326,1,21.5662,Likely,Yes,,0,0,0,0
+Typhoon 2.1 Gemma 4B,Typhoon / SCB 10X,2025-05-05,2025,2025.3397,0,,Confident,Yes,,0,0,0,0
+Typhoon 2.1 Gemma 12B,Typhoon / SCB 10X,2025-05-05,2025,2025.3397,0,,Confident,Yes,,0,0,0,0
+Apriel Nemotron 15B,"Nvidia,ServiceNow",2025-05-06,2025,2025.3425,1,21.9542,Likely,Yes,,0,0,0,0
+Kevin-32B,"Cognition,Stanford University",2025-05-06,2025,2025.3425,0,,Confident,Yes,,0,0,0,0
+Gemini 2.5 Pro (May 2025),Google DeepMind,2025-05-06,2025,2025.3425,0,,Unknown,No,,0,0,0,0
+Mistral Medium 3,Mistral AI,2025-05-07,2025,2025.3452,0,,Unknown,No,,0,0,0,0
+Pangu Ultra MoE,Huawei,2025-05-07,2025,2025.3452,1,24.4898,Speculative,No,,1,1,0,0
+Tianxi-32B,Lenovo,2025-05-09,2025,2025.3507,0,,Confident,No,,0,0,0,0
+Tianxi-72B,Lenovo,2025-05-09,2025,2025.3507,0,,Confident,No,,0,0,0,0
+Seed1.5-VL,ByteDance,2025-05-11,2025,2025.3562,1,24.1426,Confident,No,,1,1,0,0
+NTele-R1-32B-V1,ZTE,2025-05-12,2025,2025.3589,0,,Confident,Yes,,0,0,0,0
+AlphaEvolve,DeepMind,2025-05-14,2025,2025.3644,0,,Unknown,,,0,0,0,0
+COLLECTIVE-1,Unknown,2025-05-15,2025,2025.3671,0,,Unknown,,,0,0,0,0
+II-Medical-8B,Intelligent Internet,2025-05-15,2025,2025.3671,0,,Confident,Yes,,0,0,0,0
+codex-1,OpenAI,2025-05-16,2025,2025.3699,0,,Unknown,No,,0,0,0,0
+codex-mini,OpenAI,2025-05-16,2025,2025.3699,0,,Unknown,No,,0,0,0,0
+NVIDIA Isaac GR00T N1.5 3B,Nvidia,2025-05-18,2025,2025.3753,0,,Confident,Yes,,0,0,0,0
+Marin 8B,Marin,2025-05-19,2025,2025.3781,1,23.7868,Confident,Yes,,1,0,0,0
+Cosmos-Reason1 7B,Nvidia,2025-05-19,2025,2025.3781,0,,Confident,Yes,,0,0,0,0
+Cosmos-Reason1 56B,Nvidia,2025-05-19,2025,2025.3781,0,,Confident,No,,0,0,0,0
+MedGemma 27B,Google,2025-05-20,2025,2025.3808,0,,Confident,Yes,,0,0,0,0
+Gemma 3n,Google,2025-05-20,2025,2025.3808,1,23.7144,Confident,Yes,,1,0,0,0
+voyage-3.5,Voyage AI,2025-05-20,2025,2025.3808,0,,Unknown,No,,0,0,0,0
+Falcon-Arabic,Technology Innovation Institute,2025-05-21,2025,2025.3836,0,,Confident,No,,0,0,0,0
+Falcon-H1,Technology Innovation Institute,2025-05-21,2025,2025.3836,1,24.5649,Confident,Yes,,1,1,0,0
+Devstral Small,"Mistral AI,All Hands AI",2025-05-21,2025,2025.3836,0,,Confident,Yes,,0,0,0,0
+Claude Opus 4,Anthropic,2025-05-22,2025,2025.3863,0,,Unknown,No,,0,0,0,0
+Claude Sonnet 4,Anthropic,2025-05-22,2025,2025.3863,0,,Unknown,No,,0,0,0,0
+Reason-ModernColBERT,LightOn,2025-05-22,2025,2025.3863,1,21.5662,Likely,Yes,,0,0,0,0
+o3 Operator,OpenAI,2025-05-23,2025,2025.389,0,,Unknown,No,,0,0,0,0
+DataRater test model (1B),Google DeepMind,2025-05-23,2025,2025.389,1,20.0792,Likely,,,0,0,0,0
+DMind-1,Unknown,2025-05-24,2025,2025.3918,0,,Unknown,Yes,,0,0,0,0
+OpenOmni,"Chinese Academy of Sciences,Shenzhen Institute of Advanced Technology,University of Chinese Academy of Sciences,National University of Singapore,University of Science and Technology of China (USTC)",2025-05-24,2025,2025.3918,0,,Confident,Yes,,0,0,0,0
+SignGemma,Google,2025-05-27,2025,2025.4,0,,Unknown,,,0,0,0,0
+Codestral Embed,Mistral AI,2025-05-28,2025,2025.4027,0,,Unknown,No,,0,0,0,0
+Pangu Pro MoE,Huawei,2025-05-28,2025,2025.4027,1,24.1096,Confident,Yes,,1,1,0,0
+DeepSeek-R1 (May 2025),DeepSeek,2025-05-28,2025,2025.4027,1,24.5185,Confident,Yes,,1,1,0,0
+Skywork-OR1-32B,Kunlun Inc.,2025-05-29,2025,2025.4055,0,,Confident,Yes,,0,0,0,0
+MiMo-VL-7B-SFT,Xiaomi Corp,2025-06-04,2025,2025.4219,1,24.061,Confident,Yes,,1,1,0,0
+MiMo‑VL‑7B‑RL,Xiaomi Corp,2025-06-04,2025,2025.4219,0,,Confident,Yes,,0,0,0,0
+Seed-Coder,ByteDance,2025-06-04,2025,2025.4219,1,23.4701,Confident,Yes,,1,0,0,0
+MiMo-7B-Base,Xiaomi Corp,2025-06-05,2025,2025.4247,1,24.0212,Confident,Yes,,1,1,0,0
+Qwen3 Embedding,Alibaba,2025-06-05,2025,2025.4247,0,,Confident,Yes,,0,0,0,0
+Qwen3 Reranker,Alibaba,2025-06-05,2025,2025.4247,0,,Confident,Yes,,0,0,0,0
+ether0,FutureHouse,2025-06-05,2025,2025.4247,0,,Likely,Yes,,0,0,0,0
+Claude Gov,Anthropic,2025-06-05,2025,2025.4247,0,,Unknown,No,,0,0,0,0
+Gemini 2.5 Pro (Jun 2025),Google DeepMind,2025-06-05,2025,2025.4247,0,,Unknown,No,,0,0,0,0
+MiniCPM-4-8B,OpenBMB (Open Lab for Big Model Base),2025-06-09,2025,2025.4356,0,,Confident,,,0,0,0,0
+Magistral Medium 1.1,Mistral AI,2025-06-10,2025,2025.4384,0,,Unknown,No,,0,0,0,0
+Devstral Medium,"Mistral AI,All Hands AI",2025-06-10,2025,2025.4384,0,,Unknown,No,,0,0,0,0
+Magistral Small 1.0,Mistral AI,2025-06-10,2025,2025.4384,0,,Confident,Yes,,0,0,0,0
+Seed-1.6-Thinking,ByteDance,2025-06-11,2025,2025.4411,0,,Confident,No,,0,0,0,0
+Seed 1.6,ByteDance,2025-06-11,2025,2025.4411,0,,Confident,No,,0,0,0,0
+Doubao-Seed-1.6,ByteDance,2025-06-11,2025,2025.4411,0,,Confident,No,,0,0,0,0
+CollabLLM,"Stanford University,Microsoft,Georgia Institute of Technology",2025-06-12,2025,2025.4438,0,,Confident,Yes,,0,0,0,0
+MiniMax-M1-80k,MiniMax,2025-06-13,2025,2025.4466,1,24.6359,Likely,Yes,,1,1,0,0
+MiniMax-M1-40k,MiniMax,2025-06-13,2025,2025.4466,1,24.6218,Likely,Yes,,1,1,0,0
+Gemini 2.5 Flash-Lite,Google DeepMind,2025-06-15,2025,2025.4521,0,,Unknown,No,,0,0,0,0
+Mistral Small 3.2,Mistral AI,2025-06-15,2025,2025.4521,0,,Confident,Yes,,0,0,0,0
+Doubao Seed 1.6 Flash,ByteDance,2025-06-15,2025,2025.4521,0,,Unknown,No,,0,0,0,0
+Kimi Dev 72b,Moonshot,2025-06-16,2025,2025.4548,0,,Confident,Yes,,0,0,0,0
+Mercury Coder Mini,Inception Labs,2025-06-17,2025,2025.4575,0,,Unknown,No,,0,0,0,0
+Mercury Coder Small,Inception Labs,2025-06-17,2025,2025.4575,0,,Unknown,No,,0,0,0,0
+video-SALMONN 2+,ByteDance,2025-06-18,2025,2025.4603,0,,Likely,,,0,0,0,0
+Kimi-VL,Moonshot,2025-06-23,2025,2025.474,0,,Confident,,,0,0,0,0
+DiLoCoX (Qwen1.5-107B on WT-103),"China Mobile,Zero Gravity Labs (0g AI)",2025-06-26,2025,2025.4822,0,,Confident,No,,0,0,0,0
+BlueOcean LLM 2.0 (萤石蓝海),"Hangzhou EZVIZ Software Co., Ltd. (Hikvision)",2025-06-26,2025,2025.4822,0,,Unknown,No,,0,0,0,0
+ERNIE-4.5-VL-28B-A3B,Baidu,2025-06-29,2025,2025.4904,0,,Confident,Yes,,0,0,0,0
+ERNIE-4.5-300B-A47B,Baidu,2025-06-29,2025,2025.4904,1,24.4502,Speculative,Yes,,1,1,0,0
+ERNIE-4.5-21B-A3B,Baidu,2025-06-29,2025,2025.4904,1,23.2553,Speculative,Yes,,1,0,0,0
+ERNIE-4.5-0.3B,Baidu,2025-06-29,2025,2025.4904,0,,Confident,Yes,,0,0,0,0
+dots.llm1,Rednote,2025-07-06,2025,2025.5096,1,24.0851,Confident,Yes,,1,1,0,0
+Grok 4,xAI,2025-07-09,2025,2025.5178,1,26.699,Speculative,No,True,1,1,1,1
+Grok 4 Heavy,xAI,2025-07-10,2025,2025.5205,0,,Unknown,No,,0,0,0,0
+Kimi K2,Moonshot,2025-07-11,2025,2025.5233,1,24.4736,Confident,Yes,,1,1,0,0
+Gemini Embedding,Google DeepMind,2025-07-14,2025,2025.5315,0,,Unknown,No,,0,0,0,0
+EXAONE 4.0 (32B),LG AI Research,2025-07-15,2025,2025.5342,1,24.4298,Confident,Yes,,1,1,0,0
+EXAONE 4.0 (1.2B),LG AI Research,2025-07-15,2025,2025.5342,1,22.937,Confident,Yes,,0,0,0,0
+Voxtral Mini,Mistral AI,2025-07-15,2025,2025.5342,0,,Confident,Yes,,0,0,0,0
+OpenReasoning-Nemotron-32B,Nvidia,2025-07-16,2025,2025.537,0,,Confident,Yes,,0,0,0,0
+ChatGPT agent,OpenAI,2025-07-17,2025,2025.5397,0,,Unknown,No,,0,0,0,0
+T-Pro 2.0,T-Bank,2025-07-18,2025,2025.5425,0,,Confident,Yes,,0,0,0,0
+GR-3,ByteDance,2025-07-21,2025,2025.5507,0,,Confident,No,,0,0,0,0
+Qwen3-Coder-480B-A35B,Alibaba,2025-07-22,2025,2025.5534,1,24.1973,Confident,Yes,,1,1,0,0
+Seed Prover,ByteDance,2025-07-23,2025,2025.5562,0,,Unknown,No,,0,0,0,0
+Aeneas,"Google DeepMind,University of Nottingham,University of Warwick,Athens University of Economics and Business,Google,University of Oxford",2025-07-23,2025,2025.5562,1,21.3594,Confident,No,,0,0,0,0
+Magistral Small 1.1,Mistral AI,2025-07-24,2025,2025.5589,0,,Confident,Yes,,0,0,0,0
+Magistral Medium 1.1,Mistral AI,2025-07-24,2025,2025.5589,0,,Unknown,No,,0,0,0,0
+Magistral Small 1.1,Mistral AI,2025-07-24,2025,2025.5589,0,,Confident,Yes,,0,0,0,0
+Qwen3-235B-A22B-Thinking (Jul 2025),Alibaba,2025-07-25,2025,2025.5616,1,24.6769,Likely,Yes,,1,1,0,0
+Qwen3-235B-A22B (Jul 2025),Alibaba,2025-07-25,2025,2025.5616,1,24.6769,Likely,Yes,,1,1,0,0
+Agentar-Fin-R1 32B,Ant Group,2025-07-27,2025,2025.5671,0,,Confident,No,,0,0,0,0
+Agentar-Fin-R1 8B,Ant Group,2025-07-27,2025,2025.5671,0,,Confident,No,,0,0,0,0
+GLM-4.5,"Z.ai (Zhipu AI),Tsinghua University",2025-07-28,2025,2025.5699,1,24.6454,Confident,Yes,,1,1,0,0
+GLM-4.5-Air,"Z.ai (Zhipu AI),Tsinghua University",2025-07-28,2025,2025.5699,1,24.2191,Confident,Yes,,1,1,0,0
+Llama Nemotron Super v1.5,Nvidia,2025-07-29,2025,2025.5726,0,,Confident,Yes,,0,0,0,0
+Qwen3-30B-A3B (Jul 2025),Alibaba,2025-07-29,2025,2025.5726,1,23.8116,Likely,Yes,,1,0,0,0
+Command A Vision,Cohere,2025-07-31,2025,2025.5781,0,,Confident,Yes,,0,0,0,0
+rStar-Math (Qwen2.5-Math-7B base),"Microsoft Research Asia,Peking University,Tsinghua University",2025-08-01,2025,2025.5808,0,,Confident,No,,0,0,0,0
+rStar-Math (Qwen2-Math-7B base),"Microsoft Research Asia,Peking University,Tsinghua University",2025-08-01,2025,2025.5808,0,,Confident,No,,0,0,0,0
+MindLink-72B,Kunlun Inc.,2025-08-01,2025,2025.5808,0,,Confident,Yes,,0,0,0,0
+MindLink-32B,Kunlun Inc.,2025-08-01,2025,2025.5808,0,,Confident,,,0,0,0,0
+Gemini 2.5 Deep Think,"Google,Google DeepMind",2025-08-01,2025,2025.5808,0,,Unknown,No,,0,0,0,0
+Tri-21B,Trillion Labs,2025-08-01,2025,2025.5808,1,23.4698,Confident,Yes,,1,0,0,0
+Hierarchical Reasoning Model (HPM),Sapient Intelligence,2025-08-04,2025,2025.589,0,,Confident,No,,0,0,0,0
+Seed Diffusion Preview,"ByteDance,Tsinghua University,SIA Lab Tsinghua AIR  ByteDance Seed",2025-08-04,2025,2025.589,0,,Unknown,No,,0,0,0,0
+Claude Opus 4.1,Anthropic,2025-08-05,2025,2025.5918,0,,Unknown,No,,0,0,0,0
+gpt-oss-120b,OpenAI,2025-08-05,2025,2025.5918,1,24.6937,Confident,Yes,,1,1,0,0
+gpt-oss-20b,OpenAI,2025-08-05,2025,2025.5918,1,23.7396,Confident,Yes,,1,0,0,0
+GPT-5,OpenAI,2025-08-07,2025,2025.5973,1,25.8195,Speculative,No,,1,1,1,0
+GPT-5 mini,OpenAI,2025-08-07,2025,2025.5973,0,,Unknown,No,,0,0,0,0
+GPT-5 nano,OpenAI,2025-08-07,2025,2025.5973,0,,Unknown,No,,0,0,0,0
+Mistral Medium 3.1,Mistral AI,2025-08-12,2025,2025.611,0,,Unknown,No,,0,0,0,0
+Gemma 3 270M,Google DeepMind,2025-08-14,2025,2025.6164,1,21.9877,Confident,Yes,,0,0,0,0
+Ovis2.5 9B,Alibaba,2025-08-15,2025,2025.6192,0,,Confident,Yes,,0,0,0,0
+Ovis2.5 2B,Alibaba,2025-08-15,2025,2025.6192,0,,Confident,Yes,,0,0,0,0
+GLM-4.5V,"Z.ai (Zhipu AI),Tsinghua University",2025-08-15,2025,2025.6192,1,24.2553,Confident,Yes,,1,1,0,0
+GLM-4.1V-Thinking,"Z.ai (Zhipu AI),Tsinghua University",2025-08-15,2025,2025.6192,1,23.9628,Likely,Yes,,1,0,0,0
+NVIDIA-Nemotron-Nano-9B-v2,Nvidia,2025-08-18,2025,2025.6274,1,24.1847,Confident,Yes,,1,1,0,0
+NVIDIA-Nemotron-Nano-12B-v2,Nvidia,2025-08-18,2025,2025.6274,1,24.1816,Confident,Yes,,1,1,0,0
+Gemma-SEA-LION-v4-27B-IT,AI Singapore,2025-08-20,2025,2025.6329,1,24.3709,Confident,Yes,,1,1,0,0
+DeepSeek-V3.1,DeepSeek,2025-08-21,2025,2025.6356,1,24.5556,Confident,Yes,,1,1,0,0
+Seed-OSS-36B-Base,ByteDance,2025-08-21,2025,2025.6356,1,24.4136,Confident,Yes,,1,1,0,0
+Cohere Command A Reasoning,Cohere,2025-08-21,2025,2025.6356,0,,Confident,Yes,,0,0,0,0
+Teuken 7B,"OpenGPT-X,Fraunhofer Institute for Algorithms and Scientific Computing,Forschungszentrum Julich,Technische Universität Dresden",2025-08-21,2025,2025.6356,1,23.3313,Confident,Yes,,1,0,0,0
+YandexGPT 5.1 Pro,Yandex,2025-08-25,2025,2025.6466,0,,Unknown,No,,0,0,0,0
+gpt-realtime,OpenAI,2025-08-28,2025,2025.6548,0,,Unknown,No,,0,0,0,0
+Grok Code Fast 1,xAI,2025-08-28,2025,2025.6548,0,,Unknown,No,,0,0,0,0
+LongCat-Flash,Meituan Inc,2025-09-01,2025,2025.6658,1,24.5712,Likely,Yes,,1,1,0,0
+Apertus 8B,"ETH Zurich,Ecole Polytechnique F´ed´erale de Lausanne (EPFL),Swiss National Supercomputing Centre (CSCS),Swisscom",2025-09-02,2025,2025.6685,0,,Confident,Yes,,0,0,0,0
+Apertus 70B,"ETH Zurich,Ecole Polytechnique F´ed´erale de Lausanne (EPFL),Swiss National Supercomputing Centre (CSCS),Swisscom",2025-09-02,2025,2025.6685,1,24.8287,Confident,Yes,,1,1,0,0
+Qwen3-Max,Alibaba,2025-09-05,2025,2025.6767,1,25.1796,Speculative,No,,1,1,1,0
+EmbeddingGemma,Google DeepMind,2025-09-05,2025,2025.6767,0,,Confident,Yes,,0,0,0,0
+K2 Think,"Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),G42",2025-09-09,2025,2025.6877,0,,Confident,Yes,,0,0,0,0
+Qwen3-Next-80B-A3B,Alibaba,2025-09-10,2025,2025.6904,1,23.4314,Confident,Yes,,1,0,0,0
+Ling-mini-base-2.0-20T,Ant Group,2025-09-10,2025,2025.6904,1,23.2253,Confident,Yes,,1,0,0,0
+Ling-flash-base-2.0-20T,Ant Group,2025-09-10,2025,2025.6904,1,23.8645,Confident,Yes,,1,0,0,0
+GPT-5-Codex,OpenAI,2025-09-15,2025,2025.7041,0,,Unknown,No,,0,0,0,0
+AgentFounder-30B,Alibaba,2025-09-16,2025,2025.7068,1,23.8154,Confident,Yes,,1,0,0,0
+Granite-Docling,IBM,2025-09-17,2025,2025.7096,0,,Confident,Yes,,0,0,0,0
+Magistral Small 1.2,Mistral AI,2025-09-18,2025,2025.7123,0,,Confident,Yes,,0,0,0,0
+Magistral Medium 1.2,Mistral AI,2025-09-18,2025,2025.7123,0,,Unknown,No,,0,0,0,0
+Mamba-3 880M,"Carnegie Mellon University (CMU),Princeton University,Cartesia,Together",2025-09-18,2025,2025.7123,1,20.729,Confident,Yes,,0,0,0,0
+Mamba-3 1.5B,"Carnegie Mellon University (CMU),Princeton University,Cartesia,Together",2025-09-18,2025,2025.7123,1,20.9513,Confident,Yes,,0,0,0,0
+Mamba-3 440M,"Carnegie Mellon University (CMU),Princeton University,Cartesia,Together",2025-09-18,2025,2025.7123,1,20.4246,Confident,Yes,,0,0,0,0
+Mamba-3 180M,"Carnegie Mellon University (CMU),Princeton University,Cartesia,Together",2025-09-18,2025,2025.7123,1,20.05,Confident,Yes,,0,0,0,0
+Grok 4 Fast,xAI,2025-09-19,2025,2025.7151,0,,Unknown,No,,0,0,0,0
+DeepSeek-V3.1-Terminus,DeepSeek,2025-09-22,2025,2025.7233,1,24.5556,Likely,Yes,,1,1,0,0
+Qwen3-Omni-Flash,Alibaba,2025-09-22,2025,2025.7233,1,22.5563,Confident,No,,0,0,0,0
+Qwen3-Omni-30B-A3B,Alibaba,2025-09-22,2025,2025.7233,1,22.5563,Confident,Yes,,0,0,0,0
+Qwen3-VL-235B-A22B,Alibaba,2025-09-23,2025,2025.726,1,24.7023,Likely,Yes,,1,1,0,0
+Gemini Robotics 1.5 ,Google DeepMind,2025-09-25,2025,2025.7315,0,,Unknown,No,,0,0,0,0
+Gemini Robotics-ER 1.5,Google DeepMind,2025-09-25,2025,2025.7315,0,,Unknown,No,,0,0,0,0
+GigaEmbeddings,"Sber,Moscow Institute of Physics and Technology",2025-09-25,2025,2025.7315,0,,Confident,Yes,,0,0,0,0
+Claude Sonnet 4.5,Anthropic,2025-09-29,2025,2025.7425,0,,Unknown,No,,0,0,0,0
+NVIDIA Isaac GR00T N1.6,Nvidia,2025-09-29,2025,2025.7425,0,,Unknown,No,,0,0,0,0
+DeepSeek-V3.2-Exp,DeepSeek,2025-09-29,2025,2025.7425,1,24.6212,Confident,Yes,,1,1,0,0
+MinerU2.5,"Shanghai AI Lab,Peking University,Shanghai Jiao Tong University",2025-09-29,2025,2025.7425,0,,Confident,Yes,,0,0,0,0
+GLM-4.6,"Z.ai (Zhipu AI),Tsinghua University",2025-09-30,2025,2025.7452,1,24.6454,Likely,Yes,,1,1,0,0
+Granite-4.0-H-Tiny,IBM,2025-10-02,2025,2025.7507,1,23.1303,Confident,Yes,,1,0,0,0
+Granite-4.0-H-Micro,IBM,2025-10-02,2025,2025.7507,1,23.4983,Confident,Yes,,1,0,0,0
+Granite-4.0-H-Small,IBM,2025-10-02,2025,2025.7507,1,24.0846,Confident,Yes,,1,1,0,0
+Qwen3-VL-30B-A3B,Alibaba,2025-10-04,2025,2025.7562,1,23.837,Likely,Yes,,1,0,0,0
+Tiny Recursive Model (TRM-Att),Samsung SAIT AI Lab,2025-10-06,2025,2025.7616,1,20.4882,Confident,No,,0,0,0,0
+GPT-5 Pro,OpenAI,2025-10-07,2025,2025.7644,0,,Unknown,No,,0,0,0,0
+Gemini 2.5 Computer Use,Google,2025-10-07,2025,2025.7644,0,,Unknown,No,,0,0,0,0
+Ring-1T,Ant Group,2025-10-10,2025,2025.7726,0,,Confident,Yes,,0,0,0,0
+Ling-1T,Ant Group,2025-10-10,2025,2025.7726,1,24.7782,Confident,Yes,,1,1,0,0
+C2S-Scale,"Google Research,Yale University,Google DeepMind,Brown University,University of Southern California",2025-10-11,2025,2025.7753,0,,Likely,Yes,,0,0,0,0
+Claude Haiku 4.5,Anthropic,2025-10-15,2025,2025.7863,0,,Unknown,No,,0,0,0,0
+Llama 4 Scout + ScaleRL,Meta AI,2025-10-15,2025,2025.7863,0,,Confident,No,,0,0,0,0
+Qwen3-VL-8B,Alibaba,2025-10-15,2025,2025.7863,1,24.2754,Likely,Yes,,1,1,0,0
+Qwen3-VL-4B,Alibaba,2025-10-15,2025,2025.7863,1,23.9646,Likely,Yes,,1,0,0,0
+Deepseek OCR,DeepSeek,2025-10-21,2025,2025.8027,0,,Confident,Yes,,0,0,0,0
+BAPO 32B,"Fudan University,Shanghai Qiji Zhifeng",2025-10-21,2025,2025.8027,0,,Confident,No,,0,0,0,0
+Ring-flash-2.0,Ant Group,2025-10-21,2025,2025.8027,0,,Confident,Yes,,0,0,0,0
+Qwen3-VL-32B,Alibaba,2025-10-21,2025,2025.8027,1,24.8751,Likely,Yes,,1,1,0,0
+Ring-mini-linear-2.0,Ant Group,2025-10-23,2025,2025.8082,1,23.2341,Confident,Yes,,1,0,0,0
+Ring-flash-linear-2.0,Ant Group,2025-10-23,2025,2025.8082,1,23.8857,Confident,Yes,,1,0,0,0
+Lapa LLM,"Ukrainian Catholic University,Igor Sikorsky Kyiv Polytechnic Institute,AGH University of Krakow,Lviv Polytechnic",2025-10-25,2025,2025.8137,1,23.9365,Likely,Yes,,1,0,0,0
+MiniMax-M2,MiniMax,2025-10-27,2025,2025.8192,0,,Confident,Yes,,0,0,0,0
+LoongRL 7B,"Microsoft Research Asia,Shanghai Jiao Tong University,Carnegie Mellon University (CMU)",2025-10-27,2025,2025.8192,0,,Confident,No,,0,0,0,0
+LoongRL 14B,"Microsoft Research Asia,Shanghai Jiao Tong University,Carnegie Mellon University (CMU)",2025-10-27,2025,2025.8192,0,,Confident,No,,0,0,0,0
+Tongyi DeepResearch,Alibaba,2025-10-28,2025,2025.8219,0,,Confident,Yes,,0,0,0,0
+Composer,Cursor,2025-10-29,2025,2025.8247,0,,Unknown,No,,0,0,0,0
+SWE-1.5,Cognition,2025-10-29,2025,2025.8247,0,,Likely,No,,0,0,0,0
+Emu3.5,Beijing Academy of Artificial Intelligence / BAAI,2025-10-30,2025,2025.8274,1,24.9942,Confident,Yes,,1,1,0,0
+Kimi Linear,Moonshot,2025-10-30,2025,2025.8274,1,23.0111,Confident,Yes,,1,0,0,0
+Kimi K2 Thinking,Moonshot,2025-11-06,2025,2025.8466,1,24.6232,Likely,Yes,,1,1,0,0
+Kaiju Large,Character.ai,2025-11-07,2025,2025.8493,0,,Likely,No,,0,0,0,0
+Kaiju Medium,Character.ai,2025-11-07,2025,2025.8493,0,,Likely,No,,0,0,0,0
+Kaiju Small,Character.ai,2025-11-07,2025,2025.8493,0,,Likely,No,,0,0,0,0
+GPT-5.1-Codex-mini,OpenAI,2025-11-12,2025,2025.863,0,,Unknown,No,,0,0,0,0
+GPT-5.1-Codex,OpenAI,2025-11-12,2025,2025.863,0,,Unknown,No,,0,0,0,0
+GPT-5.1,OpenAI,2025-11-13,2025,2025.8658,0,,Unknown,No,,0,0,0,0
+GPT-5.1 Instant,OpenAI,2025-11-13,2025,2025.8658,0,,Unknown,No,,0,0,0,0
+Grok 4.1,xAI,2025-11-17,2025,2025.8767,0,,Unknown,No,,0,0,0,0
+P1-235B-A22B,Shanghai AI Lab,2025-11-17,2025,2025.8767,0,,Likely,Yes,,0,0,0,0
+Gemini 3 Pro,Google DeepMind,2025-11-18,2025,2025.8795,0,,Unknown,No,,0,0,0,0
+Gemini 3 Deep Think,Google DeepMind,2025-11-18,2025,2025.8795,0,,Unknown,No,,0,0,0,0
+Grok 4.1 Fast,xAI,2025-11-19,2025,2025.8822,0,,Unknown,No,,0,0,0,0
+GPT-5.1-Codex-Max,OpenAI,2025-11-19,2025,2025.8822,0,,Unknown,No,,0,0,0,0
+Cogito v2.1,Deep Cogito,2025-11-19,2025,2025.8822,0,,Confident,Yes,,0,0,0,0
+Olmo 3,Allen Institute for AI,2025-11-20,2025,2025.8849,1,24.0414,Confident,Yes,,1,1,0,0
+Olmo 3 32B Instruct,"Allen Institute for AI,University of Washington,Carnegie Mellon University (CMU),Stanford University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),University of Montreal / Université de Montréal,Princeton University,Massachusetts Institute of Technology (MIT),University of Maryland",2025-11-20,2025,2025.8849,0,,Likely,Yes,,0,0,0,0
+Olmo 3 7B Think,"Allen Institute for AI,University of Washington,Carnegie Mellon University (CMU),Stanford University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),University of Montreal / Université de Montréal,Princeton University,Massachusetts Institute of Technology (MIT),University of Maryland",2025-11-20,2025,2025.8849,0,,Likely,Yes,,0,0,0,0
+Olmo 3.1 32B Think,"Allen Institute for AI,University of Washington,Carnegie Mellon University (CMU),Stanford University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),University of Montreal / Université de Montréal,Princeton University,Massachusetts Institute of Technology (MIT),University of Maryland",2025-11-20,2025,2025.8849,0,,Likely,Yes,,0,0,0,0
+Claude Opus 4.5,Anthropic,2025-11-24,2025,2025.8959,0,,Unknown,No,,0,0,0,0
+INTELLECT-3,Prime Intellect,2025-11-26,2025,2025.9014,0,,Likely,Yes,,0,0,0,0
+DeepSeekMath-V2,DeepSeek,2025-11-27,2025,2025.9041,0,,Confident,Yes,,0,0,0,0
+Nova 2,Amazon Web Services (AWS),2025-12-02,2025,2025.9178,0,,Unknown,No,,0,0,0,0
+Nova 2 Pro (Preview),Amazon,2025-12-02,2025,2025.9178,0,,Likely,Yes,,0,0,0,0
+Ministral 3 14B,Mistral AI,2025-12-02,2025,2025.9178,0,,Likely,Yes,,0,0,0,0
+Ministral 3 8B,Mistral AI,2025-12-02,2025,2025.9178,0,,Likely,Yes,,0,0,0,0
+Ministral 3 3B,Mistral AI,2025-12-02,2025,2025.9178,0,,Likely,Yes,,0,0,0,0
+Mistral Large 3,Mistral AI,2025-12-02,2025,2025.9178,0,,Confident,Yes,,0,0,0,0
+Nova 2.0 Pro Preview,Amazon,2025-12-02,2025,2025.9178,0,,Unknown,No,,0,0,0,0
+Devstral 2 (123B),Mistral AI,2025-12-09,2025,2025.937,0,,Likely,Yes,,0,0,0,0
+Devstral 2 (24B),Mistral AI,2025-12-09,2025,2025.937,0,,Likely,Yes,,0,0,0,0
+Devstral Small 2,Mistral AI,2025-12-09,2025,2025.937,0,,Confident,Yes,,0,0,0,0
+GPT-5.2 Pro,OpenAI,2025-12-11,2025,2025.9425,0,,Likely,No,,0,0,0,0
+Nomos 1,Nous Research,2025-12-11,2025,2025.9425,0,,Confident,Yes,,0,0,0,0
+Nemotron 3-Nano-30B-A3B,Nvidia,2025-12-15,2025,2025.9534,1,23.6812,Likely,Yes,,1,0,0,0
+Nemotron-Cascade 14B,Nvidia,2025-12-15,2025,2025.9534,0,,Likely,Yes,,0,0,0,0
+MiMo-V2-Flash,Xiaomi Corp,2025-12-16,2025,2025.9562,1,24.3856,Likely,Yes,,1,1,0,0
+GPT Image 1.5,OpenAI,2025-12-16,2025,2025.9562,0,,Unknown,No,,0,0,0,0
+GPT-5.2 Codex,OpenAI,2025-12-18,2025,2025.9616,0,,Likely,No,,0,0,0,0
+Doubao Seed 1.8,ByteDance,2025-12-18,2025,2025.9616,0,,Unknown,No,,0,0,0,0
+GLM-4.7,Z.ai (Zhipu AI),2025-12-22,2025,2025.9726,1,24.6454,Likely,Yes,,1,1,0,0
+MiniMax-M2.1,MiniMax,2025-12-23,2025,2025.9753,0,,Confident,Yes,,0,0,0,0
+HyperCLOVA X SEED 32B Think,NAVER,2025-12-29,2025,2025.9918,0,,Confident,Yes,,0,0,0,0
+VAETKI,NC AI,2025-12-30,2025,2025.9945,0,,Confident,Yes,,0,0,0,0
+A.X K1,SK Telecom,2025-12-30,2025,2025.9945,0,,Confident,Yes,,0,0,0,0
+Solar Open 100B,Upstage,2025-12-31,2025,2025.9973,1,24.1461,Confident,Yes,,1,1,0,0
+K-EXAONE,LG AI Research,2025-12-31,2025,2025.9973,1,24.1818,Confident,Yes,,1,1,0,0
+GLM 4.7 Flash,Z.ai (Zhipu AI),2026-01-19,2026,2026.0493,0,,Likely,Yes,,0,0,0,0
+Qwen3-Max-Thinking,Alibaba,2026-01-25,2026,2026.0658,0,,Likely,No,,0,0,0,0
+Solar Pro 3,Upstage,2026-01-27,2026,2026.0712,0,,Confident,No,,0,0,0,0
+Step 3.5 Flash,StepFun,2026-02-02,2026,2026.0877,0,,Likely,Yes,,0,0,0,0
+Kimi K2.5,Moonshot,2026-02-02,2026,2026.0877,1,24.7634,Likely,Yes,,1,1,0,0
+Qwen3-Coder-Next,Alibaba,2026-02-02,2026,2026.0877,0,,Likely,Yes,,0,0,0,0
+Claude Opus 4.6,Anthropic,2026-02-05,2026,2026.0959,0,,Likely,No,,0,0,0,0
+GPT-5.3 Codex,OpenAI,2026-02-05,2026,2026.0959,0,,Likely,No,,0,0,0,0
+Composer 1.5,Cursor,2026-02-09,2026,2026.1068,0,,Likely,No,,0,0,0,0
+GLM-5,Z.ai (Zhipu AI),2026-02-12,2026,2026.1151,1,24.8351,Likely,Yes,,1,1,0,0
+MiniMax-M2.5,MiniMax,2026-02-12,2026,2026.1151,0,,Likely,Yes,,0,0,0,0
+GPT-5.3-Codex-Spark,OpenAI,2026-02-12,2026,2026.1151,0,,Unknown,No,,0,0,0,0
+Doubao-Seed-2.0 Pro,ByteDance,2026-02-14,2026,2026.1205,0,,Unknown,No,,0,0,0,0
+Doubao Seed 2.0 Code,ByteDance,2026-02-14,2026,2026.1205,0,,Unknown,,,0,0,0,0
+Doubao Seed 2.0 Lite,ByteDance,2026-02-14,2026,2026.1205,0,,Unknown,No,,0,0,0,0
+Doubao Seed 2.0 Mini,ByteDance,2026-02-14,2026,2026.1205,0,,Unknown,No,,0,0,0,0
+Qwen3.5 397B-A17B,Alibaba,2026-02-15,2026,2026.1233,0,,Likely,Yes,,0,0,0,0
+Claude Sonnet 4.6,Anthropic,2026-02-17,2026,2026.1288,0,,Likely,No,,0,0,0,0
+Grok 4.20,xAI,2026-02-17,2026,2026.1288,0,,Likely,No,,0,0,0,0
+Gemini 3.1 Pro,Google DeepMind,2026-02-19,2026,2026.1342,0,,Likely,No,,0,0,0,0
+Arcee Trinity Large,"Prime Intellect,Arcee AI",2026-02-19,2026,2026.1342,1,24.1225,Likely,Yes,,1,1,0,0
+Mercury 2,Inception Labs,2026-02-20,2026,2026.137,0,,Unknown,No,,0,0,0,0
+Qwen3.5-122B-A10B,Alibaba,2026-02-24,2026,2026.1479,0,,Likely,Yes,,0,0,0,0
+Qwen3.5-27B,Alibaba,2026-02-24,2026,2026.1479,0,,Confident,Yes,,0,0,0,0
+Qwen3.5-9B,Alibaba,2026-02-24,2026,2026.1479,0,,Confident,Yes,,0,0,0,0
+Qwen3.5-4B,Alibaba,2026-02-24,2026,2026.1479,0,,Confident,Yes,,0,0,0,0
+Qwen3.5-2B,Alibaba,2026-02-24,2026,2026.1479,0,,Confident,Yes,,0,0,0,0
+Qwen3.5-0.8B,Alibaba,2026-02-24,2026,2026.1479,0,,Confident,Yes,,0,0,0,0
+Qwen3.5-35B-A3B,Alibaba,2026-02-24,2026,2026.1479,0,,Confident,Yes,,0,0,0,0
+SWE 1.6,Cognition,2026-03-01,2026,2026.1616,0,,Likely,No,,0,0,0,0
+Gemini 3.1 Flash-Lite,Google,2026-03-03,2026,2026.1671,0,,Likely,No,,0,0,0,0
+Gemini 3.0 Flash-lite,Google DeepMind,2026-03-03,2026,2026.1671,0,,Likely,No,,0,0,0,0
+GPT-5.4,OpenAI,2026-03-05,2026,2026.1726,0,,Likely,No,,0,0,0,0
+GPT-5.4 Pro,OpenAI,2026-03-05,2026,2026.1726,0,,Likely,No,,0,0,0,0
+Nemotron 3 Super,Nvidia,2026-03-11,2026,2026.189,0,,Likely,Yes,,0,0,0,0
+Mistral Small 4,Mistral AI,2026-03-16,2026,2026.2027,0,,Confident,Yes,,0,0,0,0
+GPT-5.4 Mini,OpenAI,2026-03-17,2026,2026.2055,0,,Likely,No,,0,0,0,0
+GPT-5.4 Nano,OpenAI,2026-03-17,2026,2026.2055,0,,Likely,No,,0,0,0,0
+MiniMax-M2.7,MiniMax,2026-03-18,2026,2026.2082,0,,Confident,Yes,,0,0,0,0
+MiMo-V2-Pro,Xiaomi Corp,2026-03-18,2026,2026.2082,0,,Confident,No,,0,0,0,0
+MiMo-V2-Omni,Xiaomi Corp,2026-03-18,2026,2026.2082,0,,Unknown,No,,0,0,0,0
+Composer 2,Cursor,2026-03-19,2026,2026.211,1,25.3655,Confident,No,,1,1,1,0
+Qwen3.5-Omni-Plus,Alibaba,2026-03-29,2026,2026.2384,0,,Likely,No,,0,0,0,0
+Qwen3.5-Omni-Flash,Alibaba,2026-03-29,2026,2026.2384,0,,Likely,No,,0,0,0,0
+Mercury Edit 2,Inception Labs,2026-03-30,2026,2026.2411,0,,Unknown,No,,0,0,0,0
+Qwen 3.6 Plus,Alibaba,2026-04-01,2026,2026.2466,0,,Unknown,No,,0,0,0,0
+Trinity Large Thinking,Arcee AI,2026-04-01,2026,2026.2466,0,,Likely,Yes,,0,0,0,0
+Gemma 4 31B IT,Google DeepMind,2026-04-02,2026,2026.2493,0,,Likely,Yes,,0,0,0,0
+Gemma 4 26B A4B,Google DeepMind,2026-04-02,2026,2026.2493,0,,Confident,Yes,,0,0,0,0
+MAI-Transcribe-1,Microsoft,2026-04-02,2026,2026.2493,0,,Unknown,No,,0,0,0,0
+MolmoAct 2,"Allen Institute for AI,University of Washington,National University of Singapore,University of Pennsylvania,Johns Hopkins University,Amazon,Cortex AI",2026-04-05,2026,2026.2575,1,22.0414,Likely,Yes,,0,0,0,0
+GLM-5.1,Z.ai (Zhipu AI),2026-04-07,2026,2026.263,0,,Confident,Yes,,0,0,0,0
+SWE-1.6,Cognition,2026-04-07,2026,2026.263,0,,Unknown,No,,0,0,0,0
+Claude Mythos Preview,Anthropic,2026-04-07,2026,2026.263,0,,Unknown,,,0,0,0,0
+Muse Spark,Meta AI,2026-04-08,2026,2026.2658,0,,Unknown,No,,0,0,0,0
+EXAONE 4.5,LG AI Research,2026-04-09,2026,2026.2685,1,24.5855,Confident,Yes,,1,1,0,0
+Qwen 3.6 35B-A3B,Alibaba,2026-04-14,2026,2026.2822,0,,Confident,Yes,,0,0,0,0
+Gemini Robotics-ER 1.6,Google,2026-04-14,2026,2026.2822,0,,Unknown,No,,0,0,0,0
+GPT-5.4-Cyber,OpenAI,2026-04-14,2026,2026.2822,0,,Unknown,,,0,0,0,0
+Claude Opus 4.7,Anthropic,2026-04-16,2026,2026.2877,0,,Likely,No,,0,0,0,0
+Grok 4.3 Beta,xAI,2026-04-17,2026,2026.2904,0,,Likely,No,,0,0,0,0
+Kimi K2.6,Moonshot,2026-04-20,2026,2026.2986,0,,Confident,Yes,,0,0,0,0
+Ling-2.6-flash,Ant Group,2026-04-21,2026,2026.3014,0,,Confident,,,0,0,0,0
+Qwen 3.6-27B,Unknown,2026-04-21,2026,2026.3014,0,,Confident,Yes,,0,0,0,0
+MiMo-V2.5,Xiaomi Corp,2026-04-22,2026,2026.3041,1,24.6355,Likely,Yes,,1,1,0,0
+Qwen3.6 27B,Alibaba,2026-04-22,2026,2026.3041,0,,Confident,Yes,,0,0,0,0
+GPT-5.5 Pro,OpenAI,2026-04-23,2026,2026.3068,0,,Likely,No,,0,0,0,0
+GPT-5.5,OpenAI,2026-04-23,2026,2026.3068,0,,Likely,No,,0,0,0,0
+MiMo-V2.5-Pro,Xiaomi Corp,2026-04-23,2026,2026.3068,1,24.8328,Likely,Yes,,1,1,0,0
+Tencent Hy3 preview,Tencent,2026-04-23,2026,2026.3068,0,,Confident,Yes,,0,0,0,0
+DeepSeek-V4-Pro,DeepSeek,2026-04-24,2026,2026.3096,1,24.9869,Likely,Yes,,1,1,0,0
+DeepSeek-V4-Flash,DeepSeek,2026-04-24,2026,2026.3096,1,24.3972,Likely,Yes,,1,1,0,0
+Doubao Seed 2.0 Lite (Apr 2026),ByteDance,2026-04-28,2026,2026.3205,0,,Confident,No,,0,0,0,0
+Mistral Medium 3.5,Mistral AI,2026-04-29,2026,2026.3233,0,,Confident,Yes,,0,0,0,0
+Granite 4.1 30B,IBM,2026-04-29,2026,2026.3233,1,24.4314,Likely,Yes,,1,1,0,0
+Granite 4.1 8B,IBM,2026-04-29,2026,2026.3233,1,23.8573,Likely,Yes,,1,0,0,0
+GPT-5.5 Instant,OpenAI,2026-05-05,2026,2026.3397,0,,Unknown,No,,0,0,0,0
+ERNIE 5.1,Baidu,2026-05-09,2026,2026.3507,0,,Likely,No,,0,0,0,0
+TML-Interaction-Small,Thinking Machines,2026-05-11,2026,2026.3562,0,,Confident,No,,0,0,0,0
+Ring-2.6-1T,Ant Group,2026-05-14,2026,2026.3644,0,,Speculative,Yes,,0,0,0,0
+Composer 2.5,Cursor,2026-05-18,2026,2026.3753,1,25.5877,Likely,No,,1,1,1,0
+Gemini 3.5 Flash,Google DeepMind,2026-05-19,2026,2026.3781,0,,Unknown,No,,0,0,0,0
+Qwen3.7-Max,Alibaba,2026-05-19,2026,2026.3781,0,,Unknown,No,,0,0,0,0
+Command A+,"Cohere,Cohere Labs (formerly Cohere for AI)",2026-05-20,2026,2026.3808,0,,Confident,Yes,,0,0,0,0
+Claude Opus 4.8,Anthropic,2026-05-28,2026,2026.4027,0,,Unknown,No,,0,0,0,0
+Step 3.7 Flash,StepFun,2026-05-29,2026,2026.4055,0,,Confident,Yes,,0,0,0,0
+Grok Build 0.1,xAI,2026-05-29,2026,2026.4055,0,,Unknown,No,,0,0,0,0
+MiniMax-M3,MiniMax,2026-06-01,2026,2026.4137,0,,Confident,Yes,,0,0,0,0
+MAI-Thinking-1,Microsoft,2026-06-02,2026,2026.4164,1,24.8442,Confident,No,,1,1,0,0
+MAI-Code-1-Flash,Microsoft,2026-06-02,2026,2026.4164,0,,Unknown,No,,0,0,0,0
+MAI-Transcribe-1.5,Microsoft,2026-06-02,2026,2026.4164,0,,Unknown,No,,0,0,0,0
+Gemma 4 12B,Google DeepMind,2026-06-03,2026,2026.4192,0,,Confident,Yes,,0,0,0,0
+Qwen3.7-Plus,Alibaba,2026-06-03,2026,2026.4192,0,,Unknown,No,,0,0,0,0
+Nemotron 3 Ultra,Nvidia,2026-06-04,2026,2026.4219,1,24.8195,Likely,Yes,,1,1,0,0
+Claude Mythos 5,Anthropic,2026-06-09,2026,2026.4356,0,,Unknown,No,,0,0,0,0
+Claude Fable 5,Anthropic,2026-06-09,2026,2026.4356,0,,Unknown,No,,0,0,0,0
+North Mini Code,Cohere,2026-06-09,2026,2026.4356,0,,Confident,Yes,,0,0,0,0
+DiffusionGemma 26B-A4B,DeepMind,2026-06-10,2026,2026.4384,0,,Confident,Yes,,0,0,0,0
+Kimi K2.7 Code,Moonshot,2026-06-12,2026,2026.4438,0,,Confident,Yes,,0,0,0,0
+GLM-5.2,Z.ai (Zhipu AI),2026-06-16,2026,2026.4548,0,,Confident,Yes,,0,0,0,0
+Doubao Seed 2.1 Turbo,ByteDance,2026-06-23,2026,2026.474,0,,Unknown,No,,0,0,0,0
+Doubao Seed 2.1 Pro,ByteDance,2026-06-23,2026,2026.474,0,,Unknown,No,,0,0,0,0
+Doubao Seed Evolving (Nov 2026),ByteDance,2026-06-23,2026,2026.474,0,,Confident,No,,0,0,0,0
+Solar Open2 250B,Upstage,2026-06-28,2026,2026.4877,1,24.0212,Likely,Yes,,1,1,0,0
+LongCat-2.0,Meituan Inc,2026-06-29,2026,2026.4904,1,25.0035,Likely,Yes,,1,1,1,0
+Claude Sonnet 5,Anthropic,2026-06-30,2026,2026.4932,0,,Unknown,No,,0,0,0,0
+Gemma 4 E4B,Google DeepMind,2026-07-02,2026,2026.4986,0,,Confident,Yes,,0,0,0,0
+Gemma 4 E2B,Google DeepMind,2026-07-02,2026,2026.4986,0,,Confident,Yes,,0,0,0,0
+Tencent Hy3,Tencent,2026-07-06,2026,2026.5096,0,,Confident,Yes,,0,0,0,0
+Grok 4.5,xAI,2026-07-08,2026,2026.5151,0,,Likely,No,,0,0,0,0
+SWE-1.7,Cognition,2026-07-08,2026,2026.5151,0,,Unknown,,,0,0,0,0
+GPT-5.6 Sol,OpenAI,2026-07-09,2026,2026.5178,0,,Unknown,No,,0,0,0,0
+GPT-5.6 Terra,OpenAI,2026-07-09,2026,2026.5178,0,,Unknown,No,,0,0,0,0
+GPT-5.6 Luna,OpenAI,2026-07-09,2026,2026.5178,0,,Unknown,No,,0,0,0,0
+Muse Spark 1.1,Meta AI,2026-07-09,2026,2026.5178,0,,Unknown,No,,0,0,0,0
+Inkling,Thinking Machines,2026-07-15,2026,2026.5342,1,25.0414,Likely,Yes,,1,1,1,0
+Kimi K3,Moonshot,2026-07-16,2026,2026.537,1,25.3011,Speculative,Yes,,1,1,1,0
+Qwen 3.8 Max,Alibaba,2026-07-19,2026,2026.5452,0,,Confident,No,,0,0,0,0
+Gemini 3.6 Flash,Google DeepMind,2026-07-21,2026,2026.5507,0,,Unknown,No,,0,0,0,0
+Gemini 3.5 Flash-Lite,Google DeepMind,2026-07-21,2026,2026.5507,0,,Unknown,No,,0,0,0,0
+Gemini 3.5 Flash Cyber,Google DeepMind,2026-07-21,2026,2026.5507,0,,Unknown,No,,0,0,0,0
+Claude Opus 5,Anthropic,2026-07-24,2026,2026.5589,0,,Unknown,No,,0,0,0,0
+Qwen3.7 Flash,Alibaba,2026-07-27,2026,2026.5671,0,,Unknown,No,,0,0,0,0
+A.X K2,SK Telecom,2026-07-29,2026,2026.5726,1,24.2553,Confident,Yes,,1,1,0,0
+Inkling-Small,Thinking Machines,2026-07-30,2026,2026.5753,0,,Confident,Yes,,0,0,0,0
+DeepSeek V4 Flash 0731,DeepSeek,2026-07-31,2026,2026.5781,1,24.3972,Likely,Yes,,1,1,0,0
+K-EXAONE 2.0,LG AI Research,2026-07-31,2026,2026.5781,1,24.5502,Confident,Yes,,1,1,0,0
+Muse Spark 1.2,Meta AI,2026-08-05,2026,2026.5918,0,,Unknown,No,,0,0,0,0
+SeedRealtime,ByteDance,2026-08-05,2026,2026.5918,0,,Unknown,No,,0,0,0,0
+Motif-3,Motif Technologies,2026-08-07,2026,2026.5973,1,24.0414,Confident,Yes,,1,1,0,0
+Qwen3.8-2.4T-A95B,Alibaba,2026-08-08,2026,2026.6,0,,Confident,Yes,,0,0,0,0
+Muse Glimmer,Meta AI,2026-08-10,2026,2026.6055,0,,Confident,Yes,,0,0,0,0
+GPT-5.6 Cyber,OpenAI,2026-08-11,2026,2026.6082,0,,Unknown,No,,0,0,0,0
+Nemotron 3.5 Lightning,Nvidia,2026-08-11,2026,2026.6082,0,,Speculative,Yes,,0,0,0,0
+MAI-Code-1.1-Flash,Microsoft,2026-08-11,2026,2026.6082,0,,Unknown,No,,0,0,0,0
+Grok 4.6,xAI,2026-08-12,2026,2026.611,0,,Confident,No,,0,0,0,0
+Gemini 3.7 Flash,Google DeepMind,2026-08-13,2026,2026.6137,0,,Unknown,No,,0,0,0,0
+DeepSeek V4 Pro 0813,DeepSeek,2026-08-13,2026,2026.6137,1,24.9869,Confident,Yes,,1,1,0,0
+MAI-Cyber-1-Flash,Microsoft,2026-08-13,2026,2026.6137,0,,Unknown,No,,0,0,0,0
+GLM-5.3,Z.ai (Zhipu AI),2026-08-14,2026,2026.6164,0,,Confident,Yes,,0,0,0,0
+Qwen 3.8 27B,Alibaba,2026-08-14,2026,2026.6164,0,,Confident,Yes,,0,0,0,0
+GEN-1.5,Generalist,2026-08-19,2026,2026.6301,0,,Unknown,No,,0,0,0,0
+GLM-5.3-Flash,Z.ai (Zhipu AI),2026-08-20,2026,2026.6329,1,24.5105,Likely,Yes,,1,1,0,0
+Tencent Hy4 preview,Tencent,2026-08-28,2026,2026.6548,0,,Likely,Yes,,0,0,0,0
+Claude Fable 5.1,Anthropic,2026-09-01,2026,2026.6658,0,,Unknown,No,,0,0,0,0
+Gemini 3.8 Flash,Google DeepMind,2026-09-02,2026,2026.6685,0,,Unknown,No,,0,0,0,0
+Muse Spark 1.3,Meta AI,2026-09-02,2026,2026.6685,0,,Unknown,No,,0,0,0,0
+GPT-6 Astra,OpenAI,2026-09-03,2026,2026.6712,1,26.9731,Likely,No,True,1,1,1,1
+OpenEvidence Darwin,OpenEvidence,2026-09-03,2026,2026.6712,0,,Unknown,No,,0,0,0,0
+OpenEvidence Osler,OpenEvidence,2026-09-03,2026,2026.6712,0,,Unknown,No,,0,0,0,0
+OpenEvidence Sackett,OpenEvidence,2026-09-03,2026,2026.6712,0,,Unknown,No,,0,0,0,0
+OpenEvidence Snow,OpenEvidence,2026-09-03,2026,2026.6712,0,,Unknown,No,,0,0,0,0
+MAI-Transcribe-2,Microsoft,2026-09-03,2026,2026.6712,0,,Unknown,No,,0,0,0,0
+Mercury 2.5,Inception Labs,2026-09-08,2026,2026.6849,0,,Unknown,No,,0,0,0,0
+DeepSeek V4.1 Flash,DeepSeek,2026-09-09,2026,2026.6877,1,24.6355,Likely,Yes,,1,1,0,0
+SWE-2,Cognition,2026-09-10,2026,2026.6904,0,,Confident,No,,0,0,0,0
+Persimmon,Humans& (Humans and),2026-09-10,2026,2026.6904,0,,Confident,No,,0,0,0,0
+Periodic Neon,Periodic Labs,2026-09-15,2026,2026.7041,0,,Confident,No,,0,0,0,0
+Jev,TypeSafe.ai,2026-09-15,2026,2026.7041,0,,Unknown,No,,0,0,0,0
+Step 5 Preview,StepFun,2026-09-18,2026,2026.7123,0,,Likely,No,,0,0,0,0
+Grok 4.7,xAI,2026-09-21,2026,2026.7205,0,,Likely,No,,0,0,0,0
+MiMo-V2.6 Pro,Xiaomi Corp,2026-09-22,2026,2026.7233,0,,Confident,Yes,,0,0,0,0
+"MiMo-V2.6 Flash
+",Xiaomi Corp,2026-09-22,2026,2026.7233,1,24.6355,Confident,Yes,,1,1,0,0
+Claude Opus 5.5,Anthropic,2026-09-22,2026,2026.7233,0,,Unknown,No,,0,0,0,0
+GPT-6 Sol,OpenAI,2026-09-22,2026,2026.7233,0,,Unknown,No,,0,0,0,0
+GPT-6 Luna,OpenAI,2026-09-22,2026,2026.7233,0,,Unknown,No,,0,0,0,0
+GPT-6 Luna Decisions,OpenAI,2026-09-22,2026,2026.7233,0,,Unknown,No,,0,0,0,0
+FLUX 3 Action,Black Forest Labs,2026-09-22,2026,2026.7233,0,,Confident,Yes,,0,0,0,0
+Nemotron 3.5 Bolt E4B,Nvidia,2026-09-23,2026,2026.726,0,,Confident,,,0,0,0,0
+Claude Sonnet 5.5,Anthropic,2026-09-28,2026,2026.7397,0,,Unknown,No,,0,0,0,0
+GPT-6.1 Sol,OpenAI,2026-09-29,2026,2026.7425,0,,Unknown,No,,0,0,0,0
+Mercury Voice,Inception Labs,2026-09-29,2026,2026.7425,0,,Unknown,No,,0,0,0,0
+Mercury Decide,Inception Labs,2026-09-30,2026,2026.7452,0,,Unknown,No,,0,0,0,0
+MAI-Transcribe-2-Streaming,Microsoft,2026-10-01,2026,2026.7479,0,,Unknown,No,,0,0,0,0
+Beam 1.0,Reflection,2026-10-05,2026,2026.7589,1,24.5165,Likely,Yes,,1,1,0,0
+Mistral Large 4,Mistral AI,2026-10-06,2026,2026.7616,1,25.0934,Confident,Yes,,1,1,1,0
+Gemini 3.6 Flash Image (Nano Banana 2.1),Google DeepMind,2026-10-06,2026,2026.7616,0,,Unknown,No,,0,0,0,0
+Claude Haiku 5.5,Anthropic,2026-10-07,2026,2026.7644,0,,Unknown,No,,0,0,0,0
+Muse Wonder,Meta AI,2026-10-12,2026,2026.7781,0,,Unknown,No,,0,0,0,0
+Muse Wonder Full,Meta AI,2026-10-12,2026,2026.7781,0,,Unknown,No,,0,0,0,0
+Gemini 4 Argon,Google DeepMind,2026-10-13,2026,2026.7808,0,,Unknown,No,,0,0,0,0
+Grok Voice 3.0,xAI,2026-10-14,2026,2026.7836,0,,Unknown,No,,0,0,0,0
+Muse Spark Open,Meta AI,2026-10-15,2026,2026.7863,0,,Confident,Yes,,0,0,0,0
+MAI-Base-2,Microsoft,2026-10-15,2026,2026.7863,1,25.3802,Confident,No,,1,1,1,0
+Bonsai 2 9B,PrismML,2026-10-15,2026,2026.7863,0,,Confident,Yes,,0,0,0,0
+Mercury 3,Inception Labs,2026-10-16,2026,2026.789,0,,Unknown,No,,0,0,0,0
+DeepSeek V4.1 Flash 1017,DeepSeek,2026-10-17,2026,2026.7918,1,24.6355,Confident,Yes,,1,1,0,0
+Ampersand,Humans& (Humans and),2026-10-20,2026,2026.8,0,,Confident,,,0,0,0,0
+Mirendil-Base,Mirendil,2026-10-21,2026,2026.8027,0,,Unknown,No,,0,0,0,0
+Boba,Humans& (Humans and),2026-10-22,2026,2026.8055,0,,Unknown,No,,0,0,0,0
+Kimi K3.1 Pro,Moonshot,2026-10-23,2026,2026.8082,1,25.3011,Speculative,Yes,,1,1,1,0
+GPT-6.1 Terra,OpenAI,2026-10-26,2026,2026.8164,0,,Unknown,No,,0,0,0,0
+Genie 4,Google DeepMind,2026-10-27,2026,2026.8192,0,,Unknown,,,0,0,0,0
+MAI-Cyber-1.1-Flash,Microsoft,2026-10-27,2026,2026.8192,0,,Unknown,No,,0,0,0,0
+Particle-1,Particle,2026-10-28,2026,2026.8219,0,,Confident,No,,0,0,0,0
+SWE-2 Flash,Cognition,2026-11-04,2026,2026.8411,0,,Confident,No,,0,0,0,0
+Ripple-65B Preview,Ricursive Intelligence,2026-11-04,2026,2026.8411,1,24.6846,Likely,Yes,,1,1,0,0
+Inkling 2 Small,Thinking Machines,2026-11-05,2026,2026.8438,1,23.3292,Likely,Yes,,1,0,0,0
+Claude Fable 5.2,Anthropic,2026-11-09,2026,2026.8548,0,,Confident,No,,0,0,0,0
+Muse Ember,Meta AI,2026-11-09,2026,2026.8548,0,,Unknown,No,,0,0,0,0
+Claude Mythos 5.2,Anthropic,2026-11-09,2026,2026.8548,0,,Confident,,,0,0,0,0
+Gemini 4 Carbon,Google DeepMind,2026-11-10,2026,2026.8575,0,,Unknown,No,,0,0,0,0
+Gemini 4 Hydrogen,Google DeepMind,2026-11-12,2026,2026.863,0,,Confident,No,,0,0,0,0
+Qwen4-Max,Alibaba,2026-11-16,2026,2026.874,0,,Confident,No,,0,0,0,0
+GPT-6.2 Astra,OpenAI,2026-11-17,2026,2026.8767,0,,Unknown,No,,0,0,0,0
+GPT-6.2 Sol,OpenAI,2026-11-17,2026,2026.8767,0,,Unknown,No,,0,0,0,0
+Gemini 4 Neon,Google DeepMind,2026-11-18,2026,2026.8795,0,,Confident,No,,0,0,0,0
+Inkling 2 Mini,Thinking Machines,2026-11-20,2026,2026.8849,0,,Confident,Yes,,0,0,0,0
+GLM-5.4,Z.ai (Zhipu AI),2026-11-23,2026,2026.8932,0,,Confident,No,,0,0,0,0
+Amazon Ergo,Amazon,2026-12-01,2026,2026.9151,0,,Confident,Yes,,0,0,0,0

@@ -1,0 +1,184 @@
+{
+  "generated_at_utc": "2026-12-05T13:53:44.767Z",
+  "raw_manifest": {
+    "retrieved_at_utc": "2026-12-05T03:58:15.460Z",
+    "source_organization": "Epoch AI (https://epoch.ai/data)",
+    "license": "CC-BY 4.0 (per Epoch AI documentation)",
+    "files": [
+      {
+        "name": "notable_ai_models.csv",
+        "url": "https://epoch.ai/data/notable_ai_models.csv",
+        "final_url": "https://epoch.ai/data/notable_ai_models.csv",
+        "status": 200,
+        "bytes": 2299814,
+        "sha256": "05b26d3b445d1f6037aeb138ae2aed34bef5d0dc7146a512c9eb50a55ec436fc",
+        "last_modified": null,
+        "etag": "W/\"59369569a6f6427f4a1426b696b8202a\"",
+        "downloaded": true
+      },
+      {
+        "name": "all_ai_models.csv",
+        "url": "https://epoch.ai/data/all_ai_models.csv",
+        "final_url": "https://epoch.ai/data/all_ai_models.csv",
+        "status": 200,
+        "bytes": 6969434,
+        "sha256": "7a36269e10044aafa60a6a2cf84c0be5707ed07109f90ef9cdb0a3267acbcda0",
+        "last_modified": null,
+        "etag": "W/\"c459341d1d1211759330b274d1ab97b8\"",
+        "downloaded": true
+      },
+      {
+        "name": "benchmark_data.zip",
+        "url": "https://epoch.ai/data/benchmark_data.zip",
+        "final_url": "https://epoch.ai/data/benchmark_data.zip",
+        "status": 200,
+        "bytes": 2360860,
+        "sha256": "a471c71659ed779a15e7cb8f3d24907582c7df51aba9a56533d2b76daa2cc161",
+        "last_modified": null,
+        "etag": "\"26fee9712cfe6d9602e90049aef5c56c\"",
+        "downloaded": true
+      },
+      {
+        "name": "ai_models.zip",
+        "url": "https://epoch.ai/data/ai_models.zip",
+        "final_url": "https://epoch.ai/data/ai_models.zip",
+        "status": 200,
+        "bytes": 3391326,
+        "sha256": "e93d1bf17ca471575c3ea020187e405307634117a4d7f79a23621db1d2a70abc",
+        "last_modified": null,
+        "etag": "\"8029b7326b0b62b68ded9f3948457846\"",
+        "downloaded": true
+      }
+    ]
+  },
+  "eci_ci_level": 0.9,
+  "eci_total_models": 264,
+  "eci_matched_with_compute": 106,
+  "eci_unique_training_runs": 90,
+  "eci_linkage_stats": {
+    "exact_all": 98,
+    "exact_frontier": 0,
+    "norm_all": 1,
+    "meta_version": 0,
+    "meta_group": 7,
+    "unmatched": 158
+  },
+  "eci_disclosure_by_year": {
+    "2023": {
+      "total": 44,
+      "disclosed": 29,
+      "open_total": 27,
+      "open_disclosed": 24,
+      "closed_total": 17,
+      "closed_disclosed": 5
+    },
+    "2024": {
+      "total": 59,
+      "disclosed": 30,
+      "open_total": 29,
+      "open_disclosed": 26,
+      "closed_total": 30,
+      "closed_disclosed": 4
+    },
+    "2025": {
+      "total": 67,
+      "disclosed": 30,
+      "open_total": 24,
+      "open_disclosed": 24,
+      "closed_total": 43,
+      "closed_disclosed": 6
+    },
+    "2026": {
+      "total": 94,
+      "disclosed": 17,
+      "open_total": 34,
+      "open_disclosed": 16,
+      "closed_total": 60,
+      "closed_disclosed": 1
+    }
+  },
+  "benchmark_audit": {
+    "MMLU": {
+      "raw_rows": 249,
+      "scored_rows": 249,
+      "matched_with_compute_date": 157,
+      "duplicates_collapsed": 77,
+      "final_unique_models": 80,
+      "date_min": "2021-08-05",
+      "date_max": "2024-12-26",
+      "pct_saturated": 0
+    },
+    "GSM8K": {
+      "raw_rows": 235,
+      "scored_rows": 235,
+      "matched_with_compute_date": 134,
+      "duplicates_collapsed": 74,
+      "final_unique_models": 60,
+      "date_min": "2019-10-23",
+      "date_max": "2024-11-29",
+      "pct_saturated": 0
+    },
+    "HellaSwag": {
+      "raw_rows": 135,
+      "scored_rows": 135,
+      "matched_with_compute_date": 92,
+      "duplicates_collapsed": 38,
+      "final_unique_models": 54,
+      "date_min": "2019-11-05",
+      "date_max": "2024-12-26",
+      "pct_saturated": 1.9
+    },
+    "Winogrande": {
+      "raw_rows": 145,
+      "scored_rows": 145,
+      "matched_with_compute_date": 112,
+      "duplicates_collapsed": 55,
+      "final_unique_models": 57,
+      "date_min": "2019-11-05",
+      "date_max": "2024-12-26",
+      "pct_saturated": 0
+    },
+    "ARC-Challenge": {
+      "raw_rows": 145,
+      "scored_rows": 142,
+      "matched_with_compute_date": 105,
+      "duplicates_collapsed": 51,
+      "final_unique_models": 54,
+      "date_min": "2019-11-05",
+      "date_max": "2024-12-26",
+      "pct_saturated": 3.7
+    },
+    "BBH": {
+      "raw_rows": 92,
+      "scored_rows": 92,
+      "matched_with_compute_date": 71,
+      "duplicates_collapsed": 38,
+      "final_unique_models": 33,
+      "date_min": "2023-02-24",
+      "date_max": "2024-12-26",
+      "pct_saturated": 0
+    },
+    "GPQA Diamond": {
+      "raw_rows": 349,
+      "scored_rows": 349,
+      "matched_with_compute_date": 97,
+      "duplicates_collapsed": 20,
+      "final_unique_models": 77,
+      "date_min": "2023-03-14",
+      "date_max": "2026-10-29",
+      "pct_saturated": 2.6
+    },
+    "MATH Level 5": {
+      "raw_rows": 108,
+      "scored_rows": 108,
+      "matched_with_compute_date": 43,
+      "duplicates_collapsed": 5,
+      "final_unique_models": 38,
+      "date_min": "2023-06-13",
+      "date_max": "2025-09-24",
+      "pct_saturated": 7.9
+    }
+  },
+  "safety_diagnostic_rows": 207,
+  "macro_catalog_rows": 1989
+}

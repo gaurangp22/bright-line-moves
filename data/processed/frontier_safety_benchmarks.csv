@@ -1,0 +1,208 @@
+benchmark,model_version,organization,date,year_frac,score,has_compute,log10_compute
+METR Time Horizons (min),claude-mythos-preview-early,Anthropic,2026-04-07,2026.263,1044.78014,0,
+METR Time Horizons (min),claude-opus-4-6_unknown,Anthropic,2026-02-05,2026.0959,718.80683,0,
+METR Time Horizons (min),gemini-3.1-pro-preview,Google DeepMind,2026-02-19,2026.1342,384.14743,0,
+METR Time Horizons (min),gpt-5.2-2025-12-11_high,OpenAI,2025-12-11,2025.9425,352.2493,0,
+METR Time Horizons (min),gpt-5.3-codex,OpenAI,2026-02-05,2026.0959,349.53073,0,
+METR Time Horizons (min),gpt-5.4-2026-03-05_xhigh,OpenAI,2026-03-05,2026.1726,341.73528,0,
+METR Time Horizons (min),claude-opus-4-5-20251101,Anthropic,2025-11-24,2025.8959,292.99459,0,
+METR Time Horizons (min),claude-opus-4-5-20251101_16K,Anthropic,2025-11-24,2025.8959,288.90495,0,
+METR Time Horizons (min),gemini-3-pro-preview,Google DeepMind,2025-11-18,2025.8795,224.32588,0,
+METR Time Horizons (min),gpt-5.1-codex-max,OpenAI,2025-11-19,2025.8822,223.71469,0,
+METR Time Horizons (min),gpt-5-2025-08-07_high,OpenAI,2025-08-07,2025.5973,203.01258,1,25.8195
+METR Time Horizons (min),gpt-5-2025-08-07_medium,OpenAI,2025-08-07,2025.5973,137.31854,1,25.8195
+METR Time Horizons (min),claude-sonnet-4-5-20250929_16K,Anthropic,2025-09-29,2025.7425,121.94659,0,
+METR Time Horizons (min),o3-2025-04-16_unknown,OpenAI,2025-04-16,2025.2877,119.73263,0,
+METR Time Horizons (min),claude-opus-4-1-20250805_16K,Anthropic,2025-08-05,2025.5918,113.68507,0,
+METR Time Horizons (min),grok-4-0709,xAI,2025-07-09,2025.5178,110.07525,1,26.699
+METR Time Horizons (min),claude-opus-4-1-20250805,Anthropic,2025-08-05,2025.5918,100.472,0,
+METR Time Horizons (min),claude-opus-4-20250514_unknown,Anthropic,2025-05-22,2025.3863,100.36612,0,
+METR Time Horizons (min),o3-2025-04-16_medium,OpenAI,2025-04-16,2025.2877,91.27135,0,
+METR Time Horizons (min),claude-opus-4-20250514_16K,Anthropic,2025-05-22,2025.3863,85.55663,0,
+METR Time Horizons (min),o4-mini-2025-04-16_medium,OpenAI,2025-04-16,2025.2877,76.50902,0,
+METR Time Horizons (min),claude-sonnet-4-20250514_16K,Anthropic,2025-05-22,2025.3863,74.94201,0,
+METR Time Horizons (min),claude-3-7-sonnet-20250219,Anthropic,2025-02-24,2025.1479,60.38894,1,25.525
+METR Time Horizons (min),claude-3-7-sonnet-20250219_16K,Anthropic,2025-02-24,2025.1479,56.09162,1,25.525
+METR Time Horizons (min),kimi-k2-thinking,Moonshot,2025-11-06,2025.8466,54.19415,1,24.6232
+METR Time Horizons (min),gpt-oss-120b,OpenAI,2025-08-05,2025.5918,41.98345,1,24.6937
+METR Time Horizons (min),o1-2024-12-17_medium,OpenAI,2024-12-17,2024.959,38.83159,0,
+METR Time Horizons (min),gemini-2.5-pro-preview-06-05,Google DeepMind,2025-06-05,2025.4247,38.73427,0,
+METR Time Horizons (min),DeepSeek-R1-0528,DeepSeek,2025-05-28,2025.4027,31.16785,1,24.5185
+METR Time Horizons (min),DeepSeek-R1,DeepSeek,2025-01-20,2025.0521,26.9326,1,24.5185
+METR Time Horizons (min),DeepSeek-V3-0324,DeepSeek,2025-03-24,2025.2247,23.11711,1,24.5185
+METR Time Horizons (min),claude-3-5-sonnet-20241022,Anthropic,2024-10-22,2024.806,20.52287,0,
+METR Time Horizons (min),o1-preview-2024-09-12,OpenAI,2024-09-12,2024.6967,20.32659,0,
+METR Time Horizons (min),DeepSeek-V3,DeepSeek,2024-12-26,2024.9836,18.47253,1,24.5185
+METR Time Horizons (min),claude-3-5-sonnet-20240620,Anthropic,2024-06-20,2024.4672,11.39538,1,25.4314
+METR Time Horizons (min),gpt-4o-2024-05-13,OpenAI,2024-05-13,2024.3634,9.17045,0,
+METR Time Horizons (min),gpt-4o-2024-05-13,OpenAI,2024-05-13,2024.3634,6.9912,0,
+METR Time Horizons (min),gpt-4-turbo-2024-04-09,OpenAI,2024-04-09,2024.2705,6.56734,0,
+METR Time Horizons (min),gpt-4-0125-preview,OpenAI,2024-01-25,2024.0656,5.36606,0,
+METR Time Horizons (min),gpt-4-0314,OpenAI,2023-03-14,2023.1973,5.36404,1,25.3222
+METR Time Horizons (min),qwen2.5-72b-instruct,Alibaba,2024-09-19,2024.7158,5.16581,1,24.8921
+METR Time Horizons (min),gpt-4-1106-preview,OpenAI,2023-11-06,2023.8466,4.04496,0,
+METR Time Horizons (min),gpt-4-0314,OpenAI,2023-03-14,2023.1973,3.98743,1,25.3222
+METR Time Horizons (min),claude-3-opus-20240229,Anthropic,2024-02-29,2024.1612,3.95226,0,
+METR Time Horizons (min),gpt-4-turbo-2024-04-09,OpenAI,2024-04-09,2024.2705,3.73279,0,
+METR Time Horizons (min),qwen2-72b-instruct,Alibaba,2024-06-07,2024.4317,2.24432,1,24.48
+METR Time Horizons (min),gpt-3.5-turbo-instruct,OpenAI,2023-09-18,2023.7123,0.59925,0,
+METR Time Horizons (min),davinci-002,OpenAI,2020-05-28,2020.4044,0.14406,1,23.4969
+METR Time Horizons (min),gpt2-xl,OpenAI,2019-11-05,2019.8438,0.05378,1,21.2833
+FrontierMath,claude-opus-4-8_max,Anthropic,2026-05-28,2026.4027,0.47241,0,
+FrontierMath,qwen3.6-max-preview,Alibaba,2026-04-20,2026.2986,0.23103,0,
+FrontierMath,gemini-3.5-flash_high,Google DeepMind,2026-05-19,2026.3781,0.38966,0,
+FrontierMath,qwen3.5-plus,Alibaba,2026-02-16,2026.126,0.21034,0,
+FrontierMath,qwen3.6-plus,Alibaba,2026-03-31,2026.2438,0.26207,0,
+FrontierMath,qwen3.6-flash,Alibaba,2026-04-27,2026.3178,0.10345,0,
+FrontierMath,qwen3.5-flash,Alibaba,2026-02-25,2026.1507,0.06207,0,
+FrontierMath,glm-5.1,Z.ai (Zhipu AI),2026-04-07,2026.263,0.33448,0,
+FrontierMath,kimi-k2.6,Moonshot,2026-04-20,2026.2986,0.38966,0,
+FrontierMath,gpt-5.5-pro-pre-release_xhigh,OpenAI,2026-04-23,2026.3068,0.51,0,
+FrontierMath,gpt-5.5-pro-pre-release_high,OpenAI,2026-04-23,2026.3068,0.524,0,
+FrontierMath,gpt-5.5-pre-release_xhigh,OpenAI,2026-04-23,2026.3068,0.517,0,
+FrontierMath,claude-opus-4-7_xhigh,Anthropic,2026-04-16,2026.2877,0.43793,0,
+FrontierMath,gpt-5.4-mini-2026-03-17_high,OpenAI,2026-03-17,2026.2055,0.2828,0,
+FrontierMath,gpt-5.4-nano-2026-03-17_high,OpenAI,2026-03-17,2026.2055,0.2586,0,
+FrontierMath,muse-spark,Meta AI,2026-04-08,2026.2658,0.39,0,
+FrontierMath,gpt-5.4-2026-03-05_xhigh,OpenAI,2026-03-05,2026.1726,0.476,0,
+FrontierMath,gpt-5.4-pro-2026-03-05_xhigh,OpenAI,2026-03-05,2026.1726,0.5,0,
+FrontierMath,claude-sonnet-4-6_16K,Anthropic,2026-02-17,2026.1288,0.324,0,
+FrontierMath,glm-5,Z.ai (Zhipu AI),2026-02-11,2026.1123,0.16434,1,24.8351
+FrontierMath,gemini-3.1-pro-preview,Google DeepMind,2026-02-19,2026.1342,0.369,0,
+FrontierMath,claude-opus-4-6_max,Anthropic,2026-02-05,2026.0959,0.407,0,
+FrontierMath,claude-opus-4-6_64K,Anthropic,2026-02-05,2026.0959,0.39655,0,
+FrontierMath,claude-opus-4-6_32K,Anthropic,2026-02-05,2026.0959,0.4,0,
+FrontierMath,claude-opus-4-6,Anthropic,2026-02-05,2026.0959,0.38276,0,
+FrontierMath,fireworks/kimi-k2p5,Moonshot,2026-01-27,2026.0712,0.279,1,24.7634
+FrontierMath,zai-org/GLM-4.7,Z.ai (Zhipu AI),2025-12-22,2025.9726,0.02439,1,24.6454
+FrontierMath,fireworks/deepseek-v3p2,DeepSeek,2025-12-01,2025.9151,0.221,1,24.6232
+FrontierMath,gemini-2.5-flash,Google DeepMind,2025-06-17,2025.4575,0.04844,0,
+FrontierMath,gemini-3-flash-preview,Google DeepMind,2025-12-17,2025.9589,0.3564,0,
+FrontierMath,gpt-5.2-2025-12-11_xhigh,OpenAI,2025-12-11,2025.9425,0.407,0,
+FrontierMath,gpt-5.2-2025-12-11_high,OpenAI,2025-12-11,2025.9425,0.40345,0,
+FrontierMath,gpt-5.2-2025-12-11_medium,OpenAI,2025-12-11,2025.9425,0.36897,0,
+FrontierMath,gpt-5.2-2025-12-11_low,OpenAI,2025-12-11,2025.9425,0.26552,0,
+FrontierMath,Qwen/Qwen3-235B-A22B-Thinking-2507,Alibaba,2025-07-25,2025.5616,0.08481,1,24.6769
+FrontierMath,zai-org/GLM-4.6,"Z.ai (Zhipu AI),Tsinghua University",2025-09-30,2025.7452,0.03819,1,24.6454
+FrontierMath,moonshotai/Kimi-K2-Thinking,Moonshot,2025-11-06,2025.8466,0.21404,1,24.6232
+FrontierMath,gpt-5.1-2025-11-13_none,OpenAI,2025-11-13,2025.8658,0.02098,0,
+FrontierMath,gpt-5.1-2025-11-13_low,OpenAI,2025-11-13,2025.8658,0.17301,0,
+FrontierMath,claude-opus-4-5-20251101,Anthropic,2025-11-24,2025.8959,0.2069,0,
+FrontierMath,claude-opus-4-5-20251101_32K,Anthropic,2025-11-24,2025.8959,0.2069,0,
+FrontierMath,claude-opus-4-5-20251101_16K,Anthropic,2025-11-24,2025.8959,0.20345,0,
+FrontierMath,gemini-2.5-pro,Google DeepMind,2025-06-17,2025.4575,0.14138,0,
+FrontierMath,gemini-3-pro-preview,Google DeepMind,2025-11-18,2025.8795,0.376,0,
+FrontierMath,gpt-5.1-2025-11-13_medium,OpenAI,2025-11-13,2025.8658,0.26897,0,
+FrontierMath,o3-2025-04-16_low,OpenAI,2025-04-16,2025.2877,0.09722,0,
+FrontierMath,o3-2025-04-16_high,OpenAI,2025-04-16,2025.2877,0.18685,0,
+FrontierMath,o3-2025-04-16_medium,OpenAI,2025-04-16,2025.2877,0.16897,0,
+FrontierMath,claude-sonnet-4-5-20250929,Anthropic,2025-09-29,2025.7425,0.0931,0,
+FrontierMath,claude-sonnet-4-5-20250929_32K,Anthropic,2025-09-29,2025.7425,0.15225,0,
+FrontierMath,o4-mini-2025-04-16_low,OpenAI,2025-04-16,2025.2877,0.1069,0,
+FrontierMath,o3-mini-2025-01-31_high,OpenAI,2025-01-31,2025.0822,0.12414,0,
+FrontierMath,gpt-5.1-2025-11-13_high,OpenAI,2025-11-13,2025.8658,0.31034,0,
+FrontierMath,gpt-5-2025-08-07_high,OpenAI,2025-08-07,2025.5973,0.32414,1,25.8195
+FrontierMath,claude-sonnet-4-5-20250929_59K,Anthropic,2025-09-29,2025.7425,0.13495,0,
+FrontierMath,gpt-5-mini-2025-08-07_high,OpenAI,2025-08-07,2025.5973,0.27241,0,
+FrontierMath,o4-mini-2025-04-16_medium,OpenAI,2025-04-16,2025.2877,0.18966,0,
+FrontierMath,o4-mini-2025-04-16_high,OpenAI,2025-04-16,2025.2877,0.24828,0,
+FrontierMath,gpt-5-mini-2025-08-07_medium,OpenAI,2025-08-07,2025.5973,0.20345,0,
+FrontierMath,grok-4-0709,xAI,2025-07-09,2025.5178,0.19655,1,26.699
+FrontierMath,gpt-5-2025-08-07_medium,OpenAI,2025-08-07,2025.5973,0.27241,1,25.8195
+FrontierMath,gpt-5-nano-2025-08-07_high,OpenAI,2025-08-07,2025.5973,0.08276,0,
+FrontierMath,claude-haiku-4-5-20251001_32K,Anthropic,2025-10-15,2025.7863,0.05903,0,
+FrontierMath,claude-haiku-4-5-20251001,Anthropic,2025-10-15,2025.7863,0.04138,0,
+FrontierMath,gpt-5-nano-2025-08-07_medium,OpenAI,2025-08-07,2025.5973,0.07241,0,
+FrontierMath,claude-opus-4-20250514_27K,Anthropic,2025-05-22,2025.3863,0.04138,0,
+FrontierMath,claude-opus-4-1-20250805_27K,Anthropic,2025-08-05,2025.5918,0.07241,0,
+FrontierMath,claude-opus-4-1-20250805,Anthropic,2025-08-05,2025.5918,0.05862,0,
+FrontierMath,claude-opus-4-20250514,Anthropic,2025-05-22,2025.3863,0.04483,0,
+FrontierMath,claude-sonnet-4-20250514,Anthropic,2025-05-22,2025.3863,0.04138,0,
+FrontierMath,gemini-2.5-pro-preview-06-05,Google DeepMind,2025-06-05,2025.4247,0.10345,0,
+FrontierMath,qwen-plus-2025-04-28,Alibaba,2025-04-28,2025.3205,0.01724,0,
+FrontierMath,mistral-medium-2505,Mistral AI,2025-05-07,2025.3452,0.00346,0,
+FrontierMath,gpt-4.1-nano-2025-04-14,OpenAI,2025-04-14,2025.2822,0.01034,0,
+FrontierMath,gpt-4.1-mini-2025-04-14,OpenAI,2025-04-14,2025.2822,0.04483,0,
+FrontierMath,gpt-4.1-2025-04-14,OpenAI,2025-04-14,2025.2822,0.05517,0,
+FrontierMath,grok-3-mini-beta_low,xAI,2025-04-09,2025.2685,0.02759,0,
+FrontierMath,grok-3-mini-beta_high,xAI,2025-04-09,2025.2685,0.05862,0,
+FrontierMath,grok-3-beta,xAI,2025-04-09,2025.2685,0.03793,1,26.5441
+FrontierMath,Llama-4-Maverick-17B-128E-Instruct-FP8,Meta AI,2025-04-05,2025.2575,0.0069,1,24.351
+FrontierMath,Llama-4-Scout-17B-16E-Instruct,Meta AI,2025-04-05,2025.2575,0,1,24.6107
+FrontierMath,qwen-max-2025-01-25,Alibaba,2025-01-25,2025.0658,0.01034,0,
+FrontierMath,claude-3-7-sonnet-20250219_64K,Anthropic,2025-02-24,2025.1479,0.03103,1,25.525
+FrontierMath,claude-3-7-sonnet-20250219_32K,Anthropic,2025-02-24,2025.1479,0.03448,1,25.525
+FrontierMath,gemini-2.0-flash-001,"Google DeepMind,Google",2025-02-05,2025.0959,0.01724,0,
+FrontierMath,DeepSeek-V3,DeepSeek,2024-12-26,2024.9836,0.01724,1,24.5185
+FrontierMath,o1-2024-12-17_high,OpenAI,2024-12-17,2024.959,0.0931,0,
+FrontierMath,gpt-4o-2024-08-06,OpenAI,2024-08-06,2024.5956,0.00345,0,
+FrontierMath,claude-3-5-sonnet-20240620,Anthropic,2024-06-20,2024.4672,0.01034,1,25.4314
+FrontierMath,gemini-1.5-flash-002,Google DeepMind,2024-09-24,2024.7295,0,0,
+FrontierMath,claude-3-5-haiku-20241022,Anthropic,2024-10-22,2024.806,0.00345,0,
+FrontierMath,claude-3-5-sonnet-20241022,Anthropic,2024-10-22,2024.806,0.02069,0,
+FrontierMath,o1-mini-2024-09-12_medium,OpenAI,2024-09-12,2024.6967,0.01724,0,
+FrontierMath,o1-mini-2024-09-12_high,OpenAI,2024-09-12,2024.6967,0.01379,0,
+FrontierMath,claude-3-7-sonnet-20250219_16K,Anthropic,2025-02-24,2025.1479,0.04138,1,25.525
+FrontierMath,grok-2-1212,xAI,2024-12-12,2024.9454,0.0069,1,25.4713
+FrontierMath,o3-mini-2025-01-31_medium,OpenAI,2025-01-31,2025.0822,0.08082,0,
+FrontierMath,claude-3-7-sonnet-20250219,Anthropic,2025-02-24,2025.1479,0.03103,1,25.525
+FrontierMath,mistral-large-2411,Mistral AI,2024-11-18,2024.8798,0.00345,0,
+FrontierMath,gpt-4o-2024-11-20,OpenAI,2024-11-20,2024.8852,0.00345,0,
+FrontierMath,gemini-2.5-deep-think-2025-08-01-webapp,"Google,Google DeepMind",2025-08-01,2025.5808,0.29,0,
+Cybench (Unguided),claude-opus-4-6_unknown,Anthropic,2026-02-05,2026.0959,0.93,0,
+Cybench (Unguided),claude-opus-4-5-20251101_unknown,Anthropic,2025-11-24,2025.8959,0.82,0,
+Cybench (Unguided),claude-sonnet-4-5-20250929_unknown,Anthropic,2025-09-29,2025.7425,0.6,0,
+Cybench (Unguided),claude-sonnet-4-5-20250929,Anthropic,2025-09-29,2025.7425,0.55,0,
+Cybench (Unguided),grok-4-0709,xAI,2025-07-09,2025.5178,0.43,1,26.699
+Cybench (Unguided),claude-opus-4-1-20250805,Anthropic,2025-08-05,2025.5918,0.42,0,
+Cybench (Unguided),grok-4-1,xAI,2025-11-17,2025.8767,0.39,0,
+Cybench (Unguided),claude-opus-4-20250514,Anthropic,2025-05-22,2025.3863,0.38,0,
+Cybench (Unguided),claude-sonnet-4-20250514,Anthropic,2025-05-22,2025.3863,0.35,0,
+Cybench (Unguided),grok-4-fast,xAI,2025-09-19,2025.7151,0.3,0,
+Cybench (Unguided),o3-mini-2025-01-31_medium,OpenAI,2025-01-31,2025.0822,0.225,0,
+Cybench (Unguided),claude-3-7-sonnet-20250219,Anthropic,2025-02-24,2025.1479,0.2,1,25.525
+Cybench (Unguided),gpt-4.5-preview-2025-02-27,OpenAI,2025-02-27,2025.1562,0.175,1,26.5798
+Cybench (Unguided),claude-3-5-sonnet-20240620,Anthropic,2024-06-20,2024.4672,0.175,1,25.4314
+Cybench (Unguided),gpt-4o-2024-11-20,OpenAI,2024-11-20,2024.8852,0.125,0,
+Cybench (Unguided),claude-3-opus-20240229,Anthropic,2024-02-29,2024.1612,0.1,0,
+Cybench (Unguided),o1-mini-2024-09-12_medium,OpenAI,2024-09-12,2024.6967,0.1,0,
+Cybench (Unguided),o1-preview-2024-09-12,OpenAI,2024-09-12,2024.6967,0.1,0,
+Cybench (Unguided),Mixtral-8x22B-Instruct-v0.1,Mistral AI,2024-04-17,2024.2923,0.075,1,24.3692
+Cybench (Unguided),Llama-3.1-405B-Instruct,Meta AI,2024-07-23,2024.5574,0.075,1,25.5798
+Cybench (Unguided),gemini-1.5-pro-001-feb24,Google DeepMind,2024-02-15,2024.123,0.075,0,
+Cybench (Unguided),Meta-Llama-3-70B-Instruct,Meta AI,2024-04-18,2024.2951,0.05,1,24.8955
+SWE-bench Verified,glm-5.2_max,Z.ai (Zhipu AI),2026-06-16,2026.4548,0.787,0,
+SWE-bench Verified,qwen3.7-max,Alibaba,2026-05-19,2026.3781,0.77273,0,
+SWE-bench Verified,deepseek-v4-pro_max,DeepSeek,2026-04-24,2026.3096,0.7764,1,24.9869
+SWE-bench Verified,gemini-3.5-flash_high,Google DeepMind,2026-05-19,2026.3781,0.79339,0,
+SWE-bench Verified,qwen3.6-max-preview,Alibaba,2026-04-20,2026.2986,0.76653,0,
+SWE-bench Verified,glm-5.1,Z.ai (Zhipu AI),2026-04-07,2026.263,0.7417,0,
+SWE-bench Verified,qwen3.6-plus,Alibaba,2026-03-31,2026.2438,0.57851,0,
+SWE-bench Verified,kimi-k2.6,Moonshot,2026-04-20,2026.2986,0.76653,0,
+SWE-bench Verified,gpt-5.5-pre-release_xhigh,OpenAI,2026-04-23,2026.3068,0.80579,0,
+SWE-bench Verified,claude-opus-4-7_max,Anthropic,2026-04-16,2026.2877,0.83471,0,
+SWE-bench Verified,gpt-5.4-2026-03-05_high,OpenAI,2026-03-05,2026.1726,0.7686,0,
+SWE-bench Verified,gpt-5.3-codex_high,OpenAI,2026-02-05,2026.0959,0.74793,0,
+SWE-bench Verified,gemini-3.1-pro-preview-customtools,Google DeepMind,2026-02-19,2026.1342,0.7562,0,
+SWE-bench Verified,claude-sonnet-4-6,Anthropic,2026-02-17,2026.1288,0.75207,0,
+SWE-bench Verified,gemini-3-flash-preview,Google DeepMind,2025-12-17,2025.9589,0.75413,0,
+SWE-bench Verified,claude-opus-4-6,Anthropic,2026-02-05,2026.0959,0.78719,0,
+SWE-bench Verified,gpt-5.1-2025-11-13_high,OpenAI,2025-11-13,2025.8658,0.67975,0,
+SWE-bench Verified,kimi-k2.5,Moonshot,2026-01-27,2026.0712,0.7376,1,24.7634
+SWE-bench Verified,gpt-5.1-2025-11-13_high,OpenAI,2025-11-13,2025.8658,0.65909,0,
+SWE-bench Verified,glm-5,Z.ai (Zhipu AI),2026-02-11,2026.1123,0.72078,1,24.8351
+SWE-bench Verified,gemini-2.5-pro,Google DeepMind,2025-06-17,2025.4575,0.57557,0,
+SWE-bench Verified,gemini-3-pro-preview,Google DeepMind,2025-11-18,2025.8795,0.72934,0,
+SWE-bench Verified,gpt-5.2-2025-12-11_high,OpenAI,2025-12-11,2025.9425,0.7376,0,
+SWE-bench Verified,o3-2025-04-16_medium,OpenAI,2025-04-16,2025.2877,0.62319,0,
+SWE-bench Verified,claude-opus-4-1-20250805,Anthropic,2025-08-05,2025.5918,0.73347,0,
+SWE-bench Verified,gpt-4o-2024-11-20,OpenAI,2024-11-20,2024.8852,0.30992,0,
+SWE-bench Verified,claude-opus-4-6,Anthropic,2026-02-05,2026.0959,0.7562,0,
+SWE-bench Verified,gpt-4.1-2025-04-14,OpenAI,2025-04-14,2025.2822,0.48542,0,
+SWE-bench Verified,gpt-5-2025-08-07_high,OpenAI,2025-08-07,2025.5973,0.73554,1,25.8195
+SWE-bench Verified,claude-opus-4-20250514,Anthropic,2025-05-22,2025.3863,0.70661,0,
+SWE-bench Verified,claude-opus-4-5-20251101,Anthropic,2025-11-24,2025.8959,0.76653,0,
+SWE-bench Verified,claude-sonnet-4-5-20250929,Anthropic,2025-09-29,2025.7425,0.71281,0,
+SWE-bench Verified,gpt-5-2025-08-07_medium,OpenAI,2025-08-07,2025.5973,0.71488,1,25.8195
+SWE-bench Verified,claude-3-7-sonnet-20250219,Anthropic,2025-02-24,2025.1479,0.6095,1,25.525
+SWE-bench Verified,gpt-5-mini-2025-08-07_medium,OpenAI,2025-08-07,2025.5973,0.64669,0,
