@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>When the Bright Line Moves: Compute Thresholds and the Limits of Frontier AI Regulation</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+  :root { --ink:#1b1b1b; --muted:#555; --rule:#c9c9c9; --accent:#1f3a5f; --tint:#f3f5f8; }
+  html { font-size: 10.6pt; }
+  body { font-family: "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif; color: var(--ink); line-height: 1.5; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .6rem; color: var(--accent); font-weight: 600; }
+  h2 { font-size: 1.22rem; margin: 2rem 0 .5rem; color: var(--accent); border-bottom: 1px solid var(--rule); padding-bottom: .2rem; break-after: avoid; }
+  h3 { font-size: 1.02rem; margin: 1.3rem 0 .35rem; break-after: avoid; }
+  p { margin: .45rem 0 .65rem; text-align: justify; hyphens: auto; }
+  .meta { color: var(--muted); font-size: .92rem; margin-bottom: 1.2rem; }
+  .abstract { background: var(--tint); border-left: 3px solid var(--accent); padding: .7rem 1rem; margin: 1rem 0 1.4rem; }
+  .abstract p { margin: .35rem 0; }
+  .kw { font-size: .88rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: .84rem; margin: .6rem 0 .3rem; break-inside: avoid; font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  th, td { padding: .28rem .4rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
+  th { border-bottom: 1.5px solid var(--ink); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  caption { caption-side: top; text-align: left; font-weight: 600; font-size: .9rem; padding-bottom: .3rem; font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  .note { font-size: .8rem; color: var(--muted); margin: .1rem 0 1rem; text-align: left; }
+  figure { margin: 1rem 0 1.2rem; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #e2e2e2; }
+  figcaption { font-size: .84rem; color: var(--muted); margin-top: .3rem; }
+  figcaption b { color: var(--ink); }
+  .box { border: 1px solid var(--rule); padding: .6rem .9rem; margin: 1rem 0; break-inside: avoid; }
+  .box h4 { margin: 0 0 .3rem; font-size: .95rem; color: var(--accent); }
+  ol, ul { padding-left: 1.3rem; } li { margin: .2rem 0; }
+  .refs p { text-indent: -1.4rem; padding-left: 1.4rem; text-align: left; font-size: .9rem; margin: .25rem 0; }
+  code { font-size: .85em; }
+  .pb { break-before: page; }
+  sup { font-size: .7em; }
+</style>
+</head>
+<body>
+
+<h1>When the Bright Line Moves: Compute Thresholds and the Limits of Frontier AI Regulation</h1>
+<div class="meta">Gaurang Pant · Working paper · 2026<br>
+Data, code and replication pipeline: <code>node src/run_all.mjs</code></div>
+
+<div class="abstract">
+<p><b>Abstract.</b> Training compute offers regulators a practical way to identify AI models that may require closer scrutiny. Its usefulness, however, depends on how reliably training expenditure predicts capability as technology changes. This paper examines that relationship using Epoch AI data covering 264 models on the Epoch Capabilities Index, 453 model–benchmark observations, and additional evaluations of autonomous software tasks and cybersecurity performance. In the sample with available compute estimates, the training compute associated with a fixed capability level falls rapidly over time. The estimated halving time is 4.23 months after controlling for architecture, reasoning variants and weight availability, although estimates vary across specifications and benchmarks. Compute also becomes a weaker ranking signal among comparable models, while public compute information becomes increasingly scarce for closed-weight systems. Historical backtests show that a fixed threshold of 10<sup>25</sup> floating-point operations identifies only about 36% of models above the selected capability floor. Combining compute screening with capability evaluation improves the balance between missed models and unnecessary scrutiny under favourable evaluation assumptions. That advantage narrows when evaluations become less reliable. The findings support retaining compute as an initial screening tool, reviewing thresholds against new evidence, and investing in independent evaluation capacity. They do not establish that benchmark performance measures systemic risk or that any single regulatory design will remain optimal.</p>
+<p class="kw"><b>Keywords:</b> AI governance; training compute; frontier AI; capability evaluation; adaptive regulation; EU AI Act</p>
+</div>
+
+<h2>1. Introduction</h2>
+<p>A numerical threshold makes a regulatory obligation easier to understand. A developer can estimate whether a planned training run will cross the line, and a regulator can use the same figure to decide which projects deserve attention. For frontier AI, training compute has become one such threshold. It is measurable, connected to physical infrastructure, and available in principle before deployment (Sastry et al., 2024; Heim and Koessler, 2024).</p>
+<p>The difficulty is that a training budget does not have a fixed relationship with what a model can do. Better data, changes in architecture, post-training methods and additional computation during inference can all change the capabilities obtained from a given amount of pre-training compute. Distillation can also allow a smaller model to learn from the outputs of a more capable system. As these methods develop, models with similar training budgets may perform quite differently (Ho et al., 2024; Snell et al., 2024).</p>
+<p>This creates a practical question for regulators: how long does a compute threshold remain useful, and what should happen when its relationship with capability changes? Existing research explains why compute is attractive as a governance tool and why it can be an imperfect proxy (Heim and Koessler, 2024; Hooker, 2024). This paper examines those concerns empirically by connecting historical compute–capability relationships to the performance of alternative screening rules.</p>
+<p>The analysis addresses three questions. First, how has the relationship between training compute and measured capability changed? Second, how well would different screening rules have identified later models using information available before their release? Third, how much do the benefits of capability-based screening depend on the quality of the evaluations available to a regulator?</p>
+<p>Throughout the paper, capability and risk remain separate concepts. A high benchmark score may justify further assessment, but it does not establish that a model will cause harm. The analysis evaluates screening tools, rather than attempting to classify actual systemic risk.</p>
+
+<h2>2. Regulatory Background</h2>
+<p>Compute thresholds serve different purposes across legal frameworks (Table 1). A threshold that triggers notification should be assessed differently from one that determines the full scope of a regulatory regime.</p>
+<p>Under Article 51(2) of the EU AI Act, training compute above 10<sup>25</sup> floating-point operations (FLOPs) creates a presumption of high-impact capabilities within the framework for general-purpose AI models with systemic risk. The framework also allows designation using other criteria and gives providers an opportunity to contest the presumption. Article 51(3) provides for updating the threshold in response to technological developments. Compute is therefore one part of a broader classification system, rather than its only criterion (European Parliament and Council, 2024).</p>
+<p>California's SB 53 uses a threshold of 10<sup>26</sup> FLOPs to define frontier models. Additional obligations apply to large frontier developers, with annual revenue providing a further distinction. The threshold serves principally to define the scope of transparency and related duties. The former US Executive Order 14110 also used a 10<sup>26</sup> threshold for reporting, before its revocation in January 2025 (California Legislature, 2025; The White House, 2023).</p>
+<table>
+<caption>Table 1. Compute Thresholds and Their Regulatory Functions</caption>
+<tr><th>Instrument</th><th>Threshold</th><th>Legal function</th><th>Second filter</th><th>Update mechanism</th></tr>
+<tr><td>EU AI Act Art. 51(2)</td><td>10<sup>25</sup> FLOPs (cumulative training)</td><td>Rebuttable presumption of systemic risk</td><td>Annex XIII designation; Art. 52(2) rebuttal</td><td>Delegated act (Art. 51(3), 97)</td></tr>
+<tr><td>California SB 53</td><td>10<sup>26</sup> FLOPs (incl. fine-tuning)</td><td>Scope of transparency and incident duties</td><td>$500m revenue ("large frontier developer")</td><td>Periodic review of definitions</td></tr>
+<tr><td>US EO 14110 (revoked 2025)</td><td>10<sup>26</sup> FLOPs</td><td>Reporting trigger</td><td>None</td><td>Executive discretion</td></tr>
+<tr><td>United Kingdom</td><td>None</td><td>—</td><td>Voluntary pre-deployment testing</td><td>—</td></tr>
+</table>
+<p class="note">Sources: Regulation (EU) 2024/1689; California SB 53 (2025); Executive Order 14110 and its revocation (EO 14148, January 2025).</p>
+<p>These differences matter when interpreting the results. Testing the EU threshold by itself does not test the entire AI Act. The Act includes designation, rebuttal and review mechanisms that may address some of the weaknesses of a standalone numerical rule. The narrower question here is how much useful information the compute threshold contributes, and what supporting mechanisms it needs.</p>
+
+<h2>3. Why Compute Thresholds Can Lose Accuracy</h2>
+<p>The relationship between compute and capability can weaken in several ways. Keeping them separate helps identify which problems an updated threshold could solve.</p>
+<p>The first is a change in the amount of compute associated with a given capability level. If newer models reach the same performance using less training compute, a fixed threshold will miss some models that would previously have crossed it. This paper calls that change <i>level drift</i>. Moving the threshold can address it, provided the rate of change can be estimated adequately.</p>
+<p>The second is a weakening of the ordering between models. Even after adjusting the threshold, compute remains useful only if higher-compute models generally have greater relevant capabilities. When architecture, post-training and inference methods produce large differences between models, changing the cutoff may not restore accurate classification. This is a loss of <i>rank validity</i>.</p>
+<p>The third concerns the availability of information. A threshold is harder to scrutinise when compute estimates are unavailable or uncertain. Public availability must be distinguished from regulatory access: a firm may report confidentially to an authority without publishing the same information. Missing public data limits external research, but does not by itself establish non-compliance.</p>
+<p>Finally, a rule may change developer behaviour. Firms could alter training plans or accounting practices to remain below a threshold. An unusual concentration of models immediately below the cutoff would be one possible sign of such a response. This possibility motivates the bunching analysis, although the available data cannot identify every form of strategic behaviour (Lucas, 1976; Saez, 2010; Kleven, 2016).</p>
+<p>These concerns connect to the distinction between rules and standards. Rules offer predictability; standards allow decisions to respond to circumstances that a fixed rule cannot fully anticipate (Kaplow, 1992). A combined approach can use a clear compute rule to initiate scrutiny and a more detailed assessment to determine the appropriate response.</p>
+
+<h2>4. Data and Methods</h2>
+<h3>4.1 Data and sample construction</h3>
+<p>The study uses Epoch AI's public model and benchmark databases. The downloaded files are retained with provenance records and checksums. The principal capability measure is the Epoch Capabilities Index (ECI), which combines benchmark results using an item-response model (Epoch AI, 2026a, 2026b; Ho et al., 2025).</p>
+<p>The ECI dataset contains 264 models released between 2023 and 2026. Of these, 106 can be linked to a positive training-compute estimate. Excluding eight code-specialised models leaves a principal general-purpose sample of 98. A separate dataset contains 453 model–benchmark observations across eight benchmarks covering 2019–2026. The difference between these sample sizes is important: models with compute estimates are a selected subset of the broader capability dataset.</p>
+<p>Two additional evaluations provide a limited view of capabilities closer to safety concerns. METR's task horizon measures the human task duration associated with a model's ability to complete software tasks at a specified success rate. A 30-minute horizon refers to tasks taking humans approximately that long, rather than a model necessarily running autonomously for 30 minutes. Cybench measures performance on cybersecurity capture-the-flag tasks. Neither directly measures real-world harm (Kwa et al., 2025).</p>
+<h3>4.2 Estimating changes in compute and capability</h3>
+<p>The main regression relates ECI to the base-10 logarithm of training compute and release time. Additional specifications account for Mixture-of-Experts architecture, explicit reasoning variants and whether model weights are openly available. Standard errors are clustered by developer.</p>
+<p>The compute and time coefficients imply how quickly the training compute associated with a fixed ECI score declines. This is reported as an iso-capability compute halving time. It is an estimated relationship within the sample, rather than a universal rate of algorithmic progress or a direct measure of how quickly a law becomes obsolete.</p>
+<p>Robustness checks exclude developers one at a time, resample developers and ECI posterior draws, adjust for assumed error in compute estimates, and assign alternative compute values to models with missing information (Table A1). These checks show how estimates respond to specified assumptions; they cannot remove all uncertainty about unobserved models.</p>
+<h3>4.3 Rank validity and missing information</h3>
+<p>Annual Spearman correlations measure how closely compute rankings match capability rankings. Because the mix of evaluated models changes over time, a restricted comparison includes models within 25 ECI points of each year's frontier. This reduces differences in capability coverage between years, although it does not make the cohorts identical.</p>
+<p>Public compute availability is examined by year and weight availability. Missingness is handled through partial-identification bounds and sensitivity assumptions, following the general approach described by Manski (2003). These calculations show a range of possible threshold coverage rather than treating the observed subset as representative of every model.</p>
+<h3>4.4 Historical backtests</h3>
+<p>Screening rules are calibrated using models released before July 2024 and tested on 56 later models. The comparison includes static thresholds, periodic review, automatic downward indexing, capability evaluation and hybrid screening.</p>
+<p>The hybrid rules combine an initial compute screen with capability assessment and rebuttal. They also allow independent monitoring to identify models below the compute threshold. The probability of detecting such models is varied to represent different levels of monitoring capacity.</p>
+<p>Two targets are used. The first is a fixed capability floor of ECI 140. The second is a moving frontier, defined relative to the best model in a trailing 12-month period using the full ECI dataset. The targets represent different purposes: identifying models that meet an absolute capability level and identifying models close to the contemporary frontier.</p>
+<p>Performance is assessed using recall, false-positive rates, the Matthews correlation coefficient (MCC) and a weighted loss measure. Recall is the share of target models identified. The false-positive rate is the share of non-target models incorrectly flagged. The MCC summarises classification performance using all four outcomes: correct inclusions, correct exclusions, false positives and false negatives.</p>
+<p>The reported comparisons incorporate simulated measurement error. They describe how the specified screening rules perform on historical data, rather than observed enforcement outcomes.</p>
+<h3>4.5 Evaluation reliability and future scenarios</h3>
+<p>A separate stress test increases evaluator noise from 3 to 15 ECI points. Given the capability spread in the test sample, these settings imply evaluator–target correlations ranging from approximately 0.97 to 0.66. This examines how much of the apparent benefit of capability screening depends on evaluating models with a measure closely aligned to the target.</p>
+<p>Five scenarios for 2027–2031 vary algorithmic progress, differences between models and hardware growth. Each scenario contains 400 simulated worlds. Rules are compared using maximum regret: the largest shortfall relative to the best-performing rule in each scenario. False negatives receive three times the weight of false positives. This is an explicit policy assumption, not an empirically established valuation of regulatory errors (Savage, 1951; Lempert et al., 2003).</p>
+
+<h2>5. Results</h2>
+<h3>5.1 Less training compute is associated with the same capability</h3>
+<p>The baseline regression for the 98 general-purpose models gives an estimated compute halving time of 2.60 months, with a 95% confidence interval of 1.90–4.11 months. Including architecture, reasoning and weight-availability controls increases the estimate to 4.23 months, with an interval of 2.99–7.26 months. Separate corrections for assumed compute measurement error produce estimates of 3.51–4.56 months.</p>
+<p>These estimates point toward rapid change, but the differences between specifications matter. The baseline estimate combines several developments that the controlled model partly separates. The measurement-error adjustments are additional sensitivity exercises; they should not be read as though every adjustment had been applied in one specification.</p>
+<p>Results also vary across benchmarks (Figure 1). Estimated halving times are approximately 7.5 months for MMLU and 6.1 months for GSM8K, compared with 1.9 months for GPQA Diamond and about one month for MATH Level 5. HellaSwag shows a much slower estimated change, while WinoGrande does not show a comparable downward trend. The evidence therefore does not support one common rate across all capabilities and periods.</p>
+<figure>
+<svg style="width:100%;height:auto;border:1px solid #e2e2e2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="920" height="600" fill="#FFFFFF"/>
+  <text x="28" y="30" font-size="16" font-weight="700" fill="#1A202C">Iso-Capability Compute Halving Time (T₁/₂) by Specification and Benchmark</text>
+  <text x="28" y="49" font-size="11.5" fill="#4A5568">Months required to halve pre-training FLOPs for fixed capability (95% CIs). Shaded band = Ho et al. (2024) pre-training benchmark [5–14 mo].</text>
+  <rect x="290" y="76" width="525" height="460" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="454.0625" y="76" width="295.3125" height="460" fill="#E6FFFA" opacity="0.75"/>
+  <line x1="552.5" y1="76" x2="552.5" y2="536" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="556.5" y="90" font-size="9.5" font-weight="600" fill="#0D9488">Ho et al. (2024): 8 mo [5–14]</text>
+  <line x1="290" y1="76" x2="290" y2="536" stroke="#E2E8F0"/>
+  <text x="290" y="554" text-anchor="middle" font-size="11" fill="#1A202C">0</text>
+  <line x1="355.625" y1="76" x2="355.625" y2="536" stroke="#E2E8F0"/>
+  <text x="355.625" y="554" text-anchor="middle" font-size="11" fill="#1A202C">2</text>
+  <line x1="421.25" y1="76" x2="421.25" y2="536" stroke="#E2E8F0"/>
+  <text x="421.25" y="554" text-anchor="middle" font-size="11" fill="#1A202C">4</text>
+  <line x1="486.875" y1="76" x2="486.875" y2="536" stroke="#E2E8F0"/>
+  <text x="486.875" y="554" text-anchor="middle" font-size="11" fill="#1A202C">6</text>
+  <line x1="552.5" y1="76" x2="552.5" y2="536" stroke="#E2E8F0"/>
+  <text x="552.5" y="554" text-anchor="middle" font-size="11" fill="#1A202C">8</text>
+  <line x1="618.125" y1="76" x2="618.125" y2="536" stroke="#E2E8F0"/>
+  <text x="618.125" y="554" text-anchor="middle" font-size="11" fill="#1A202C">10</text>
+  <line x1="683.75" y1="76" x2="683.75" y2="536" stroke="#E2E8F0"/>
+  <text x="683.75" y="554" text-anchor="middle" font-size="11" fill="#1A202C">12</text>
+  <line x1="749.375" y1="76" x2="749.375" y2="536" stroke="#E2E8F0"/>
+  <text x="749.375" y="554" text-anchor="middle" font-size="11" fill="#1A202C">14</text>
+  <line x1="815" y1="76" x2="815" y2="536" stroke="#E2E8F0"/>
+  <text x="815" y="554" text-anchor="middle" font-size="11" fill="#1A202C">16+</text>
+  <line x1="28" y1="338.85714285714283" x2="815" y2="338.85714285714283" stroke="#4A5568" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="280" y="96.42857142857143" text-anchor="end" font-size="10.6" fill="#1A202C">M1_GPAI Clean OLS (Org CR1, N=98)</text>
+  <line x1="352.34375" y1="92.42857142857143" x2="424.859375" y2="92.42857142857143" stroke="#1B365D" stroke-width="2.2"/>
+  <line x1="352.34375" y1="88.42857142857143" x2="352.34375" y2="96.42857142857143" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="424.859375" y1="88.42857142857143" x2="424.859375" y2="96.42857142857143" stroke="#1B365D" stroke-width="1.8"/>
+  <circle cx="375.3125" cy="92.42857142857143" r="4.5" fill="#1B365D" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="96.42857142857143" font-size="10.5" font-weight="600" fill="#1B365D">2.60 mo</text>
+  <rect x="290" y="108.85714285714286" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="129.28571428571428" text-anchor="end" font-size="10.6" fill="#1A202C">M1_GPAI + Posterior/Cluster Boot (B=1000)</text>
+  <line x1="346.765625" y1="125.28571428571428" x2="431.421875" y2="125.28571428571428" stroke="#1B365D" stroke-width="2.2"/>
+  <line x1="346.765625" y1="121.28571428571428" x2="346.765625" y2="129.28571428571428" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="431.421875" y1="121.28571428571428" x2="431.421875" y2="129.28571428571428" stroke="#1B365D" stroke-width="1.8"/>
+  <circle cx="377.28125" cy="125.28571428571428" r="4.5" fill="#1B365D" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="129.28571428571428" font-size="10.5" font-weight="600" fill="#1B365D">2.66 mo</text>
+  <text x="280" y="162.14285714285714" text-anchor="end" font-size="10.6" fill="#1A202C">M1c Empirical-Bayes FGLS (v2 Fixed)</text>
+  <line x1="343.484375" y1="158.14285714285714" x2="403.53125" y2="158.14285714285714" stroke="#2B6CB0" stroke-width="2.2"/>
+  <line x1="343.484375" y1="154.14285714285714" x2="343.484375" y2="162.14285714285714" stroke="#2B6CB0" stroke-width="1.8"/>
+  <line x1="403.53125" y1="154.14285714285714" x2="403.53125" y2="162.14285714285714" stroke="#2B6CB0" stroke-width="1.8"/>
+  <circle cx="362.515625" cy="158.14285714285714" r="4.5" fill="#2B6CB0" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="162.14285714285714" font-size="10.5" font-weight="600" fill="#2B6CB0">2.21 mo</text>
+  <rect x="290" y="174.57142857142856" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="195" text-anchor="end" font-size="10.6" fill="#1A202C">M2 GPAI Controls (+MoE, Reasoning, Open)</text>
+  <line x1="388.109375" y1="191" x2="528.21875" y2="191" stroke="#2B6CB0" stroke-width="2.2"/>
+  <line x1="388.109375" y1="187" x2="388.109375" y2="195" stroke="#2B6CB0" stroke-width="1.8"/>
+  <line x1="528.21875" y1="187" x2="528.21875" y2="195" stroke="#2B6CB0" stroke-width="1.8"/>
+  <circle cx="428.796875" cy="191" r="4.5" fill="#2B6CB0" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="195" font-size="10.5" font-weight="600" fill="#2B6CB0">4.23 mo</text>
+  <text x="280" y="227.85714285714283" text-anchor="end" font-size="10.6" fill="#1A202C">M6 Open-Weights GPAI Only (N=82)</text>
+  <line x1="361.859375" y1="223.85714285714283" x2="442.25" y2="223.85714285714283" stroke="#2B6CB0" stroke-width="2.2"/>
+  <line x1="361.859375" y1="219.85714285714283" x2="361.859375" y2="227.85714285714283" stroke="#2B6CB0" stroke-width="1.8"/>
+  <line x1="442.25" y1="219.85714285714283" x2="442.25" y2="227.85714285714283" stroke="#2B6CB0" stroke-width="1.8"/>
+  <circle cx="387.453125" cy="223.85714285714283" r="4.5" fill="#2B6CB0" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="227.85714285714283" font-size="10.5" font-weight="600" fill="#2B6CB0">2.97 mo</text>
+  <rect x="290" y="240.28571428571428" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="260.71428571428567" text-anchor="end" font-size="10.6" fill="#1A202C">M9 IPW Disclosure-Adjusted (N=98)</text>
+  <line x1="339.546875" y1="256.71428571428567" x2="585.3125" y2="256.71428571428567" stroke="#2B6CB0" stroke-width="2.2"/>
+  <line x1="339.546875" y1="252.71428571428567" x2="339.546875" y2="260.71428571428567" stroke="#2B6CB0" stroke-width="1.8"/>
+  <line x1="585.3125" y1="252.71428571428567" x2="585.3125" y2="260.71428571428567" stroke="#2B6CB0" stroke-width="1.8"/>
+  <circle cx="374.65625" cy="256.71428571428567" r="4.5" fill="#2B6CB0" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="260.71428571428567" font-size="10.5" font-weight="600" fill="#2B6CB0">2.58 mo</text>
+  <text x="280" y="293.57142857142856" text-anchor="end" font-size="10.6" fill="#1A202C">MNAR Imputed Closed Frontier (10²⁵·⁵ prior)</text>
+  <line x1="337.90625" y1="289.57142857142856" x2="438.640625" y2="289.57142857142856" stroke="#6B46C1" stroke-width="2.2"/>
+  <line x1="337.90625" y1="285.57142857142856" x2="337.90625" y2="293.57142857142856" stroke="#6B46C1" stroke-width="1.8"/>
+  <line x1="438.640625" y1="285.57142857142856" x2="438.640625" y2="293.57142857142856" stroke="#6B46C1" stroke-width="1.8"/>
+  <circle cx="362.515625" cy="289.57142857142856" r="4.5" fill="#6B46C1" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="293.57142857142856" font-size="10.5" font-weight="600" fill="#6B46C1">2.21 mo</text>
+  <rect x="290" y="306" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="326.42857142857144" text-anchor="end" font-size="10.6" fill="#1A202C">EIV De-attenuated (σ_C = 0.35 dex / 2.2×)</text>
+  <circle cx="405.171875" cy="322.42857142857144" r="4.5" fill="#6B46C1" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="326.42857142857144" font-size="10.5" font-weight="600" fill="#6B46C1">3.51 mo</text>
+  <text x="280" y="359.2857142857143" text-anchor="end" font-size="10.6" fill="#1A202C">MATH Level 5 (2023–2025, N=38)</text>
+  <line x1="309.03125" y1="355.2857142857143" x2="388.4375" y2="355.2857142857143" stroke="#C53030" stroke-width="2.2"/>
+  <line x1="309.03125" y1="351.2857142857143" x2="309.03125" y2="359.2857142857143" stroke="#C53030" stroke-width="1.8"/>
+  <line x1="388.4375" y1="351.2857142857143" x2="388.4375" y2="359.2857142857143" stroke="#C53030" stroke-width="1.8"/>
+  <circle cx="322.15625" cy="355.2857142857143" r="4.5" fill="#C53030" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="359.2857142857143" font-size="10.5" font-weight="600" fill="#C53030">0.98 mo</text>
+  <rect x="290" y="371.71428571428567" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="392.1428571428571" text-anchor="end" font-size="10.6" fill="#1A202C">GPQA Diamond (2023–2026, N=77)</text>
+  <line x1="330.6875" y1="388.1428571428571" x2="423.875" y2="388.1428571428571" stroke="#C53030" stroke-width="2.2"/>
+  <line x1="330.6875" y1="384.1428571428571" x2="330.6875" y2="392.1428571428571" stroke="#C53030" stroke-width="1.8"/>
+  <line x1="423.875" y1="384.1428571428571" x2="423.875" y2="392.1428571428571" stroke="#C53030" stroke-width="1.8"/>
+  <circle cx="352.34375" cy="388.1428571428571" r="4.5" fill="#C53030" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="392.1428571428571" font-size="10.5" font-weight="600" fill="#C53030">1.90 mo</text>
+  <text x="280" y="424.99999999999994" text-anchor="end" font-size="10.6" fill="#1A202C">BBH (2023–2024, N=33)</text>
+  <line x1="338.234375" y1="420.99999999999994" x2="815" y2="420.99999999999994" stroke="#D97706" stroke-width="2.2"/>
+  <line x1="338.234375" y1="416.99999999999994" x2="338.234375" y2="424.99999999999994" stroke="#D97706" stroke-width="1.8"/>
+  <polygon points="815,420.99999999999994 809,416.99999999999994 809,424.99999999999994" fill="#D97706"/>
+  <circle cx="415.015625" cy="420.99999999999994" r="4.5" fill="#D97706" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="424.99999999999994" font-size="10.5" font-weight="600" fill="#D97706">3.81 mo</text>
+  <rect x="290" y="437.4285714285714" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="457.85714285714283" text-anchor="end" font-size="10.6" fill="#1A202C">GSM8K (2019–2024, N=60)</text>
+  <line x1="416.984375" y1="453.85714285714283" x2="757.578125" y2="453.85714285714283" stroke="#0D9488" stroke-width="2.2"/>
+  <line x1="416.984375" y1="449.85714285714283" x2="416.984375" y2="457.85714285714283" stroke="#0D9488" stroke-width="1.8"/>
+  <line x1="757.578125" y1="449.85714285714283" x2="757.578125" y2="457.85714285714283" stroke="#0D9488" stroke-width="1.8"/>
+  <circle cx="489.828125" cy="453.85714285714283" r="4.5" fill="#0D9488" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="457.85714285714283" font-size="10.5" font-weight="600" fill="#0D9488">6.09 mo</text>
+  <text x="280" y="490.71428571428567" text-anchor="end" font-size="10.6" fill="#1A202C">MMLU (2021–2024, N=80)</text>
+  <line x1="429.78125" y1="486.71428571428567" x2="815" y2="486.71428571428567" stroke="#0D9488" stroke-width="2.2"/>
+  <line x1="429.78125" y1="482.71428571428567" x2="429.78125" y2="490.71428571428567" stroke="#0D9488" stroke-width="1.8"/>
+  <polygon points="815,486.71428571428567 809,482.71428571428567 809,490.71428571428567" fill="#0D9488"/>
+  <circle cx="536.75" cy="486.71428571428567" r="4.5" fill="#0D9488" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="490.71428571428567" font-size="10.5" font-weight="600" fill="#0D9488">7.52 mo</text>
+  <rect x="290" y="503.1428571428571" width="525" height="32.857142857142854" fill="#FFFFFF" opacity="0.45"/>
+  <text x="280" y="523.5714285714286" text-anchor="end" font-size="10.6" fill="#1A202C">ARC-Challenge (2019–2024, N=54)</text>
+  <line x1="434.703125" y1="519.5714285714286" x2="815" y2="519.5714285714286" stroke="#0D9488" stroke-width="2.2"/>
+  <line x1="434.703125" y1="515.5714285714286" x2="434.703125" y2="523.5714285714286" stroke="#0D9488" stroke-width="1.8"/>
+  <polygon points="815,519.5714285714286 809,515.5714285714286 809,523.5714285714286" fill="#0D9488"/>
+  <circle cx="663.078125" cy="519.5714285714286" r="4.5" fill="#0D9488" stroke="#FFF" stroke-width="1.2"/>
+  <text x="825" y="523.5714285714286" font-size="10.5" font-weight="600" fill="#0D9488">11.37 mo</text>
+  <text x="552.5" y="578" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">Iso-Capability Pre-Training Compute Halving Time (Months; LOOO Jackknife Range: [2.49, 3.03] mo)</text>
+  <text x="28" y="595" font-size="9.5" fill="#4A5568">Note: HellaSwag (51.6 mo) &amp; Winogrande (no time reduction) lie beyond axis range, highlighting sharp pre-2024 NLI vs. post-2023 reasoning divergence.</text>
+</svg>
+<figcaption><b>Figure 1.</b> Estimated Compute Halving Times by Model Specification and Benchmark. Months, with 95% confidence intervals; shorter bars mean the compute associated with a fixed capability falls faster.</figcaption>
+</figure>
+<p>Nor does a short compute halving time imply a smooth decline in regulatory coverage. Among observed models scoring at least 125 ECI, coverage by the 10<sup>25</sup> threshold falls from 100% in the first half of 2024 to 20% in 2025, before rising to 35% in 2026. Larger frontier training runs can move models back above the threshold even as efficiency improves. Compute halving time and threshold coverage are related, but distinct, quantities.</p>
+<h3>5.2 Compute becomes a weaker ranking signal</h3>
+<p>Among models within 25 ECI points of each year's frontier, the Spearman correlation between training compute and capability falls from 0.94 in 2023 to 0.57 in 2024, 0.46 in 2025 and 0.38 in 2026. The regression interaction between compute and time remains negative in this restricted sample, at approximately −1.8 ECI points per order of magnitude of compute per year, with a reported p-value of 0.005.</p>
+<p>Restricting the comparison reduces the estimated interaction by roughly half. Changes in which models are evaluated therefore explain a substantial part of the unrestricted result, but do not account for the entire pattern. The remaining association is consistent with a weakening compute–capability relationship. It does not isolate the causal contribution of individual techniques such as distillation or reasoning post-training.</p>
+<p>For regulation, the implication is that recalibration has limits. Moving a threshold helps when the main problem is a shift in the compute needed for a given capability. It helps less when models with similar compute differ widely in capability.</p>
+<h3>5.3 Public compute information becomes less available</h3>
+<p>Across the ECI sample, the share of models with a public compute estimate falls from 65.9% in 2023 to 18.1% in 2026 (Table 2). Among closed-weight models, it falls from 29.4%, or 5 of 17 models, to 1.7%, or 1 of 60. Here, availability includes both developer-reported figures and third-party estimates. It should not be described solely as voluntary developer disclosure.</p>
+<table>
+<caption>Table 2. Availability of Public Compute Estimates by Year and Weight Access</caption>
+<tr><th>Year</th><th class="n">Models</th><th class="n">Any public estimate</th><th class="n">Open-weight</th><th class="n">Closed-weight</th></tr>
+<tr><td>2023</td><td class="n">44</td><td class="n">65.9%</td><td class="n">88.9% (24/27)</td><td class="n">29.4% (5/17)</td></tr>
+<tr><td>2024</td><td class="n">59</td><td class="n">50.8%</td><td class="n">89.7% (26/29)</td><td class="n">13.3% (4/30)</td></tr>
+<tr><td>2025</td><td class="n">67</td><td class="n">44.8%</td><td class="n">100% (24/24)</td><td class="n">14.0% (6/43)</td></tr>
+<tr><td>2026</td><td class="n">94</td><td class="n">18.1%</td><td class="n">47.1% (16/34)</td><td class="n"><b>1.7% (1/60)</b></td></tr>
+</table>
+<p class="note">Availability means Epoch AI holds a training-compute estimate, whether developer-reported or third-party. Undisclosed models average 1.6–8.2 ECI points higher than disclosed ones in every year, and a logit of disclosure on observables has an AUC of 0.91, so missingness is far from random.</p>
+<p>Missing information is not evenly distributed. Models without compute estimates tend to score more highly on ECI, and the observed compute sample contains a large share of open-weight models. Conclusions drawn from that sample therefore need explicit qualifications.</p>
+<p>Under the missing-data assumptions examined in the study, coverage of models scoring at least 130 ECI in 2024–2026 ranges from roughly 9% to 70%. The upper end assumes that every undisclosed closed-weight model exceeds the threshold. Assuming half do gives coverage of about 40%. These are conditional bounds for the studied population, not estimates of actual legal compliance or of coverage under all the AI Act's designation mechanisms.</p>
+<h3>5.4 Some autonomy capabilities appear below the threshold within months</h3>
+<p>The first observed model below 10<sup>25</sup> FLOPs to reach a 15-minute METR task horizon appears approximately 3.4 months after the first model in the dataset reaches that level (Table 3). For the 30-minute horizon, the corresponding lag is 5.3 months. Three models with documented sub-threshold compute reach the latter level: DeepSeek-R1-0528, gpt-oss-120b and Kimi K2 Thinking.</p>
+<table>
+<caption>Table 3. Observed Capability Milestones and Diffusion Below the Compute Threshold</caption>
+<tr><th>Level reached</th><th class="n">Models</th><th class="n">With public compute</th><th class="n">Of which &lt;10<sup>25</sup></th><th>First model</th><th>First sub-10<sup>25</sup> model</th><th class="n">Lag</th></tr>
+<tr><td>METR horizon ≥ 15 min</td><td class="n">28</td><td class="n">9 (32%)</td><td class="n">6</td><td>o1-preview (Sep 2024)</td><td>DeepSeek-V3 (Dec 2024)</td><td class="n">3.4 mo</td></tr>
+<tr><td>METR horizon ≥ 30 min</td><td class="n">23</td><td class="n">6 (26%)</td><td class="n">3</td><td>o1 (Dec 2024)</td><td>DeepSeek-R1-0528 (May 2025)</td><td class="n">5.3 mo</td></tr>
+<tr><td>METR horizon ≥ 60 min</td><td class="n">18</td><td class="n">3 (17%)</td><td class="n">0</td><td>Claude 3.7 Sonnet (Feb 2025)</td><td>none observed</td><td class="n">—</td></tr>
+<tr><td>METR horizon ≥ 120 min</td><td class="n">11</td><td class="n">1 (9%)</td><td class="n">0</td><td>GPT-5 (Aug 2025)</td><td>none observed</td><td class="n">—</td></tr>
+<tr><td>Cybench unguided ≥ 20%</td><td class="n">11</td><td class="n">2 (18%)</td><td class="n">0</td><td>o3-mini (Jan 2025)</td><td>none observed</td><td class="n">—</td></tr>
+<tr><td>Cybench unguided ≥ 40%</td><td class="n">5</td><td class="n">1 (20%)</td><td class="n">0</td><td>Grok 4 (Jul 2025)</td><td>none observed</td><td class="n">—</td></tr>
+</table>
+<p class="note">Models are collapsed across reasoning-budget and scaffold variants, keeping each model's best score. Sub-10<sup>25</sup> models reaching ≥ 30 min: DeepSeek-R1-0528 (10<sup>24.5</sup>), gpt-oss-120b (10<sup>24.7</sup>), Kimi K2 Thinking (10<sup>24.6</sup>). Source: <code>outputs/policy_extensions_results.json</code>.</p>
+<p>The pattern is not uniform. No model with documented sub-threshold compute reaches the selected 60- or 120-minute horizons in this analysis. The same is true of the selected Cybench thresholds. However, compute information is missing for most models meeting these evaluation levels, so the absence of a documented case is weak evidence of absence.</p>
+<p>These results suggest that a threshold can identify some large initial training runs while missing later models with similar measured capabilities. The observed lags describe releases in this dataset. They do not establish a general diffusion rate or prove that a particular capability was transferred through distillation.</p>
+<h3>5.5 Screening rules make different errors</h3>
+<p>Against the fixed ECI 140 target, the static 10<sup>25</sup> threshold achieves approximately 36% recall, a 22% false-positive rate and an MCC of 0.16 (Table 4). Against the moving-frontier target, recall is approximately 39%, with a 15% false-positive rate and an MCC of 0.26. The standalone threshold therefore misses many target models in the later sample.</p>
+<table>
+<caption>Table 4. Historical Performance of Alternative Screening Rules, July 2024 – October 2026 (N = 56)</caption>
+<tr><th>Rule</th><th class="n">Fixed floor ECI ≥ 140<br>Recall / FPR / MCC</th><th class="n">Moving frontier<br>Recall / FPR / MCC</th><th class="n">Admin. burden (index)</th></tr>
+<tr><td>Static 10<sup>25</sup> FLOPs (AI Act)</td><td class="n">36% / 22% / 0.16</td><td class="n">39% / 15% / 0.26</td><td class="n">0.63</td></tr>
+<tr><td>Periodic review, 12-month</td><td class="n">43% / 13% / 0.34</td><td class="n">99% / 92% / 0.18</td><td class="n">0.92–1.39</td></tr>
+<tr><td>Automatic indexing (past trend)</td><td class="n">97% / 32% / 0.68</td><td class="n">100% / 96% / 0.16</td><td class="n">1.33–1.59</td></tr>
+<tr><td>Pure capability evaluation (ex post)</td><td class="n">91% / 9% / 0.82</td><td class="n">82% / 18% / 0.64</td><td class="n">3.50</td></tr>
+<tr><td>Hybrid, no independent monitoring</td><td class="n">54% / 4% / 0.54</td><td class="n">92% / 33% / 0.62</td><td class="n">1.15–1.68</td></tr>
+<tr><td>Hybrid, detection probability 0.5</td><td class="n">68% / 5% / 0.65</td><td class="n">92% / 34% / 0.62</td><td class="n">1.36–1.98</td></tr>
+<tr><td>Hybrid, detection probability 0.85</td><td class="n">78% / 5% / 0.73</td><td class="n">93% / 33% / 0.63</td><td class="n">1.56–2.28</td></tr>
+</table>
+<p class="note">FPR = false-positive rate; MCC = Matthews correlation coefficient (0 = no better than chance, 1 = perfect). Means of 400 Monte Carlo draws with compute noise 0.25 dex and evaluator noise 3 ECI. The burden index is ordinal (static rule = 1 per model screened) and not monetised.</p>
+<p>Automatic indexing identifies more models above the fixed capability floor: recall rises to about 97%, but the false-positive rate reaches 32%. Against the moving frontier, indexing flags nearly every target model while also flagging approximately 96% of non-target models. A rule that works reasonably well for a fixed floor may perform poorly when the target itself moves.</p>
+<p>Hybrid screening changes this balance. Without independent monitoring, fixed-floor recall is approximately 54% and the false-positive rate is 4%. At a detection probability of 0.50, recall rises to 68%; at 0.85, it reaches 78%. False-positive rates remain near 5% in these latter cases. Capability assessment reduces unnecessary inclusion, while monitoring determines how many capable models below the initial compute screen are found.</p>
+<p>Pure capability evaluation achieves approximately 91% recall and a 9% false-positive rate on the fixed target under the baseline evaluation assumptions. It also has the highest assumed administrative burden. The burden measure is an ordinal index, so it cannot establish monetary savings from choosing another approach.</p>
+<p>Compute thresholds did not perform equally poorly in every period. A static threshold calibrated on earlier MMLU data achieves approximately 84% recall in the relevant historical test. This supports a narrower conclusion: the usefulness of a threshold depends on the capability target, period and model population.</p>
+<h3>5.6 Evaluation quality determines the benefit of capability screening</h3>
+<p>The baseline comparison assumes evaluations that closely track the target. Increasing evaluator noise substantially weakens capability-based rules (Figure 2). At an implied evaluator–target correlation near 0.8, pure capability evaluation and the high-monitoring hybrid achieve an MCC of about 0.53 on the fixed target, below the indexed compute rule's value of about 0.68.</p>
+<figure>
+<svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Line chart of MCC against evaluator noise for five rules on the fixed ECI 140 target" style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:11px">
+  <rect x="0" y="0" width="520" height="300" fill="#fff"/>
+  <g stroke="#e3e3e3">
+    <line x1="60" y1="20" x2="430" y2="20"/><line x1="60" y1="75" x2="430" y2="75"/><line x1="60" y1="130" x2="430" y2="130"/><line x1="60" y1="185" x2="430" y2="185"/><line x1="60" y1="240" x2="430" y2="240" stroke="#888"/>
+  </g>
+  <g fill="#555" text-anchor="end">
+    <text x="54" y="24">1.00</text><text x="54" y="79">0.75</text><text x="54" y="134">0.50</text><text x="54" y="189">0.25</text><text x="54" y="244">0.00</text>
+  </g>
+  <g fill="#555" text-anchor="middle">
+    <text x="60" y="256">3</text><text x="150" y="256">6</text><text x="270" y="256">10</text><text x="420" y="256">15</text>
+    <text x="60" y="269" fill="#888">(r=0.97)</text><text x="150" y="269" fill="#888">(0.90)</text><text x="270" y="269" fill="#888">(0.79)</text><text x="420" y="269" fill="#888">(0.66)</text>
+    <text x="240" y="290">Evaluator noise, ECI points (implied evaluator–target correlation)</text>
+  </g>
+  <text x="14" y="130" fill="#555" transform="rotate(-90 14 130)" text-anchor="middle">MCC (fixed floor ECI ≥ 140)</text>
+  <g fill="none" stroke-width="2.2">
+    <polyline points="60,59.4 150,90.4 270,122.7 420,150.7" stroke="#1f3a5f"/>
+    <polyline points="60,79.2 150,97.9 270,122.5 420,146.9" stroke="#2a9d8f"/>
+    <polyline points="60,120.8 150,126.7 270,137.3 420,148.7" stroke="#7fb8b0" stroke-dasharray="5 3"/>
+    <polyline points="60,89.5 420,89.5" stroke="#c77d1a" stroke-dasharray="2 3"/>
+    <polyline points="60,205.5 420,205.5" stroke="#b23a48"/>
+  </g>
+  <g font-size="10.5">
+    <text x="432" y="152" fill="#1f3a5f">Capability only</text>
+    <text x="432" y="140" fill="#2a9d8f">Hybrid, p = 0.85</text>
+    <text x="432" y="164" fill="#5e958e">Hybrid, p = 0</text>
+    <text x="432" y="93" fill="#c77d1a">Indexed compute</text>
+    <text x="432" y="209" fill="#b23a48">Static 10^25</text>
+  </g>
+</svg>
+<figcaption><b>Figure 2.</b> Screening Performance under Different Levels of Evaluator Noise (fixed ECI 140 target). Compute-only rules do not use the simulated evaluation and are therefore unaffected. Source: <code>outputs/regulatory_backtest_results.json</code>.</figcaption>
+</figure>
+<p>At the highest noise level, corresponding to a correlation near 0.66, hybrid performance on the moving-frontier target falls slightly below the static threshold: approximately 0.22 compared with 0.26. Compute-only rules are unaffected by evaluator noise in this experiment because they do not use the simulated evaluation.</p>
+<p>The stress test qualifies the case for hybrid regulation. Adding an evaluation stage helps only if it supplies sufficiently useful information. However, the value of 0.8 is a result of this simulation, target and metric. It is not a validated minimum standard for regulatory tests or evidence that expert assessments of systemic risk can be measured on the same scale.</p>
+<h3>5.7 The bunching test finds no clear evidence of avoidance</h3>
+<p>After the EU AI Act's political agreement in December 2023, the database contains 27 models in the selected band immediately below 10<sup>25</sup> FLOPs and six immediately above it. The resulting ratio of 4.5 to 1 is smaller than the ratio of 5.9 to 1 in neighbouring bands. The local concentration is therefore not unusually high relative to the surrounding distribution.</p>
+<p>This test does not establish that developers ignore regulatory thresholds. The comparison before the agreement is sparse, and most recent compute figures are third-party estimates. Those estimates may not reveal changes in firms' own accounting practices. The finding is limited to an absence of detectable bunching in this dataset and test.</p>
+<h3>5.8 Scenario results favour hybrids under strong evaluation assumptions</h3>
+<p>Across the five future scenarios, the static threshold has maximum regret of 1.747 for the fixed-floor objective and 0.295 for the moving-frontier objective (Table 5). For a hybrid without independent monitoring, the corresponding values are 0.054 and 0.065. With a detection probability of 0.85, they fall to 0.012 and 0.013.</p>
+<table>
+<caption>Table 5. Maximum Regret across Five Future Scenarios (lower is better)</caption>
+<tr><th>Rule</th><th class="n">Fixed hazard floor</th><th class="n">Moving top-25% frontier</th><th>Characteristic failure</th></tr>
+<tr><td>Static 10<sup>25</sup> FLOPs</td><td class="n">1.747</td><td class="n">0.295</td><td>Severe under-inclusion when efficiency accelerates</td></tr>
+<tr><td>Periodic review (24-month)</td><td class="n">0.225</td><td class="n">0.188</td><td>Lags abrupt paradigm shifts</td></tr>
+<tr><td>Automatic indexing (0.45 dex/yr)</td><td class="n">0.431</td><td class="n">0.534</td><td>Over-includes if progress slows; worst on moving frontier</td></tr>
+<tr><td>Pure capability evaluation</td><td class="n">0.016</td><td class="n">0.018</td><td>No ex-ante visibility; highest burden</td></tr>
+<tr><td>Hybrid, no independent monitoring</td><td class="n">0.054</td><td class="n">0.065</td><td>Under-inclusion if the compute screen lags</td></tr>
+<tr><td>Hybrid, detection probability 0.85</td><td class="n">0.012</td><td class="n">0.013</td><td>Requires monitoring capacity</td></tr>
+</table>
+<p class="note">Monte Carlo projections (400 worlds per scenario), loss weighting false negatives 3:1. These are conditional simulations, not forecasts; evaluator validity is held at the high level used in Table 4.</p>
+<p>Automatic indexing is vulnerable when efficiency gains slow or the objective is to track a moving frontier. Continuing to lower the threshold under those conditions can bring many models into scope without improving identification of the intended target.</p>
+<p>These comparisons favour hybrid designs within the scenarios studied, but rely on strong evaluation assumptions and the chosen error weights. They are conditional simulations, not forecasts of regulatory performance through 2031.</p>
+
+<h2>6. Discussion</h2>
+<p>The results reveal a trade-off between predictability and classification accuracy. A fixed threshold is comparatively easy to communicate and plan around. More discretionary assessment can respond to differences between models, but may create uncertainty about obligations. Scheduled reviews, published criteria and advance notice can make a more adaptable framework easier to anticipate (Kaplow, 1992; McCray et al., 2010).</p>
+<p>Institutional capacity is central to that trade-off. Capability assessment requires trained staff, access to models and evaluations that remain useful as systems change. A regulator cannot obtain the simulated benefits of a hybrid simply by adding an evaluation requirement to legislation. It must be able to perform and validate that evaluation (Shevlane et al., 2023).</p>
+<p>Discretion also creates opportunities for lobbying and inconsistent treatment. Keeping a clear initial trigger can help ensure that large training runs receive scrutiny. Publishing assessment methods and reasons for decisions can make the subsequent process more accountable, although neither measure removes information imbalances between regulators and developers (Stigler, 1971; Black, 2008).</p>
+<p>Capability diffusion raises a further problem. A training threshold focuses attention on model development, while capabilities may later become available through smaller systems or different deployment arrangements. The autonomy results illustrate this possibility, but do not justify treating every open-weight model as hazardous. Any response should reflect demonstrated capabilities, access conditions and plausible deployment risks.</p>
+<p>International coordination could improve the comparability of compute estimates and reduce duplicated evaluation work. Agreement on accounting methods and testing procedures may be useful even where jurisdictions retain different thresholds and legal objectives.</p>
+
+<h2>7. Policy Recommendations</h2>
+<h3>7.1 Retain compute as an initial screening tool</h3>
+<p>Compute remains useful for identifying major training runs before deployment. It should initiate notification and assessment, with capability evidence and the applicable legal criteria informing subsequent obligations. Existing rebuttal and designation mechanisms offer ways to address both over-inclusion and missed models.</p>
+<h3>7.2 Review thresholds on a published schedule</h3>
+<p>A regular review should examine the threshold's recent performance, the availability of compute information and changes in development practices. A 12–18 month review cycle, accompanied where practicable by advance notice, is a proposed institutional choice rather than an interval uniquely established by the analysis. Reviews should reconsider the definition of counted compute as well as the cutoff.</p>
+<h3>7.3 Invest in evaluation capacity and validation</h3>
+<p>Regulators need access to models, independent technical expertise and evaluations tied to the capabilities relevant to their legal responsibilities. Evaluations should be checked against independent evidence wherever possible. The sensitivity results make clear why this matters, but do not provide a universal numerical reliability requirement.</p>
+<h3>7.4 Improve reporting and auditability</h3>
+<p>Confidential reporting can provide information that public datasets lack. Reports should document estimation methods and the scope of compute being counted, with an appropriate route for audit. Publishing aggregate statistics could support external scrutiny while protecting commercially sensitive information.</p>
+<h3>7.5 Monitor capable models below the threshold</h3>
+<p>An initial compute screen will miss some models that meet the selected capability targets. A proportionate monitoring programme should therefore examine notable releases below the cutoff. Published selection criteria would help make that process understandable and avoid treating developer size or weight availability as a substitute for evidence of capability.</p>
+<p>Table 6 summarises who would carry out each recommendation and the main implementation risks.</p>
+<table>
+<caption>Table 6. Policy Recommendations and Implementation Responsibilities</caption>
+<tr><th>Recommendation</th><th>Lead actor</th><th>Instrument</th><th>Main risk</th><th>Mitigation</th></tr>
+<tr><td>7.1 Compute as initial screen</td><td>European Commission (AI Office)</td><td>Practice under Art. 52(2); guidelines</td><td>Rebuttal becomes a loophole</td><td>Published decision criteria; scientific-panel input</td></tr>
+<tr><td>7.2 Published review schedule</td><td>Commission; Cal. Dept. of Technology</td><td>Delegated act; statutory review</td><td>Regulatory uncertainty</td><td>Fixed calendar; advance notice; published backtests</td></tr>
+<tr><td>7.3 Evaluation capacity</td><td>AI Office; AI safety institutes</td><td>Budget; Arts. 91–92 powers</td><td>Talent scarcity; evaluation gaming</td><td>International evaluation sharing; held-out test sets</td></tr>
+<tr><td>7.4 Reporting and audit</td><td>AI Office</td><td>Art. 52(1) notifications; Code of Practice</td><td>Commercial confidentiality</td><td>Aggregate publication only; audited methods</td></tr>
+<tr><td>7.5 Monitoring below threshold</td><td>AI Office; scientific panel</td><td>Annex XIII designation; Art. 90 alerts</td><td>Over-reach into small developers</td><td>Capability-based, not size-based, criteria; proportionate duties</td></tr>
+</table>
+
+<h2>8. Limitations</h2>
+<p>The main limitation is the gap between benchmark capability and systemic risk. ECI measures broad performance, while the autonomy and cybersecurity evaluations cover narrower tasks. None establishes the likelihood or severity of real-world harm by itself.</p>
+<p>The compute sample is also selected. Most closed-weight models lack public estimates, and open-weight models are overrepresented among those with available data. Sensitivity analysis helps expose the implications of missingness, but cannot recover unobserved development histories.</p>
+<p>The historical test set contains only 56 models. Some hazard-relevant comparisons rely on very few models with known compute. Results from these subsets should be interpreted cautiously, especially when comparing individual years or evaluation thresholds.</p>
+<p>The observational regressions cannot cleanly separate the effects of architecture, data, post-training, inference compute and distillation. Estimated time trends should therefore not be interpreted as causal estimates of algorithmic efficiency alone.</p>
+<p>Capability-based rules are evaluated against targets derived from the same underlying measurement system. The evaluator-noise experiment explores disagreement but does not replace a test against independent assessments. Moreover, backtests hold observed developer behaviour fixed; a real regulatory regime may change that behaviour.</p>
+<p>Finally, administrative costs are not monetised, and the scenarios depend on selected assumptions and error weights. The study compares screening performance under those assumptions. It does not provide a complete cost–benefit analysis of the regulatory systems discussed.</p>
+
+<h2>9. Conclusion</h2>
+<p>Training compute remains a useful source of regulatory information, but its relationship with capability changes over time. In the observed data, comparable performance becomes associated with less pre-training compute, compute rankings align less closely with capability rankings, and public compute estimates become scarce for closed-weight models. Some measured autonomy capabilities also appear in documented sub-threshold models within months of their first observed appearance.</p>
+<p>Updating the numerical cutoff addresses only part of this problem. Hybrid screening can improve classification by combining compute information with capability assessment and independent monitoring. Its advantage, however, depends on the quality of those assessments and on the resources available to conduct them.</p>
+<p>The practical implication is to retain compute within a system that can learn from new evidence. Published reviews, auditable reporting and validated evaluations offer a more defensible basis for adaptation than assuming that one training-compute threshold will remain informative indefinitely.</p>
+
+<h2>Appendix A. Reproducibility</h2>
+<p>The repository contains the downloaded data, provenance records, analysis code and saved results. The analysis pipeline can be run with <code>node src/run_all.mjs</code>. Detailed specifications and robustness results are in the <code>outputs/</code> folder and in an earlier technical draft (<code>archive/v2-drafts/working_paper.md</code>); Table A1 summarises the main robustness checks.</p>
+<p>An earlier draft underwent an internal adversarial review that informed revisions to sample construction, weighting, backtests and monitoring assumptions. This was a self-conducted review, not external peer review (<code>archive/v2-drafts/review/</code>).</p>
+<table>
+<caption>Table A1. Robustness Checks for Estimated Compute Halving Times (months)</caption>
+<tr><th>Specification</th><th class="n">N</th><th class="n">Halving time</th><th class="n">95% CI</th></tr>
+<tr><td>Clean GPAI, OLS, developer-clustered</td><td class="n">98</td><td class="n">2.60</td><td class="n">1.90–4.11</td></tr>
+<tr><td>Cluster + ECI-posterior bootstrap (B = 1,000)</td><td class="n">98</td><td class="n">2.66</td><td class="n">1.73–4.31</td></tr>
+<tr><td>Leave-one-developer-out (range)</td><td class="n">82–91</td><td class="n">2.49–3.03</td><td class="n">—</td></tr>
+<tr><td>With MoE, reasoning and open-weight controls</td><td class="n">98</td><td class="n">4.23</td><td class="n">2.99–7.26</td></tr>
+<tr><td>Errors-in-variables, σ<sub>u</sub> = 0.35–0.45 dex</td><td class="n">98</td><td class="n">3.51–4.56</td><td class="n">—</td></tr>
+<tr><td>Imputed closed-model compute 10<sup>25</sup>–10<sup>26.5</sup></td><td class="n">189</td><td class="n">≤ 2.78</td><td class="n">—</td></tr>
+<tr><td>Benchmark: MMLU (2021–24) / GSM8K / GPQA Diamond</td><td class="n">80 / 60 / 77</td><td class="n">7.5 / 6.1 / 1.9</td><td class="n">—</td></tr>
+</table>
+
+<h2 class="pb">References</h2>
+<div class="refs">
+<p>Black, J. (2008). Forms and paradoxes of principles-based regulation. <i>Capital Markets Law Journal</i>, 3(4), 425–457.</p>
+<p>California Legislature. (2025). <i>Senate Bill 53: Transparency in Frontier Artificial Intelligence Act</i>.</p>
+<p>Epoch AI. (2026a). <i>Data on AI Models</i>. https://epoch.ai/data</p>
+<p>Epoch AI. (2026b). <i>AI Benchmarking Hub and Epoch Capabilities Index</i>. https://epoch.ai/benchmarks</p>
+<p>European Parliament and Council. (2024). Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). <i>Official Journal of the European Union</i>, L 2024/1689.</p>
+<p>Heim, L., and Koessler, L. (2024). Training compute thresholds: Features and functions in AI regulation. arXiv:2405.10799.</p>
+<p>Ho, A., Besiroglu, T., Erdil, E., Owen, D., Rahman, R., Guo, Z. C., Atkinson, D., Thompson, N., and Sevilla, J. (2024). Algorithmic progress in language models. arXiv:2403.05812.</p>
+<p>Ho, A., et al. (2025). A Rosetta Stone for AI benchmarks. arXiv:2512.00193.</p>
+<p>Hooker, S. (2024). On the limitations of compute thresholds as a governance strategy. arXiv:2407.05694.</p>
+<p>Kaplow, L. (1992). Rules versus standards: An economic analysis. <i>Duke Law Journal</i>, 42(3), 557–629.</p>
+<p>Kleven, H. J. (2016). Bunching. <i>Annual Review of Economics</i>, 8, 435–464.</p>
+<p>Kwa, T., West, B., et al. (2025). Measuring AI ability to complete long tasks. arXiv:2503.14499.</p>
+<p>Lempert, R. J., Popper, S. W., and Bankes, S. C. (2003). <i>Shaping the Next One Hundred Years: New Methods for Quantitative, Long-Term Policy Analysis</i>. RAND Corporation.</p>
+<p>Lucas, R. E. (1976). Econometric policy evaluation: A critique. <i>Carnegie-Rochester Conference Series on Public Policy</i>, 1, 19–46.</p>
+<p>Manski, C. F. (2003). <i>Partial Identification of Probability Distributions</i>. Springer.</p>
+<p>McCray, L. E., Oye, K. A., and Petersen, A. C. (2010). Planned adaptation in risk regulation: An initial survey of US environmental, health, and safety regulation. <i>Technological Forecasting and Social Change</i>, 77(6), 951–959.</p>
+<p>Saez, E. (2010). Do taxpayers bunch at kink points? <i>American Economic Journal: Economic Policy</i>, 2(3), 180–212.</p>
+<p>Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., Hazell, J., et al. (2024). Computing power and the governance of artificial intelligence. arXiv:2402.08797.</p>
+<p>Savage, L. J. (1951). The theory of statistical decision. <i>Journal of the American Statistical Association</i>, 46(253), 55–67.</p>
+<p>Shevlane, T., Farquhar, S., Garfinkel, B., et al. (2023). Model evaluation for extreme risks. arXiv:2305.15324.</p>
+<p>Snell, C., Lee, J., Xu, K., and Kumar, A. (2024). Scaling LLM test-time compute optimally can be more effective than scaling model parameters. arXiv:2408.03314.</p>
+<p>Stigler, G. J. (1971). The theory of economic regulation. <i>Bell Journal of Economics and Management Science</i>, 2(1), 3–21.</p>
+<p>The White House. (2023). <i>Executive Order 14110: Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence</i>. Revoked January 2025.</p>
+</div>
+
+<h2>Statement on AI Assistance</h2>
+<p>AI tools (Claude, Anthropic) were used substantially in this project: to write and extend the analysis code, to run and interpret the analyses, to draft the manuscript, and to revise its wording and organisation.</p>
+
+</body>
+</html>
