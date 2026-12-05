@@ -1,0 +1,51 @@
+{
+  "retrieved_at_utc": "2026-12-05T03:58:15.460Z",
+  "source_organization": "Epoch AI (https://epoch.ai/data)",
+  "license": "CC-BY 4.0 (per Epoch AI documentation)",
+  "files": [
+    {
+      "name": "notable_ai_models.csv",
+      "url": "https://epoch.ai/data/notable_ai_models.csv",
+      "final_url": "https://epoch.ai/data/notable_ai_models.csv",
+      "status": 200,
+      "bytes": 2299814,
+      "sha256": "05b26d3b445d1f6037aeb138ae2aed34bef5d0dc7146a512c9eb50a55ec436fc",
+      "last_modified": null,
+      "etag": "W/\"59369569a6f6427f4a1426b696b8202a\"",
+      "downloaded": true
+    },
+    {
+      "name": "all_ai_models.csv",
+      "url": "https://epoch.ai/data/all_ai_models.csv",
+      "final_url": "https://epoch.ai/data/all_ai_models.csv",
+      "status": 200,
+      "bytes": 6969434,
+      "sha256": "7a36269e10044aafa60a6a2cf84c0be5707ed07109f90ef9cdb0a3267acbcda0",
+      "last_modified": null,
+      "etag": "W/\"c459341d1d1211759330b274d1ab97b8\"",
+      "downloaded": true
+    },
+    {
+      "name": "benchmark_data.zip",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "final_url": "https://epoch.ai/data/benchmark_data.zip",
+      "status": 200,
+      "bytes": 2360860,
+      "sha256": "a471c71659ed779a15e7cb8f3d24907582c7df51aba9a56533d2b76daa2cc161",
+      "last_modified": null,
+      "etag": "\"26fee9712cfe6d9602e90049aef5c56c\"",
+      "downloaded": true
+    },
+    {
+      "name": "ai_models.zip",
+      "url": "https://epoch.ai/data/ai_models.zip",
+      "final_url": "https://epoch.ai/data/ai_models.zip",
+      "status": 200,
+      "bytes": 3391326,
+      "sha256": "e93d1bf17ca471575c3ea020187e405307634117a4d7f79a23621db1d2a70abc",
+      "last_modified": null,
+      "etag": "\"8029b7326b0b62b68ded9f3948457846\"",
+      "downloaded": true
+    }
+  ]
+}
