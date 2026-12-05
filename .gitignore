@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local working files, not part of the published paper
+paper/naming_guide.md
+paper/research_paper_text_only.md
+paper/research_paper_text_only.txt

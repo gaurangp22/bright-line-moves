@@ -1,0 +1,22 @@
+{
+  "name": "compute-thresholds",
+  "version": "1.0.0",
+  "description": "Do compute thresholds in AI regulation still identify the most capable models? Data, analysis and paper.",
+  "type": "module",
+  "author": "Gaurang Pant",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/test_stats.mjs",
+    "fetch": "node scripts/fetch_data.mjs",
+    "harmonise": "node src/01_harmonise_data.mjs",
+    "model": "node src/02_empirical_models.mjs",
+    "backtest": "node src/03_regulatory_backtest.mjs",
+    "scenarios": "node src/04_scenario_analysis.mjs",
+    "figures": "node src/05_generate_figures.mjs",
+    "all": "node src/run_all.mjs",
+    "extensions": "node src/07_policy_extensions.mjs"
+  }
+}
