@@ -1,0 +1,1864 @@
+{
+  "version": "3.0",
+  "generated_at_utc": "2026-12-05T13:53:45.293Z",
+  "sample_summary": {
+    "eci_total_audit": 264,
+    "eci_with_compute_all": 106,
+    "eci_code_specialized_excluded": 8,
+    "eci_gpai_clean": 98,
+    "eci_gpai_moe_count": 38,
+    "eci_common_support25": 65,
+    "disclosure_propensity_auc": 0.9079
+  },
+  "eci_regressions": [
+    {
+      "label": "M1_All_Models_OLS",
+      "n": 106,
+      "k": 3,
+      "n_clusters": 25,
+      "r2": 0.8925,
+      "adj_r2": 0.8904,
+      "rmse": 8.91,
+      "aic": 770.49,
+      "bic": 778.48,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -199.7554,
+          "se_ols": 25.3604,
+          "se_hc3": 35.9084,
+          "se_cr1": 41.5769,
+          "t_stat": -4.804,
+          "p_value": 0.00006828
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 12.0771,
+          "se_ols": 1.0949,
+          "se_hc3": 1.5302,
+          "se_cr1": 1.7361,
+          "t_stat": 6.956,
+          "p_value": 3.413e-7
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 15.1478,
+          "se_ols": 1.0358,
+          "se_hc3": 1.0159,
+          "se_cr1": 1.1722,
+          "t_stat": 12.922,
+          "p_value": 2.659e-12
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.2543,
+        "dex_per_year_se": 0.2364,
+        "dex_per_year_ci95": [
+          0.7908,
+          1.7177
+        ],
+        "halving_months": 2.88,
+        "halving_months_ci95": [
+          2.1,
+          4.57
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.2543,
+        "halving_months": 2.88,
+        "halving_months_ci95": [
+          2.14,
+          4.42
+        ]
+      }
+    },
+    {
+      "label": "M1_GPAI_Clean_OLS",
+      "n": 98,
+      "k": 3,
+      "n_clusters": 23,
+      "r2": 0.9112,
+      "adj_r2": 0.9093,
+      "rmse": 7.773,
+      "aic": 686.04,
+      "bic": 693.79,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -169.4519,
+          "se_ols": 23.0137,
+          "se_hc3": 34.7964,
+          "se_cr1": 37.265,
+          "t_stat": -4.547,
+          "p_value": 0.0001585
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 10.875,
+          "se_ols": 0.99,
+          "se_hc3": 1.4777,
+          "se_cr1": 1.5609,
+          "t_stat": 6.967,
+          "p_value": 5.405e-7
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 15.1051,
+          "se_ols": 0.9133,
+          "se_hc3": 0.9733,
+          "se_cr1": 1.0599,
+          "t_stat": 14.251,
+          "p_value": 1.37e-12
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.389,
+        "dex_per_year_se": 0.2598,
+        "dex_per_year_ci95": [
+          0.8797,
+          1.8983
+        ],
+        "halving_months": 2.6,
+        "halving_months_ci95": [
+          1.9,
+          4.11
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.389,
+        "halving_months": 2.6,
+        "halving_months_ci95": [
+          1.91,
+          4.06
+        ]
+      }
+    },
+    {
+      "label": "M1b_GPAI_FamilyCluster",
+      "n": 98,
+      "k": 3,
+      "n_clusters": 37,
+      "r2": 0.9112,
+      "adj_r2": 0.9093,
+      "rmse": 7.773,
+      "aic": 686.04,
+      "bic": 693.79,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -169.4519,
+          "se_ols": 23.0137,
+          "se_hc3": 34.7964,
+          "se_cr1": 37.4303,
+          "t_stat": -4.527,
+          "p_value": 0.00006309
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 10.875,
+          "se_ols": 0.99,
+          "se_hc3": 1.4777,
+          "se_cr1": 1.5773,
+          "t_stat": 6.895,
+          "p_value": 4.514e-8
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 15.1051,
+          "se_ols": 0.9133,
+          "se_hc3": 0.9733,
+          "se_cr1": 1.0402,
+          "t_stat": 14.521,
+          "p_value": 1.266e-16
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.389,
+        "dex_per_year_se": 0.2681,
+        "dex_per_year_ci95": [
+          0.8636,
+          1.9144
+        ],
+        "halving_months": 2.6,
+        "halving_months_ci95": [
+          1.89,
+          4.18
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.389,
+        "halving_months": 2.6,
+        "halving_months_ci95": [
+          1.91,
+          4.06
+        ]
+      }
+    },
+    {
+      "label": "M1c_GPAI_EmpiricalBayes_FGLS",
+      "n": 98,
+      "k": 3,
+      "n_clusters": 23,
+      "r2": 0.9109,
+      "adj_r2": 0.909,
+      "rmse": 8.077,
+      "aic": 693.56,
+      "bic": 701.31,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -126.1597,
+          "se_ols": 20.7028,
+          "se_hc3": 31.2427,
+          "se_cr1": 31.9682,
+          "t_stat": -3.946,
+          "p_value": 0.0006873
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 9.1499,
+          "se_ols": 0.8791,
+          "se_hc3": 1.3312,
+          "se_cr1": 1.3379,
+          "t_stat": 6.839,
+          "p_value": 7.187e-7
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 14.9301,
+          "se_ols": 0.7669,
+          "se_hc3": 0.8758,
+          "se_cr1": 0.9083,
+          "t_stat": 16.438,
+          "p_value": 7.682e-14
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.6317,
+        "dex_per_year_se": 0.2993,
+        "dex_per_year_ci95": [
+          1.045,
+          2.2184
+        ],
+        "halving_months": 2.21,
+        "halving_months_ci95": [
+          1.63,
+          3.46
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.6317,
+        "halving_months": 2.21,
+        "halving_months_ci95": [
+          1.61,
+          3.53
+        ]
+      }
+    },
+    {
+      "label": "M1d_GPAI_Huber_Robust",
+      "n": 98,
+      "k": 3,
+      "n_clusters": 23,
+      "r2": 0.9306,
+      "adj_r2": 0.9292,
+      "rmse": 7.883,
+      "aic": 688.8,
+      "bic": 696.56,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -146.4511,
+          "se_ols": 20.2314,
+          "se_hc3": 24.9834,
+          "se_cr1": 25.3205,
+          "t_stat": -5.784,
+          "p_value": 0.000008086
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 9.9693,
+          "se_ols": 0.8683,
+          "se_hc3": 1.0669,
+          "se_cr1": 1.0667,
+          "t_stat": 9.345,
+          "p_value": 4.076e-9
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 15.0132,
+          "se_ols": 0.7593,
+          "se_hc3": 0.755,
+          "se_cr1": 0.8421,
+          "t_stat": 17.828,
+          "p_value": 1.451e-14
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.5059,
+        "dex_per_year_se": 0.2157,
+        "dex_per_year_ci95": [
+          1.0831,
+          1.9288
+        ],
+        "halving_months": 2.4,
+        "halving_months_ci95": [
+          1.87,
+          3.34
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.5059,
+        "halving_months": 2.4,
+        "halving_months_ci95": [
+          1.87,
+          3.35
+        ]
+      }
+    },
+    {
+      "label": "M2_GPAI_Full_Controls",
+      "n": 98,
+      "k": 6,
+      "n_clusters": 23,
+      "r2": 0.9327,
+      "adj_r2": 0.9291,
+      "rmse": 6.765,
+      "aic": 664.82,
+      "bic": 680.33,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -235.1143,
+          "se_ols": 25.6822,
+          "se_hc3": 38.3435,
+          "se_cr1": 41.0746,
+          "t_stat": -5.724,
+          "p_value": 0.000009311
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 13.5063,
+          "se_ols": 1.0623,
+          "se_hc3": 1.5626,
+          "se_cr1": 1.6696,
+          "t_stat": 8.089,
+          "p_value": 4.906e-8
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 11.5264,
+          "se_ols": 1.1206,
+          "se_hc3": 1.2115,
+          "se_cr1": 1.3371,
+          "t_stat": 8.621,
+          "p_value": 1.671e-8
+        },
+        {
+          "name": "is_moe",
+          "estimate": 5.871,
+          "se_ols": 2.1762,
+          "se_hc3": 1.8294,
+          "se_cr1": 2.3589,
+          "t_stat": 2.489,
+          "p_value": 0.02087
+        },
+        {
+          "name": "is_reasoning_proxy",
+          "estimate": 5.2724,
+          "se_ols": 3.0315,
+          "se_hc3": 1.4735,
+          "se_cr1": 1.038,
+          "t_stat": 5.079,
+          "p_value": 0.00004348
+        },
+        {
+          "name": "is_open_weights",
+          "estimate": 7.1394,
+          "se_ols": 2.4319,
+          "se_hc3": 3.4049,
+          "se_cr1": 3.3391,
+          "t_stat": 2.138,
+          "p_value": 0.04387
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 0.8534,
+        "dex_per_year_se": 0.1815,
+        "dex_per_year_ci95": [
+          0.4976,
+          1.2092
+        ],
+        "halving_months": 4.23,
+        "halving_months_ci95": [
+          2.99,
+          7.26
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 0.8534,
+        "halving_months": 4.23,
+        "halving_months_ci95": [
+          3.04,
+          6.97
+        ]
+      }
+    },
+    {
+      "label": "M3_GPAI_Compute_x_Time",
+      "n": 98,
+      "k": 4,
+      "n_clusters": 23,
+      "r2": 0.9329,
+      "adj_r2": 0.9308,
+      "rmse": 6.758,
+      "aic": 660.6,
+      "bic": 670.94,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -314.0276,
+          "se_ols": 33.057,
+          "se_hc3": 47.0992,
+          "se_cr1": 52.7538,
+          "t_stat": -5.953,
+          "p_value": 0.000005442
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 16.9058,
+          "se_ols": 1.395,
+          "se_hc3": 1.9515,
+          "se_cr1": 2.1514,
+          "t_stat": 7.858,
+          "p_value": 7.938e-8
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 15.7127,
+          "se_ols": 0.8058,
+          "se_hc3": 0.8713,
+          "se_cr1": 1.0393,
+          "t_stat": 15.118,
+          "p_value": 4.196e-13
+        },
+        {
+          "name": "log10C_x_t",
+          "estimate": -4.0774,
+          "se_ols": 0.7399,
+          "se_hc3": 1.2853,
+          "se_cr1": 1.1192,
+          "t_stat": -3.643,
+          "p_value": 0.001434
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 0.9294,
+        "dex_per_year_se": 0.1125,
+        "dex_per_year_ci95": [
+          0.7089,
+          1.15
+        ],
+        "halving_months": 3.89,
+        "halving_months_ci95": [
+          3.14,
+          5.1
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 0.9294,
+        "halving_months": 3.89,
+        "halving_months_ci95": [
+          3.13,
+          5.14
+        ]
+      }
+    },
+    {
+      "label": "M3b_CommonSupport25_Interaction",
+      "n": 65,
+      "k": 4,
+      "n_clusters": 15,
+      "r2": 0.9558,
+      "adj_r2": 0.9536,
+      "rmse": 3.536,
+      "aic": 356.63,
+      "bic": 365.33,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -112.9463,
+          "se_ols": 30.362,
+          "se_hc3": 61.9416,
+          "se_cr1": 24.4359,
+          "t_stat": -4.622,
+          "p_value": 0.0003955
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 8.8251,
+          "se_ols": 1.2461,
+          "se_hc3": 2.5614,
+          "se_cr1": 1.024,
+          "t_stat": 8.618,
+          "p_value": 5.698e-7
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 13.6706,
+          "se_ols": 0.4704,
+          "se_hc3": 0.6699,
+          "se_cr1": 0.6133,
+          "t_stat": 22.292,
+          "p_value": 2.459e-12
+        },
+        {
+          "name": "log10C_x_t",
+          "estimate": -1.766,
+          "se_ols": 0.5566,
+          "se_hc3": 1.4937,
+          "se_cr1": 0.5293,
+          "t_stat": -3.337,
+          "p_value": 0.004893
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.5491,
+        "dex_per_year_se": 0.2172,
+        "dex_per_year_ci95": [
+          1.1234,
+          1.9747
+        ],
+        "halving_months": 2.33,
+        "halving_months_ci95": [
+          1.83,
+          3.22
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.5491,
+        "halving_months": 2.33,
+        "halving_months_ci95": [
+          1.43,
+          6.4
+        ]
+      }
+    },
+    {
+      "label": "M3c_CommonSupport25_Main",
+      "n": 65,
+      "k": 3,
+      "n_clusters": 15,
+      "r2": 0.9485,
+      "adj_r2": 0.9468,
+      "rmse": 3.816,
+      "aic": 364.56,
+      "bic": 371.09,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -28.2346,
+          "se_ols": 15.4792,
+          "se_hc3": 24.1397,
+          "se_cr1": 22.4104,
+          "t_stat": -1.26,
+          "p_value": 0.2283
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 5.3587,
+          "se_ols": 0.6416,
+          "se_hc3": 1.0148,
+          "se_cr1": 0.9531,
+          "t_stat": 5.623,
+          "p_value": 0.0000629
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 13.8108,
+          "se_ols": 0.5014,
+          "se_hc3": 0.7113,
+          "se_cr1": 0.8483,
+          "t_stat": 16.281,
+          "p_value": 1.713e-10
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 2.5773,
+        "dex_per_year_se": 0.5638,
+        "dex_per_year_ci95": [
+          1.4722,
+          3.6824
+        ],
+        "halving_months": 1.4,
+        "halving_months_ci95": [
+          0.98,
+          2.45
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 2.5773,
+        "halving_months": 1.4,
+        "halving_months_ci95": [
+          0.98,
+          2.47
+        ]
+      }
+    },
+    {
+      "label": "M4_GPAI_Quadratic_Compute",
+      "n": 98,
+      "k": 4,
+      "n_clusters": 23,
+      "r2": 0.9314,
+      "adj_r2": 0.9292,
+      "rmse": 6.832,
+      "aic": 662.73,
+      "bic": 673.07,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -173.6184,
+          "se_ols": 20.3491,
+          "se_hc3": 45.5981,
+          "se_cr1": 45.802,
+          "t_stat": -3.791,
+          "p_value": 0.001004
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 11.2041,
+          "se_ols": 0.8769,
+          "se_hc3": 1.9894,
+          "se_cr1": 1.9562,
+          "t_stat": 5.728,
+          "p_value": 0.000009235
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 14.3396,
+          "se_ols": 0.82,
+          "se_hc3": 1.1958,
+          "se_cr1": 1.0653,
+          "t_stat": 13.46,
+          "p_value": 4.251e-12
+        },
+        {
+          "name": "log10C_sq",
+          "estimate": -2.3122,
+          "se_ols": 0.4394,
+          "se_hc3": 1.403,
+          "se_cr1": 0.9946,
+          "t_stat": -2.325,
+          "p_value": 0.0297
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.2798,
+        "dex_per_year_se": 0.302,
+        "dex_per_year_ci95": [
+          0.6879,
+          1.8718
+        ],
+        "halving_months": 2.82,
+        "halving_months_ci95": [
+          1.93,
+          5.25
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.2798,
+        "halving_months": 2.82,
+        "halving_months_ci95": [
+          1.89,
+          5.58
+        ]
+      }
+    },
+    {
+      "label": "M5_GPAI_Unique_Runs",
+      "n": 83,
+      "k": 3,
+      "n_clusters": 23,
+      "r2": 0.9059,
+      "adj_r2": 0.9036,
+      "rmse": 8.049,
+      "aic": 587.74,
+      "bic": 595,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -171.6838,
+          "se_ols": 25.3114,
+          "se_hc3": 37.0066,
+          "se_cr1": 40.2405,
+          "t_stat": -4.266,
+          "p_value": 0.0003147
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 10.9595,
+          "se_ols": 1.0953,
+          "se_hc3": 1.5837,
+          "se_cr1": 1.7007,
+          "t_stat": 6.444,
+          "p_value": 0.000001751
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 14.8417,
+          "se_ols": 1.1025,
+          "se_hc3": 1.1827,
+          "se_cr1": 1.1949,
+          "t_stat": 12.421,
+          "p_value": 2.045e-11
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.3542,
+        "dex_per_year_se": 0.2855,
+        "dex_per_year_ci95": [
+          0.7946,
+          1.9139
+        ],
+        "halving_months": 2.67,
+        "halving_months_ci95": [
+          1.89,
+          4.55
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.3542,
+        "halving_months": 2.67,
+        "halving_months_ci95": [
+          1.9,
+          4.49
+        ]
+      }
+    },
+    {
+      "label": "M6_GPAI_Open_Weights_Only",
+      "n": 82,
+      "k": 3,
+      "n_clusters": 19,
+      "r2": 0.9366,
+      "adj_r2": 0.935,
+      "rmse": 6.527,
+      "aic": 546.36,
+      "bic": 553.58,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -199.3168,
+          "se_ols": 30.0015,
+          "se_hc3": 36.5413,
+          "se_cr1": 42.5357,
+          "t_stat": -4.686,
+          "p_value": 0.0001841
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 12.1845,
+          "se_ols": 1.3036,
+          "se_hc3": 1.5454,
+          "se_cr1": 1.7703,
+          "t_stat": 6.883,
+          "p_value": 0.000001946
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 14.798,
+          "se_ols": 0.9874,
+          "se_hc3": 0.8885,
+          "se_cr1": 0.9124,
+          "t_stat": 16.218,
+          "p_value": 3.466e-12
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.2145,
+        "dex_per_year_se": 0.2227,
+        "dex_per_year_ci95": [
+          0.7779,
+          1.6511
+        ],
+        "halving_months": 2.97,
+        "halving_months_ci95": [
+          2.19,
+          4.64
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.2145,
+        "halving_months": 2.97,
+        "halving_months_ci95": [
+          2.23,
+          4.47
+        ]
+      }
+    },
+    {
+      "label": "M7_GPAI_Confident_Likely",
+      "n": 81,
+      "k": 3,
+      "n_clusters": 23,
+      "r2": 0.9139,
+      "adj_r2": 0.9117,
+      "rmse": 7.924,
+      "aic": 571.2,
+      "bic": 578.38,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -183.2785,
+          "se_ols": 26.2288,
+          "se_hc3": 41.6327,
+          "se_cr1": 36.2632,
+          "t_stat": -5.054,
+          "p_value": 0.00004622
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 11.4258,
+          "se_ols": 1.133,
+          "se_hc3": 1.7815,
+          "se_cr1": 1.4989,
+          "t_stat": 7.623,
+          "p_value": 1.303e-7
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 15.2065,
+          "se_ols": 1.0301,
+          "se_hc3": 1.1278,
+          "se_cr1": 1.0328,
+          "t_stat": 14.724,
+          "p_value": 7.137e-13
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.3309,
+        "dex_per_year_se": 0.218,
+        "dex_per_year_ci95": [
+          0.9036,
+          1.7582
+        ],
+        "halving_months": 2.71,
+        "halving_months_ci95": [
+          2.05,
+          4
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.3309,
+        "halving_months": 2.71,
+        "halving_months_ci95": [
+          1.91,
+          4.68
+        ]
+      }
+    },
+    {
+      "label": "M8_GPAI_Pre2026_Sample",
+      "n": 81,
+      "k": 3,
+      "n_clusters": 21,
+      "r2": 0.8815,
+      "adj_r2": 0.8785,
+      "rmse": 8.203,
+      "aic": 576.8,
+      "bic": 583.98,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -174.2189,
+          "se_ols": 25.7992,
+          "se_hc3": 39.707,
+          "se_cr1": 42.3035,
+          "t_stat": -4.118,
+          "p_value": 0.0005335
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 11.0213,
+          "se_ols": 1.1169,
+          "se_hc3": 1.7051,
+          "se_cr1": 1.7911,
+          "t_stat": 6.153,
+          "p_value": 0.000005181
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 16.188,
+          "se_ols": 1.3334,
+          "se_hc3": 1.5209,
+          "se_cr1": 1.7534,
+          "t_stat": 9.232,
+          "p_value": 1.191e-8
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.4688,
+        "dex_per_year_se": 0.3399,
+        "dex_per_year_ci95": [
+          0.8025,
+          2.135
+        ],
+        "halving_months": 2.46,
+        "halving_months_ci95": [
+          1.69,
+          4.5
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.4688,
+        "halving_months": 2.46,
+        "halving_months_ci95": [
+          1.7,
+          4.41
+        ]
+      }
+    },
+    {
+      "label": "M9_GPAI_IPW_Adjusted",
+      "n": 98,
+      "k": 3,
+      "n_clusters": 23,
+      "r2": 0.8883,
+      "adj_r2": 0.8859,
+      "rmse": 8.84,
+      "aic": 711.24,
+      "bic": 719,
+      "coeffs": [
+        {
+          "name": "intercept",
+          "estimate": -162.4574,
+          "se_ols": 20.275,
+          "se_hc3": 72.5267,
+          "se_cr1": 61.0379,
+          "t_stat": -2.662,
+          "p_value": 0.01425
+        },
+        {
+          "name": "log10_compute",
+          "estimate": 10.4525,
+          "se_ols": 0.8689,
+          "se_hc3": 3.0249,
+          "se_cr1": 2.5506,
+          "t_stat": 4.098,
+          "p_value": 0.0004749
+        },
+        {
+          "name": "t_since_2023",
+          "estimate": 14.6369,
+          "se_ols": 1.1387,
+          "se_hc3": 2.1796,
+          "se_cr1": 2.1124,
+          "t_stat": 6.929,
+          "p_value": 5.883e-7
+        }
+      ],
+      "half_life_cr1": {
+        "dex_per_year": 1.4003,
+        "dex_per_year_se": 0.5097,
+        "dex_per_year_ci95": [
+          0.4014,
+          2.3992
+        ],
+        "halving_months": 2.58,
+        "halving_months_ci95": [
+          1.51,
+          9
+        ]
+      },
+      "half_life_hc3": {
+        "dex_per_year": 1.4003,
+        "halving_months": 2.58,
+        "halving_months_ci95": [
+          1.41,
+          14.78
+        ]
+      }
+    }
+  ],
+  "looo_jackknife": {
+    "specs": [
+      {
+        "dropped_org": "Meta AI",
+        "n_dropped": 16,
+        "n_remaining": 82,
+        "beta_C": 10.8671,
+        "beta_t": 15.6628,
+        "dex_per_year": 1.4413,
+        "halving_months": 2.51
+      },
+      {
+        "dropped_org": "Alibaba",
+        "n_dropped": 15,
+        "n_remaining": 83,
+        "beta_C": 11.185,
+        "beta_t": 14.7454,
+        "dex_per_year": 1.3183,
+        "halving_months": 2.74
+      },
+      {
+        "dropped_org": "DeepSeek",
+        "n_dropped": 14,
+        "n_remaining": 84,
+        "beta_C": 11.047,
+        "beta_t": 14.5972,
+        "dex_per_year": 1.3214,
+        "halving_months": 2.73
+      },
+      {
+        "dropped_org": "OpenAI",
+        "n_dropped": 7,
+        "n_remaining": 91,
+        "beta_C": 11.2936,
+        "beta_t": 15.3111,
+        "dex_per_year": 1.3557,
+        "halving_months": 2.66
+      },
+      {
+        "dropped_org": "Microsoft",
+        "n_dropped": 5,
+        "n_remaining": 93,
+        "beta_C": 11.5474,
+        "beta_t": 14.9904,
+        "dex_per_year": 1.2982,
+        "halving_months": 2.78
+      },
+      {
+        "dropped_org": "Google DeepMind",
+        "n_dropped": 5,
+        "n_remaining": 93,
+        "beta_C": 10.5459,
+        "beta_t": 15.1917,
+        "dex_per_year": 1.4405,
+        "halving_months": 2.51
+      },
+      {
+        "dropped_org": "Moonshot",
+        "n_dropped": 5,
+        "n_remaining": 93,
+        "beta_C": 10.9066,
+        "beta_t": 15.0305,
+        "dex_per_year": 1.3781,
+        "halving_months": 2.62
+      },
+      {
+        "dropped_org": "Technology Innovation Institute",
+        "n_dropped": 4,
+        "n_remaining": 94,
+        "beta_C": 10.7587,
+        "beta_t": 15.0001,
+        "dex_per_year": 1.3942,
+        "halving_months": 2.59
+      },
+      {
+        "dropped_org": "Mistral AI",
+        "n_dropped": 4,
+        "n_remaining": 94,
+        "beta_C": 10.7676,
+        "beta_t": 15.5101,
+        "dex_per_year": 1.4404,
+        "halving_months": 2.51
+      },
+      {
+        "dropped_org": "Anthropic",
+        "n_dropped": 3,
+        "n_remaining": 95,
+        "beta_C": 10.6228,
+        "beta_t": 15.3867,
+        "dex_per_year": 1.4485,
+        "halving_months": 2.49
+      },
+      {
+        "dropped_org": "xAI",
+        "n_dropped": 3,
+        "n_remaining": 95,
+        "beta_C": 12.1784,
+        "beta_t": 14.5276,
+        "dex_per_year": 1.1929,
+        "halving_months": 3.03
+      },
+      {
+        "dropped_org": "Z.ai (Zhipu AI)",
+        "n_dropped": 3,
+        "n_remaining": 95,
+        "beta_C": 10.8914,
+        "beta_t": 15.0845,
+        "dex_per_year": 1.385,
+        "halving_months": 2.61
+      }
+    ],
+    "halving_months_range": [
+      2.49,
+      3.03
+    ],
+    "dex_per_year_range": [
+      1.1929,
+      1.4485
+    ]
+  },
+  "mnar_coverage_bounds": {
+    "ECI_ge_130": {
+      "n_total_qualifying_2024_2026": 165,
+      "n_disclosed": 47,
+      "n_disclosed_gt_1e25": 13,
+      "disclosed_only_recall": 0.2766,
+      "n_undisclosed_closed": 100,
+      "n_undisclosed_open": 18,
+      "manski_worst_case_bounds": [
+        0.0788,
+        0.7939
+      ],
+      "scenario_sweep": [
+        {
+          "assumed_closed_gt_1e25_pct": 0,
+          "implied_population_recall": 0.0928,
+          "implied_under_inclusion_pct": 90.7
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 25,
+          "implied_population_recall": 0.2443,
+          "implied_under_inclusion_pct": 75.6
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 50,
+          "implied_population_recall": 0.3958,
+          "implied_under_inclusion_pct": 60.4
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 75,
+          "implied_population_recall": 0.5473,
+          "implied_under_inclusion_pct": 45.3
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 100,
+          "implied_population_recall": 0.6988,
+          "implied_under_inclusion_pct": 30.1
+        }
+      ]
+    },
+    "ECI_ge_140": {
+      "n_total_qualifying_2024_2026": 133,
+      "n_disclosed": 30,
+      "n_disclosed_gt_1e25": 10,
+      "disclosed_only_recall": 0.3333,
+      "n_undisclosed_closed": 86,
+      "n_undisclosed_open": 17,
+      "manski_worst_case_bounds": [
+        0.0752,
+        0.8496
+      ],
+      "scenario_sweep": [
+        {
+          "assumed_closed_gt_1e25_pct": 0,
+          "implied_population_recall": 0.1008,
+          "implied_under_inclusion_pct": 89.9
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 25,
+          "implied_population_recall": 0.2624,
+          "implied_under_inclusion_pct": 73.8
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 50,
+          "implied_population_recall": 0.4241,
+          "implied_under_inclusion_pct": 57.6
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 75,
+          "implied_population_recall": 0.5857,
+          "implied_under_inclusion_pct": 41.4
+        },
+        {
+          "assumed_closed_gt_1e25_pct": 100,
+          "implied_population_recall": 0.7474,
+          "implied_under_inclusion_pct": 25.3
+        }
+      ]
+    }
+  },
+  "mnar_structural_sensitivity": [
+    {
+      "closed_2025_compute_prior_log10": 25,
+      "n_total": 189,
+      "n_imputed_closed": 91,
+      "beta_C": 10.5549,
+      "beta_t": 13.7126,
+      "dex_per_year": 1.2992,
+      "halving_months": 2.78,
+      "halving_months_ci95": [
+        1.99,
+        4.61
+      ]
+    },
+    {
+      "closed_2025_compute_prior_log10": 25.5,
+      "n_total": 189,
+      "n_imputed_closed": 91,
+      "beta_C": 8.5543,
+      "beta_t": 13.9933,
+      "dex_per_year": 1.6358,
+      "halving_months": 2.21,
+      "halving_months_ci95": [
+        1.46,
+        4.53
+      ]
+    },
+    {
+      "closed_2025_compute_prior_log10": 26,
+      "n_total": 189,
+      "n_imputed_closed": 91,
+      "beta_C": 6.6056,
+      "beta_t": 14.7652,
+      "dex_per_year": 2.2353,
+      "halving_months": 1.62,
+      "halving_months_ci95": [
+        1.01,
+        4.02
+      ]
+    },
+    {
+      "closed_2025_compute_prior_log10": 26.5,
+      "n_total": 189,
+      "n_imputed_closed": 91,
+      "beta_C": 5.1182,
+      "beta_t": 15.5457,
+      "dex_per_year": 3.0373,
+      "halving_months": 1.19,
+      "halving_months_ci95": [
+        0.72,
+        3.31
+      ]
+    }
+  ],
+  "bootstrap_uncertainty": {
+    "gpai_cluster_plus_eci_posterior": {
+      "B": 1000,
+      "valid_draws": 1000,
+      "sigma_log10C_added": 0,
+      "beta_C": {
+        "median": 10.96,
+        "ci95": [
+          8.066,
+          15.951
+        ]
+      },
+      "beta_t": {
+        "median": 14.929,
+        "ci95": [
+          12.438,
+          17.851
+        ]
+      },
+      "dex_per_year": {
+        "median": 1.3584,
+        "ci95": [
+          0.8387,
+          2.0897
+        ]
+      },
+      "halving_months": {
+        "median": 2.66,
+        "ci95": [
+          1.73,
+          4.31
+        ]
+      }
+    },
+    "gpai_with_compute_err_015dex": {
+      "B": 1000,
+      "valid_draws": 1000,
+      "sigma_log10C_added": 0.15,
+      "beta_C": {
+        "median": 10.613,
+        "ci95": [
+          7.889,
+          14.972
+        ]
+      },
+      "beta_t": {
+        "median": 15.049,
+        "ci95": [
+          12.548,
+          17.948
+        ]
+      },
+      "dex_per_year": {
+        "median": 1.4151,
+        "ci95": [
+          0.8868,
+          2.148
+        ]
+      },
+      "halving_months": {
+        "median": 2.55,
+        "ci95": [
+          1.68,
+          4.07
+        ]
+      }
+    },
+    "gpai_with_compute_err_030dex": {
+      "B": 1000,
+      "valid_draws": 1000,
+      "sigma_log10C_added": 0.3,
+      "beta_C": {
+        "median": 9.666,
+        "ci95": [
+          7.081,
+          13.436
+        ]
+      },
+      "beta_t": {
+        "median": 15.626,
+        "ci95": [
+          13.064,
+          18.425
+        ]
+      },
+      "dex_per_year": {
+        "median": 1.6168,
+        "ci95": [
+          1.0445,
+          2.4551
+        ]
+      },
+      "halving_months": {
+        "median": 2.23,
+        "ci95": [
+          1.47,
+          3.46
+        ]
+      }
+    }
+  },
+  "eiv_attenuation_sensitivity": [
+    {
+      "assumed_sigma_log10C": 0,
+      "implied_factor_error_1sigma": 1,
+      "reliability_kappa": 1,
+      "deattenuated_beta_C": 10.875,
+      "deattenuated_beta_t": 15.105,
+      "deattenuated_dex_per_year": 1.389,
+      "deattenuated_halving_months": 2.6
+    },
+    {
+      "assumed_sigma_log10C": 0.15,
+      "implied_factor_error_1sigma": 1.41,
+      "reliability_kappa": 0.966,
+      "deattenuated_beta_C": 11.257,
+      "deattenuated_beta_t": 14.891,
+      "deattenuated_dex_per_year": 1.3228,
+      "deattenuated_halving_months": 2.73
+    },
+    {
+      "assumed_sigma_log10C": 0.25,
+      "implied_factor_error_1sigma": 1.78,
+      "reliability_kappa": 0.9057,
+      "deattenuated_beta_C": 12.008,
+      "deattenuated_beta_t": 14.47,
+      "deattenuated_dex_per_year": 1.205,
+      "deattenuated_halving_months": 3
+    },
+    {
+      "assumed_sigma_log10C": 0.35,
+      "implied_factor_error_1sigma": 2.24,
+      "reliability_kappa": 0.8151,
+      "deattenuated_beta_C": 13.342,
+      "deattenuated_beta_t": 13.722,
+      "deattenuated_dex_per_year": 1.0285,
+      "deattenuated_halving_months": 3.51
+    },
+    {
+      "assumed_sigma_log10C": 0.45,
+      "implied_factor_error_1sigma": 2.82,
+      "reliability_kappa": 0.6943,
+      "deattenuated_beta_C": 15.663,
+      "deattenuated_beta_t": 12.421,
+      "deattenuated_dex_per_year": 0.793,
+      "deattenuated_halving_months": 4.56
+    }
+  ],
+  "cross_benchmark_models": [
+    {
+      "benchmark": "MMLU",
+      "n": 80,
+      "n_orgs": 27,
+      "year_span": "2021-2024",
+      "r2_logit": 0.669,
+      "beta_C": 1.2332,
+      "se_C_cr1": 0.22,
+      "p_C": 0.00000683,
+      "beta_t": 0.5924,
+      "se_t_cr1": 0.1522,
+      "p_t": 0.000618,
+      "dex_per_year": 0.4804,
+      "halving_months": 7.52,
+      "halving_months_ci95": [
+        4.26,
+        32.14
+      ],
+      "halving_months_unsaturated": 10.03
+    },
+    {
+      "benchmark": "GSM8K",
+      "n": 60,
+      "n_orgs": 22,
+      "year_span": "2019-2024",
+      "r2_logit": 0.7414,
+      "beta_C": 1.3928,
+      "se_C_cr1": 0.1932,
+      "p_C": 4.2e-7,
+      "beta_t": 0.8259,
+      "se_t_cr1": 0.2181,
+      "p_t": 0.00108,
+      "dex_per_year": 0.593,
+      "halving_months": 6.09,
+      "halving_months_ci95": [
+        3.87,
+        14.25
+      ],
+      "halving_months_unsaturated": 5.32
+    },
+    {
+      "benchmark": "HellaSwag",
+      "n": 54,
+      "n_orgs": 23,
+      "year_span": "2019-2024",
+      "r2_logit": 0.8053,
+      "beta_C": 0.737,
+      "se_C_cr1": 0.0686,
+      "p_C": 3.26e-10,
+      "beta_t": 0.0516,
+      "se_t_cr1": 0.0391,
+      "p_t": 0.2,
+      "dex_per_year": 0.0701,
+      "halving_months": 51.56,
+      "halving_months_ci95": [
+        20.1,
+        null
+      ],
+      "halving_months_unsaturated": 37.14
+    },
+    {
+      "benchmark": "Winogrande",
+      "n": 57,
+      "n_orgs": 23,
+      "year_span": "2019-2024",
+      "r2_logit": 0.5998,
+      "beta_C": 0.8845,
+      "se_C_cr1": 0.1376,
+      "p_C": 0.00000181,
+      "beta_t": -0.042,
+      "se_t_cr1": 0.0947,
+      "p_t": 0.661,
+      "dex_per_year": -0.0475,
+      "halving_months": -76.02,
+      "halving_months_ci95": [
+        23.81,
+        null
+      ],
+      "halving_months_unsaturated": -76.02
+    },
+    {
+      "benchmark": "ARC-Challenge",
+      "n": 54,
+      "n_orgs": 21,
+      "year_span": "2019-2024",
+      "r2_logit": 0.5938,
+      "beta_C": 1.3099,
+      "se_C_cr1": 0.3166,
+      "p_C": 0.000509,
+      "beta_t": 0.4162,
+      "se_t_cr1": 0.2403,
+      "p_t": 0.0986,
+      "dex_per_year": 0.3178,
+      "halving_months": 11.37,
+      "halving_months_ci95": [
+        4.41,
+        null
+      ],
+      "halving_months_unsaturated": 10.49
+    },
+    {
+      "benchmark": "BBH",
+      "n": 33,
+      "n_orgs": 12,
+      "year_span": "2023-2024",
+      "r2_logit": 0.6481,
+      "beta_C": 0.9171,
+      "se_C_cr1": 0.2542,
+      "p_C": 0.00411,
+      "beta_t": 0.8686,
+      "se_t_cr1": 0.5021,
+      "p_t": 0.112,
+      "dex_per_year": 0.9471,
+      "halving_months": 3.81,
+      "halving_months_ci95": [
+        1.47,
+        null
+      ],
+      "halving_months_unsaturated": 3.81
+    },
+    {
+      "benchmark": "GPQA Diamond",
+      "n": 77,
+      "n_orgs": 17,
+      "year_span": "2023-2026",
+      "r2_logit": 0.8641,
+      "beta_C": 0.9106,
+      "se_C_cr1": 0.226,
+      "p_C": 0.000969,
+      "beta_t": 1.729,
+      "se_t_cr1": 0.1283,
+      "p_t": 3.78e-10,
+      "dex_per_year": 1.8988,
+      "halving_months": 1.9,
+      "halving_months_ci95": [
+        1.24,
+        4.08
+      ],
+      "halving_months_unsaturated": 1.3
+    },
+    {
+      "benchmark": "MATH Level 5",
+      "n": 38,
+      "n_orgs": 12,
+      "year_span": "2023-2025",
+      "r2_logit": 0.8343,
+      "beta_C": 0.6812,
+      "se_C_cr1": 0.1652,
+      "p_C": 0.00169,
+      "beta_t": 2.5205,
+      "se_t_cr1": 0.3068,
+      "p_t": 0.00000507,
+      "dex_per_year": 3.7,
+      "halving_months": 0.98,
+      "halving_months_ci95": [
+        0.58,
+        3
+      ],
+      "halving_months_unsaturated": 1.16
+    }
+  ],
+  "safety_diagnostic_metr": {
+    "n_total": 49,
+    "n_with_compute": 18,
+    "doubling_time_months_all": 5.44,
+    "r2_time_only": 0.8474,
+    "joint_fit_beta_C": 0.74,
+    "joint_fit_beta_t": 1.383,
+    "joint_fit_r2": 0.9146
+  },
+  "annual_cohort_diagnostics": [
+    {
+      "year": 2023,
+      "n_disclosed_gpai": 27,
+      "n_common_support25": 11,
+      "eci_sd": 17.79,
+      "log10C_sd": 0.91,
+      "within_year_r2": 0.6899,
+      "within_year_spearman_rho": 0.8735,
+      "within_year_slope_eci_per_dex": 16.21,
+      "common_support_spearman_rho": 0.9431,
+      "common_support_slope_eci_per_dex": 9.31,
+      "coverage_eci130_at_1e25": {
+        "n_above_cap": 0,
+        "recall": null
+      },
+      "coverage_eci140_at_1e25": {
+        "n_above_cap": 0,
+        "recall": null
+      }
+    },
+    {
+      "year": 2024,
+      "n_disclosed_gpai": 24,
+      "n_common_support25": 14,
+      "eci_sd": 14.33,
+      "log10C_sd": 0.83,
+      "within_year_r2": 0.6532,
+      "within_year_spearman_rho": 0.8339,
+      "within_year_slope_eci_per_dex": 13.94,
+      "common_support_spearman_rho": 0.5648,
+      "common_support_slope_eci_per_dex": 4.76,
+      "coverage_eci130_at_1e25": {
+        "n_above_cap": 2,
+        "n_captured": 1,
+        "recall": 0.5
+      },
+      "coverage_eci140_at_1e25": {
+        "n_above_cap": 0,
+        "recall": null
+      }
+    },
+    {
+      "year": 2025,
+      "n_disclosed_gpai": 30,
+      "n_common_support25": 26,
+      "eci_sd": 5.31,
+      "log10C_sd": 0.77,
+      "within_year_r2": 0.1485,
+      "within_year_spearman_rho": 0.5622,
+      "within_year_slope_eci_per_dex": 2.67,
+      "common_support_spearman_rho": 0.4585,
+      "common_support_slope_eci_per_dex": 1.92,
+      "coverage_eci130_at_1e25": {
+        "n_above_cap": 28,
+        "n_captured": 6,
+        "recall": 0.214
+      },
+      "coverage_eci140_at_1e25": {
+        "n_above_cap": 13,
+        "n_captured": 4,
+        "recall": 0.308
+      }
+    },
+    {
+      "year": 2026,
+      "n_disclosed_gpai": 17,
+      "n_common_support25": 14,
+      "eci_sd": 5.97,
+      "log10C_sd": 0.59,
+      "within_year_r2": 0.471,
+      "within_year_spearman_rho": 0.4069,
+      "within_year_slope_eci_per_dex": 6.89,
+      "common_support_spearman_rho": 0.3797,
+      "common_support_slope_eci_per_dex": 6.1,
+      "coverage_eci130_at_1e25": {
+        "n_above_cap": 17,
+        "n_captured": 6,
+        "recall": 0.353
+      },
+      "coverage_eci140_at_1e25": {
+        "n_above_cap": 17,
+        "n_captured": 6,
+        "recall": 0.353
+      }
+    }
+  ],
+  "min_compute_trajectories": {
+    "115": {
+      "n_qualifying": 64,
+      "first_date": "2023-03-14",
+      "first_log10C": 25.3222,
+      "latest_min_log10C": 23.3286,
+      "total_drop_dex": 1.994,
+      "total_reduction_factor": 98.6,
+      "span_years": 1.111,
+      "envelope_halving_months": 2.01,
+      "envelope": [
+        {
+          "model": "GPT-4 (Mar 2023)",
+          "organization": "OpenAI",
+          "date": "2023-03-14",
+          "year_frac": 2023.1973,
+          "eci": 121.63,
+          "log10_compute": 25.3222
+        },
+        {
+          "model": "Claude 2",
+          "organization": "Anthropic",
+          "date": "2023-07-11",
+          "year_frac": 2023.5233,
+          "eci": 117.32,
+          "log10_compute": 24.5873
+        },
+        {
+          "model": "Mixtral 8x22B",
+          "organization": "Mistral AI",
+          "date": "2024-04-17",
+          "year_frac": 2024.2923,
+          "eci": 118.79,
+          "log10_compute": 24.3692
+        },
+        {
+          "model": "phi-3-small 7.4B",
+          "organization": "Microsoft",
+          "date": "2024-04-23",
+          "year_frac": 2024.3087,
+          "eci": 116.38,
+          "log10_compute": 23.3286
+        }
+      ]
+    },
+    "130": {
+      "n_qualifying": 47,
+      "first_date": "2024-06-20",
+      "first_log10C": 25.4314,
+      "latest_min_log10C": 23.7396,
+      "total_drop_dex": 1.692,
+      "total_reduction_factor": 49.2,
+      "span_years": 1.125,
+      "envelope_halving_months": 2.4,
+      "envelope": [
+        {
+          "model": "Claude 3.5 Sonnet",
+          "organization": "Anthropic",
+          "date": "2024-06-20",
+          "year_frac": 2024.4672,
+          "eci": 130,
+          "log10_compute": 25.4314
+        },
+        {
+          "model": "DeepSeek-V3",
+          "organization": "DeepSeek",
+          "date": "2024-12-26",
+          "year_frac": 2024.9836,
+          "eci": 131.64,
+          "log10_compute": 24.5185
+        },
+        {
+          "model": "Llama 4 Maverick",
+          "organization": "Meta AI",
+          "date": "2025-04-06",
+          "year_frac": 2025.2603,
+          "eci": 132.2,
+          "log10_compute": 24.351
+        },
+        {
+          "model": "Qwen3-8B",
+          "organization": "Alibaba",
+          "date": "2025-04-28",
+          "year_frac": 2025.3205,
+          "eci": 132.2,
+          "log10_compute": 24.2483
+        },
+        {
+          "model": "Qwen3-30B-A3B",
+          "organization": "Alibaba",
+          "date": "2025-04-29",
+          "year_frac": 2025.3233,
+          "eci": 134.26,
+          "log10_compute": 23.8116
+        },
+        {
+          "model": "gpt-oss-20b",
+          "organization": "OpenAI",
+          "date": "2025-08-05",
+          "year_frac": 2025.5918,
+          "eci": 134.97,
+          "log10_compute": 23.7396
+        }
+      ]
+    },
+    "145": {
+      "n_qualifying": 21,
+      "first_date": "2025-07-09",
+      "first_log10C": 26.699,
+      "latest_min_log10C": 24.3972,
+      "total_drop_dex": 2.302,
+      "total_reduction_factor": 200.4,
+      "span_years": 0.792,
+      "envelope_halving_months": 1.24,
+      "envelope": [
+        {
+          "model": "Grok 4",
+          "organization": "xAI",
+          "date": "2025-07-09",
+          "year_frac": 2025.5178,
+          "eci": 146.89,
+          "log10_compute": 26.699
+        },
+        {
+          "model": "GPT-5",
+          "organization": "OpenAI",
+          "date": "2025-08-07",
+          "year_frac": 2025.5973,
+          "eci": 150,
+          "log10_compute": 25.8195
+        },
+        {
+          "model": "Kimi K2 Thinking",
+          "organization": "Moonshot",
+          "date": "2025-11-06",
+          "year_frac": 2025.8466,
+          "eci": 145.44,
+          "log10_compute": 24.6232
+        },
+        {
+          "model": "DeepSeek-V4-Flash",
+          "organization": "DeepSeek",
+          "date": "2026-04-24",
+          "year_frac": 2026.3096,
+          "eci": 146.87,
+          "log10_compute": 24.3972
+        }
+      ]
+    }
+  },
+  "macro_frontier_compute": {
+    "annual": [
+      {
+        "year": 2018,
+        "n_with_compute": 33,
+        "max_log10C": 20.68,
+        "n_ge_1e25": 0,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2019,
+        "n_with_compute": 48,
+        "max_log10C": 22.52,
+        "n_ge_1e25": 0,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2020,
+        "n_with_compute": 51,
+        "max_log10C": 23.5,
+        "n_ge_1e25": 0,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2021,
+        "n_with_compute": 88,
+        "max_log10C": 24.31,
+        "n_ge_1e25": 0,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2022,
+        "n_with_compute": 74,
+        "max_log10C": 24.44,
+        "n_ge_1e25": 0,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2023,
+        "n_with_compute": 170,
+        "max_log10C": 25.7,
+        "n_ge_1e25": 4,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2024,
+        "n_with_compute": 193,
+        "max_log10C": 25.58,
+        "n_ge_1e25": 6,
+        "n_ge_1e26": 0
+      },
+      {
+        "year": 2025,
+        "n_with_compute": 150,
+        "max_log10C": 26.7,
+        "n_ge_1e25": 9,
+        "n_ge_1e26": 3
+      },
+      {
+        "year": 2026,
+        "n_with_compute": 35,
+        "max_log10C": 26.97,
+        "n_ge_1e25": 9,
+        "n_ge_1e26": 1
+      }
+    ],
+    "frontier_growth_dex_per_year": 0.721,
+    "frontier_growth_factor_per_year": 5.26,
+    "r2": 0.9419
+  }
+}

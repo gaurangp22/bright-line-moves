@@ -1,0 +1,1926 @@
+{
+  "version": "3.0",
+  "generated_at_utc": "2026-12-05T13:53:49.620Z",
+  "note": "Forward Monte Carlo projections (2027-2031) strictly separated from observed 2019-2026 empirical data. Includes both Fixed Hazard Floor and Moving Top-25% Frontier targets.",
+  "mc_draws_per_scenario": 400,
+  "scenarios": [
+    {
+      "id": "S1_Ho_Pretraining_Baseline",
+      "label": "S1: Historical Pre-Training Pace (Ho et al. / MMLU)",
+      "description": "Algorithmic efficiency halves compute every ~8 mo (0.45 dex/yr); frontier compute grows 4x/yr; modest test-time variance.",
+      "objective": "fixed",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.45,
+          0.08
+        ],
+        "implied_halving_months": 8,
+        "frontier_growth_dex_yr": 0.6,
+        "non_pretrain_sd_dex": 0.2
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.54,
+          "p10_log10C": 24.44,
+          "p90_log10C": 24.64
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 24.09,
+          "p10_log10C": 23.89,
+          "p90_log10C": 24.29
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 23.63,
+          "p10_log10C": 23.33,
+          "p90_log10C": 23.93
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 23.18,
+          "p10_log10C": 22.77,
+          "p90_log10C": 23.58
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 22.72,
+          "p10_log10C": 22.21,
+          "p90_log10C": 23.22
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.5898,
+          "recall_p10_p90": [
+            0.4977,
+            0.6759
+          ],
+          "fpr_mean": 0.0028,
+          "f1_mean": 0.7394,
+          "loss_alpha3_mean": 0.9875,
+          "yr5_recall_mean": 0.7001,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 115.5
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.887,
+          "recall_p10_p90": [
+            0.8175,
+            0.9391
+          ],
+          "fpr_mean": 0.0282,
+          "f1_mean": 0.9356,
+          "loss_alpha3_mean": 0.2774,
+          "yr5_recall_mean": 0.9699,
+          "yr5_fpr_mean": 0.0397,
+          "yr5_screened_models_mean": 160.1
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9706,
+          "recall_p10_p90": [
+            0.9446,
+            0.9913
+          ],
+          "fpr_mean": 0.1137,
+          "f1_mean": 0.9697,
+          "loss_alpha3_mean": 0.0964,
+          "yr5_recall_mean": 0.9976,
+          "yr5_fpr_mean": 0.2178,
+          "yr5_screened_models_mean": 165.1
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.981,
+          "recall_p10_p90": [
+            0.9714,
+            0.9898
+          ],
+          "fpr_mean": 0.0681,
+          "f1_mean": 0.9821,
+          "loss_alpha3_mean": 0.0588,
+          "yr5_recall_mean": 0.9979,
+          "yr5_fpr_mean": 0.0844,
+          "yr5_screened_models_mean": 166
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9775,
+          "recall_p10_p90": [
+            0.9519,
+            0.9935
+          ],
+          "fpr_mean": 0.0768,
+          "f1_mean": 0.979,
+          "loss_alpha3_mean": 0.0692,
+          "yr5_recall_mean": 0.9952,
+          "yr5_fpr_mean": 0.0892,
+          "yr5_screened_models_mean": 164.8
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9819,
+          "recall_p10_p90": [
+            0.964,
+            0.9937
+          ],
+          "fpr_mean": 0.0793,
+          "f1_mean": 0.981,
+          "loss_alpha3_mean": 0.059,
+          "yr5_recall_mean": 0.9968,
+          "yr5_fpr_mean": 0.0933,
+          "yr5_screened_models_mean": 164.8
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9847,
+          "recall_p10_p90": [
+            0.9712,
+            0.9939
+          ],
+          "fpr_mean": 0.081,
+          "f1_mean": 0.9822,
+          "loss_alpha3_mean": 0.0527,
+          "yr5_recall_mean": 0.9978,
+          "yr5_fpr_mean": 0.0933,
+          "yr5_screened_models_mean": 164.8
+        }
+      }
+    },
+    {
+      "id": "S2_Controlled_ECI_Pace",
+      "label": "S2: Controlled 2023-2026 ECI Pace (M2 GPAI)",
+      "description": "Efficiency continues at controlled GPAI ECI pace (~4.2 mo halving, 0.85 dex/yr); frontier compute grows 5.3x/yr; moderate reasoning variance.",
+      "objective": "fixed",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.85,
+          0.14
+        ],
+        "implied_halving_months": 4.2,
+        "frontier_growth_dex_yr": 0.72,
+        "non_pretrain_sd_dex": 0.35
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.15,
+          "p10_log10C": 23.99,
+          "p90_log10C": 24.35
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 23.29,
+          "p10_log10C": 22.97,
+          "p90_log10C": 23.69
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 22.44,
+          "p10_log10C": 21.96,
+          "p90_log10C": 23.04
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 21.59,
+          "p10_log10C": 20.94,
+          "p90_log10C": 22.38
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 20.73,
+          "p10_log10C": 19.93,
+          "p90_log10C": 21.73
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.6313,
+          "recall_p10_p90": [
+            0.5315,
+            0.7199
+          ],
+          "fpr_mean": 0.0021,
+          "f1_mean": 0.7716,
+          "loss_alpha3_mean": 1.0132,
+          "yr5_recall_mean": 0.7999,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 182.4
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.9271,
+          "recall_p10_p90": [
+            0.8988,
+            0.9499
+          ],
+          "fpr_mean": 0.0242,
+          "f1_mean": 0.9608,
+          "loss_alpha3_mean": 0.2025,
+          "yr5_recall_mean": 0.9988,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 227.7
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9255,
+          "recall_p10_p90": [
+            0.8992,
+            0.949
+          ],
+          "fpr_mean": 0.0294,
+          "f1_mean": 0.9596,
+          "loss_alpha3_mean": 0.2082,
+          "yr5_recall_mean": 0.9978,
+          "yr5_fpr_mean": 0.0025,
+          "yr5_screened_models_mean": 227.5
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9924,
+          "recall_p10_p90": [
+            0.9877,
+            0.997
+          ],
+          "fpr_mean": 0.0755,
+          "f1_mean": 0.9928,
+          "loss_alpha3_mean": 0.0271,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 228
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.985,
+          "recall_p10_p90": [
+            0.9762,
+            0.9926
+          ],
+          "fpr_mean": 0.0652,
+          "f1_mean": 0.9894,
+          "loss_alpha3_mean": 0.0468,
+          "yr5_recall_mean": 0.9997,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 227.9
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9889,
+          "recall_p10_p90": [
+            0.9824,
+            0.9954
+          ],
+          "fpr_mean": 0.0691,
+          "f1_mean": 0.9912,
+          "loss_alpha3_mean": 0.0364,
+          "yr5_recall_mean": 0.9998,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 227.9
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9914,
+          "recall_p10_p90": [
+            0.9858,
+            0.9956
+          ],
+          "fpr_mean": 0.0717,
+          "f1_mean": 0.9923,
+          "loss_alpha3_mean": 0.0297,
+          "yr5_recall_mean": 0.9999,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 227.9
+        }
+      }
+    },
+    {
+      "id": "S3_Inference_Distillation_Decoupling",
+      "label": "S3: Inference-Time & Distillation Decoupling",
+      "description": "Heavy test-time compute (Snell et al.) + distillation decouple capability from pre-training FLOPs (1.25 dex/yr, high dispersion).",
+      "objective": "fixed",
+      "parameters": {
+        "lambda_dex_yr": [
+          1.25,
+          0.2
+        ],
+        "implied_halving_months": 2.9,
+        "frontier_growth_dex_yr": 0.4,
+        "non_pretrain_sd_dex": 0.65
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 23.78,
+          "p10_log10C": 23.49,
+          "p90_log10C": 24.01
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 22.56,
+          "p10_log10C": 21.98,
+          "p90_log10C": 23.02
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 21.33,
+          "p10_log10C": 20.47,
+          "p90_log10C": 22.03
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 20.11,
+          "p10_log10C": 18.96,
+          "p90_log10C": 21.03
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 18.89,
+          "p10_log10C": 17.45,
+          "p90_log10C": 20.04
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.3713,
+          "recall_p10_p90": [
+            0.267,
+            0.4779
+          ],
+          "fpr_mean": 0.0034,
+          "f1_mean": 0.536,
+          "loss_alpha3_mean": 1.7709,
+          "yr5_recall_mean": 0.4675,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 161.7
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.9166,
+          "recall_p10_p90": [
+            0.8852,
+            0.9409
+          ],
+          "fpr_mean": 0.0485,
+          "f1_mean": 0.9546,
+          "loss_alpha3_mean": 0.2371,
+          "yr5_recall_mean": 0.9934,
+          "yr5_fpr_mean": 0.0006,
+          "yr5_screened_models_mean": 343.6
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.8391,
+          "recall_p10_p90": [
+            0.7948,
+            0.8808
+          ],
+          "fpr_mean": 0.0244,
+          "f1_mean": 0.9111,
+          "loss_alpha3_mean": 0.4554,
+          "yr5_recall_mean": 0.9719,
+          "yr5_fpr_mean": 0.0022,
+          "yr5_screened_models_mean": 336.2
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9932,
+          "recall_p10_p90": [
+            0.9891,
+            0.9968
+          ],
+          "fpr_mean": 0.0849,
+          "f1_mean": 0.9939,
+          "loss_alpha3_mean": 0.024,
+          "yr5_recall_mean": 0.9999,
+          "yr5_fpr_mean": 0.0005,
+          "yr5_screened_models_mean": 346
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9738,
+          "recall_p10_p90": [
+            0.9626,
+            0.9832
+          ],
+          "fpr_mean": 0.0695,
+          "f1_mean": 0.9844,
+          "loss_alpha3_mean": 0.078,
+          "yr5_recall_mean": 0.9945,
+          "yr5_fpr_mean": 0.002,
+          "yr5_screened_models_mean": 344.1
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9825,
+          "recall_p10_p90": [
+            0.9746,
+            0.9892
+          ],
+          "fpr_mean": 0.074,
+          "f1_mean": 0.9887,
+          "loss_alpha3_mean": 0.0536,
+          "yr5_recall_mean": 0.9974,
+          "yr5_fpr_mean": 0.002,
+          "yr5_screened_models_mean": 344.1
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9889,
+          "recall_p10_p90": [
+            0.9835,
+            0.9936
+          ],
+          "fpr_mean": 0.0773,
+          "f1_mean": 0.9919,
+          "loss_alpha3_mean": 0.0358,
+          "yr5_recall_mean": 0.9991,
+          "yr5_fpr_mean": 0.002,
+          "yr5_screened_models_mean": 344.1
+        }
+      }
+    },
+    {
+      "id": "S4_Algorithmic_Slowdown",
+      "label": "S4: Algorithmic Slowdown (Stress Test Favoring Static)",
+      "description": "Post-2025 reasoning gains prove a one-off shift; algorithmic progress slows to ~18-mo halving (0.20 dex/yr); pre-training compute dominates.",
+      "objective": "fixed",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.2,
+          0.06
+        ],
+        "implied_halving_months": 18.1,
+        "frontier_growth_dex_yr": 0.55,
+        "non_pretrain_sd_dex": 0.15
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.8,
+          "p10_log10C": 24.73,
+          "p90_log10C": 24.88
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 24.59,
+          "p10_log10C": 24.45,
+          "p90_log10C": 24.75
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 24.39,
+          "p10_log10C": 24.18,
+          "p90_log10C": 24.63
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 24.19,
+          "p10_log10C": 23.9,
+          "p90_log10C": 24.51
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 23.98,
+          "p10_log10C": 23.63,
+          "p90_log10C": 24.39
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.6768,
+          "recall_p10_p90": [
+            0.5717,
+            0.7735
+          ],
+          "fpr_mean": 0.0084,
+          "f1_mean": 0.8019,
+          "loss_alpha3_mean": 0.6049,
+          "yr5_recall_mean": 0.7095,
+          "yr5_fpr_mean": 0.001,
+          "yr5_screened_models_mean": 82.8
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.8838,
+          "recall_p10_p90": [
+            0.7797,
+            0.9654
+          ],
+          "fpr_mean": 0.0606,
+          "f1_mean": 0.9176,
+          "loss_alpha3_mean": 0.2382,
+          "yr5_recall_mean": 0.9208,
+          "yr5_fpr_mean": 0.1302,
+          "yr5_screened_models_mean": 109.3
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9971,
+          "recall_p10_p90": [
+            0.9924,
+            1
+          ],
+          "fpr_mean": 0.4023,
+          "f1_mean": 0.8833,
+          "loss_alpha3_mean": 0.1627,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0.8954,
+          "yr5_screened_models_mean": 129.8
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9638,
+          "recall_p10_p90": [
+            0.9475,
+            0.979
+          ],
+          "fpr_mean": 0.0568,
+          "f1_mean": 0.964,
+          "loss_alpha3_mean": 0.0871,
+          "yr5_recall_mean": 0.9817,
+          "yr5_fpr_mean": 0.1064,
+          "yr5_screened_models_mean": 131
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9733,
+          "recall_p10_p90": [
+            0.9469,
+            0.9923
+          ],
+          "fpr_mean": 0.0828,
+          "f1_mean": 0.9609,
+          "loss_alpha3_mean": 0.0805,
+          "yr5_recall_mean": 0.9832,
+          "yr5_fpr_mean": 0.1485,
+          "yr5_screened_models_mean": 122.2
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9766,
+          "recall_p10_p90": [
+            0.9553,
+            0.9924
+          ],
+          "fpr_mean": 0.0841,
+          "f1_mean": 0.9623,
+          "loss_alpha3_mean": 0.0748,
+          "yr5_recall_mean": 0.9862,
+          "yr5_fpr_mean": 0.1508,
+          "yr5_screened_models_mean": 122.2
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9788,
+          "recall_p10_p90": [
+            0.9621,
+            0.9931
+          ],
+          "fpr_mean": 0.0851,
+          "f1_mean": 0.9631,
+          "loss_alpha3_mean": 0.0712,
+          "yr5_recall_mean": 0.9882,
+          "yr5_fpr_mean": 0.1528,
+          "yr5_screened_models_mean": 122.2
+        }
+      }
+    },
+    {
+      "id": "S5_Hardware_Commoditization",
+      "label": "S5: Hardware Commoditization & Proliferation Shock",
+      "description": "6-mo algorithmic halving (0.60 dex/yr) + rapid hardware cost declines drive a 1.75x/yr surge in model releases.",
+      "objective": "fixed",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.6,
+          0.1
+        ],
+        "implied_halving_months": 6,
+        "frontier_growth_dex_yr": 0.65,
+        "non_pretrain_sd_dex": 0.3
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.4,
+          "p10_log10C": 24.27,
+          "p90_log10C": 24.52
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 23.81,
+          "p10_log10C": 23.54,
+          "p90_log10C": 24.04
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 23.21,
+          "p10_log10C": 22.82,
+          "p90_log10C": 23.57
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 22.61,
+          "p10_log10C": 22.09,
+          "p90_log10C": 23.09
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 22.01,
+          "p10_log10C": 21.36,
+          "p90_log10C": 22.61
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.5962,
+          "recall_p10_p90": [
+            0.4954,
+            0.6905
+          ],
+          "fpr_mean": 0.0023,
+          "f1_mean": 0.7438,
+          "loss_alpha3_mean": 1.0854,
+          "yr5_recall_mean": 0.7343,
+          "yr5_fpr_mean": 0,
+          "yr5_screened_models_mean": 293.3
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.9141,
+          "recall_p10_p90": [
+            0.8676,
+            0.9495
+          ],
+          "fpr_mean": 0.0352,
+          "f1_mean": 0.9526,
+          "loss_alpha3_mean": 0.2338,
+          "yr5_recall_mean": 0.9882,
+          "yr5_fpr_mean": 0.0183,
+          "yr5_screened_models_mean": 394.7
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9517,
+          "recall_p10_p90": [
+            0.9294,
+            0.9747
+          ],
+          "fpr_mean": 0.0688,
+          "f1_mean": 0.9706,
+          "loss_alpha3_mean": 0.1387,
+          "yr5_recall_mean": 0.9966,
+          "yr5_fpr_mean": 0.0784,
+          "yr5_screened_models_mean": 398.2
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9891,
+          "recall_p10_p90": [
+            0.9835,
+            0.9938
+          ],
+          "fpr_mean": 0.0773,
+          "f1_mean": 0.9901,
+          "loss_alpha3_mean": 0.0371,
+          "yr5_recall_mean": 0.9996,
+          "yr5_fpr_mean": 0.0405,
+          "yr5_screened_models_mean": 400
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9838,
+          "recall_p10_p90": [
+            0.9705,
+            0.9936
+          ],
+          "fpr_mean": 0.0827,
+          "f1_mean": 0.987,
+          "loss_alpha3_mean": 0.0519,
+          "yr5_recall_mean": 0.9985,
+          "yr5_fpr_mean": 0.0467,
+          "yr5_screened_models_mean": 399.1
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9873,
+          "recall_p10_p90": [
+            0.9779,
+            0.9945
+          ],
+          "fpr_mean": 0.0866,
+          "f1_mean": 0.9886,
+          "loss_alpha3_mean": 0.0428,
+          "yr5_recall_mean": 0.9991,
+          "yr5_fpr_mean": 0.0488,
+          "yr5_screened_models_mean": 399.1
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9899,
+          "recall_p10_p90": [
+            0.9831,
+            0.9953
+          ],
+          "fpr_mean": 0.0891,
+          "f1_mean": 0.9898,
+          "loss_alpha3_mean": 0.0363,
+          "yr5_recall_mean": 0.9994,
+          "yr5_fpr_mean": 0.0488,
+          "yr5_screened_models_mean": 399.1
+        }
+      }
+    }
+  ],
+  "minimax_regret_loss3": [
+    {
+      "regime": "R1_Static_1e25",
+      "mean_loss3": 1.0924,
+      "max_loss3": 1.7709,
+      "max_regret_loss3": 1.7469,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.9875,
+          "regret": 0.9348
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 1.0132,
+          "regret": 0.9861
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 1.7709,
+          "regret": 1.7469
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.6049,
+          "regret": 0.5337
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 1.0854,
+          "regret": 1.0491
+        }
+      ]
+    },
+    {
+      "regime": "R2_Periodic_24m",
+      "mean_loss3": 0.2378,
+      "max_loss3": 0.2774,
+      "max_regret_loss3": 0.2247,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.2774,
+          "regret": 0.2247
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.2025,
+          "regret": 0.1754
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.2371,
+          "regret": 0.2131
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.2382,
+          "regret": 0.167
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.2338,
+          "regret": 0.1975
+        }
+      ]
+    },
+    {
+      "regime": "R3_Indexed_Fixed045",
+      "mean_loss3": 0.2123,
+      "max_loss3": 0.4554,
+      "max_regret_loss3": 0.4314,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0964,
+          "regret": 0.0437
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.2082,
+          "regret": 0.1811
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.4554,
+          "regret": 0.4314
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.1627,
+          "regret": 0.0915
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.1387,
+          "regret": 0.1024
+        }
+      ]
+    },
+    {
+      "regime": "R4_Capability_Eval",
+      "mean_loss3": 0.0468,
+      "max_loss3": 0.0871,
+      "max_regret_loss3": 0.0159,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0588,
+          "regret": 0.0061
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0271,
+          "regret": 0
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.024,
+          "regret": 0
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0871,
+          "regret": 0.0159
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0371,
+          "regret": 0.0008
+        }
+      ]
+    },
+    {
+      "regime": "R5a_Hybrid_p0",
+      "mean_loss3": 0.0653,
+      "max_loss3": 0.0805,
+      "max_regret_loss3": 0.054,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0692,
+          "regret": 0.0165
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0468,
+          "regret": 0.0197
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.078,
+          "regret": 0.054
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0805,
+          "regret": 0.0093
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0519,
+          "regret": 0.0156
+        }
+      ]
+    },
+    {
+      "regime": "R5b_Hybrid_p50",
+      "mean_loss3": 0.0533,
+      "max_loss3": 0.0748,
+      "max_regret_loss3": 0.0296,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.059,
+          "regret": 0.0063
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0364,
+          "regret": 0.0093
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.0536,
+          "regret": 0.0296
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0748,
+          "regret": 0.0036
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0428,
+          "regret": 0.0065
+        }
+      ]
+    },
+    {
+      "regime": "R5c_Hybrid_p85",
+      "mean_loss3": 0.0451,
+      "max_loss3": 0.0712,
+      "max_regret_loss3": 0.0118,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0527,
+          "regret": 0
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0297,
+          "regret": 0.0026
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.0358,
+          "regret": 0.0118
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0712,
+          "regret": 0
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0363,
+          "regret": 0
+        }
+      ]
+    }
+  ],
+  "frontier_scenarios": [
+    {
+      "id": "S1_Ho_Pretraining_Baseline",
+      "label": "S1: Historical Pre-Training Pace (Ho et al. / MMLU)",
+      "description": "Algorithmic efficiency halves compute every ~8 mo (0.45 dex/yr); frontier compute grows 4x/yr; modest test-time variance.",
+      "objective": "frontier",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.45,
+          0.08
+        ],
+        "implied_halving_months": 8,
+        "frontier_growth_dex_yr": 0.6,
+        "non_pretrain_sd_dex": 0.2
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.55,
+          "p10_log10C": 24.45,
+          "p90_log10C": 24.65
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 24.1,
+          "p10_log10C": 23.9,
+          "p90_log10C": 24.3
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 23.65,
+          "p10_log10C": 23.34,
+          "p90_log10C": 23.95
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 23.2,
+          "p10_log10C": 22.79,
+          "p90_log10C": 23.59
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 22.75,
+          "p10_log10C": 22.24,
+          "p90_log10C": 23.24
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.9339,
+          "recall_p10_p90": [
+            0.9,
+            0.9623
+          ],
+          "fpr_mean": 0.3189,
+          "f1_mean": 0.6506,
+          "loss_alpha3_mean": 0.2886,
+          "yr5_recall_mean": 0.9999,
+          "yr5_fpr_mean": 0.5884,
+          "yr5_screened_models_mean": 114.7
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.9271,
+          "recall_p10_p90": [
+            0.8981,
+            0.954
+          ],
+          "fpr_mean": 0.1712,
+          "f1_mean": 0.7608,
+          "loss_alpha3_mean": 0.1832,
+          "yr5_recall_mean": 0.9936,
+          "yr5_fpr_mean": 0.2705,
+          "yr5_screened_models_mean": 74.9
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9889,
+          "recall_p10_p90": [
+            0.9781,
+            1
+          ],
+          "fpr_mean": 0.7402,
+          "f1_mean": 0.4716,
+          "loss_alpha3_mean": 0.5623,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0.992,
+          "yr5_screened_models_mean": 165
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9086,
+          "recall_p10_p90": [
+            0.8806,
+            0.936
+          ],
+          "fpr_mean": 0.0371,
+          "f1_mean": 0.8998,
+          "loss_alpha3_mean": 0.0968,
+          "yr5_recall_mean": 0.9079,
+          "yr5_fpr_mean": 0.0395,
+          "yr5_screened_models_mean": 166
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.952,
+          "recall_p10_p90": [
+            0.9285,
+            0.973
+          ],
+          "fpr_mean": 0.0596,
+          "f1_mean": 0.8938,
+          "loss_alpha3_mean": 0.0808,
+          "yr5_recall_mean": 0.9526,
+          "yr5_fpr_mean": 0.062,
+          "yr5_screened_models_mean": 66.7
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9546,
+          "recall_p10_p90": [
+            0.9333,
+            0.9748
+          ],
+          "fpr_mean": 0.0603,
+          "f1_mean": 0.8943,
+          "loss_alpha3_mean": 0.0794,
+          "yr5_recall_mean": 0.9554,
+          "yr5_fpr_mean": 0.0626,
+          "yr5_screened_models_mean": 66.7
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9563,
+          "recall_p10_p90": [
+            0.9346,
+            0.9753
+          ],
+          "fpr_mean": 0.0607,
+          "f1_mean": 0.8947,
+          "loss_alpha3_mean": 0.0784,
+          "yr5_recall_mean": 0.9573,
+          "yr5_fpr_mean": 0.0631,
+          "yr5_screened_models_mean": 66.7
+        }
+      }
+    },
+    {
+      "id": "S2_Controlled_ECI_Pace",
+      "label": "S2: Controlled 2023-2026 ECI Pace (M2 GPAI)",
+      "description": "Efficiency continues at controlled GPAI ECI pace (~4.2 mo halving, 0.85 dex/yr); frontier compute grows 5.3x/yr; moderate reasoning variance.",
+      "objective": "frontier",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.85,
+          0.14
+        ],
+        "implied_halving_months": 4.2,
+        "frontier_growth_dex_yr": 0.72,
+        "non_pretrain_sd_dex": 0.35
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.14,
+          "p10_log10C": 23.97,
+          "p90_log10C": 24.34
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 23.29,
+          "p10_log10C": 22.93,
+          "p90_log10C": 23.69
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 22.43,
+          "p10_log10C": 21.9,
+          "p90_log10C": 23.03
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 21.58,
+          "p10_log10C": 20.87,
+          "p90_log10C": 22.37
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 20.72,
+          "p10_log10C": 19.83,
+          "p90_log10C": 21.72
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.9466,
+          "recall_p10_p90": [
+            0.9184,
+            0.9736
+          ],
+          "fpr_mean": 0.4547,
+          "f1_mean": 0.5761,
+          "loss_alpha3_mean": 0.3807,
+          "yr5_recall_mean": 0.9998,
+          "yr5_fpr_mean": 0.7322,
+          "yr5_screened_models_mean": 182.2
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.9158,
+          "recall_p10_p90": [
+            0.8848,
+            0.9454
+          ],
+          "fpr_mean": 0.2125,
+          "f1_mean": 0.7187,
+          "loss_alpha3_mean": 0.2225,
+          "yr5_recall_mean": 0.9852,
+          "yr5_fpr_mean": 0.3186,
+          "yr5_screened_models_mean": 110.7
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9891,
+          "recall_p10_p90": [
+            0.9779,
+            1
+          ],
+          "fpr_mean": 0.804,
+          "f1_mean": 0.4509,
+          "loss_alpha3_mean": 0.6102,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0.997,
+          "yr5_screened_models_mean": 227.5
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.908,
+          "recall_p10_p90": [
+            0.8797,
+            0.9366
+          ],
+          "fpr_mean": 0.0369,
+          "f1_mean": 0.8996,
+          "loss_alpha3_mean": 0.0969,
+          "yr5_recall_mean": 0.907,
+          "yr5_fpr_mean": 0.0374,
+          "yr5_screened_models_mean": 228
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9235,
+          "recall_p10_p90": [
+            0.9012,
+            0.948
+          ],
+          "fpr_mean": 0.0524,
+          "f1_mean": 0.8878,
+          "loss_alpha3_mean": 0.0969,
+          "yr5_recall_mean": 0.9218,
+          "yr5_fpr_mean": 0.0528,
+          "yr5_screened_models_mean": 89.5
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9333,
+          "recall_p10_p90": [
+            0.9086,
+            0.9563
+          ],
+          "fpr_mean": 0.0535,
+          "f1_mean": 0.8916,
+          "loss_alpha3_mean": 0.0904,
+          "yr5_recall_mean": 0.9307,
+          "yr5_fpr_mean": 0.054,
+          "yr5_screened_models_mean": 89.5
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9406,
+          "recall_p10_p90": [
+            0.9189,
+            0.9616
+          ],
+          "fpr_mean": 0.0542,
+          "f1_mean": 0.8945,
+          "loss_alpha3_mean": 0.0854,
+          "yr5_recall_mean": 0.9389,
+          "yr5_fpr_mean": 0.0546,
+          "yr5_screened_models_mean": 89.5
+        }
+      }
+    },
+    {
+      "id": "S3_Inference_Distillation_Decoupling",
+      "label": "S3: Inference-Time & Distillation Decoupling",
+      "description": "Heavy test-time compute (Snell et al.) + distillation decouple capability from pre-training FLOPs (1.25 dex/yr, high dispersion).",
+      "objective": "frontier",
+      "parameters": {
+        "lambda_dex_yr": [
+          1.25,
+          0.2
+        ],
+        "implied_halving_months": 2.9,
+        "frontier_growth_dex_yr": 0.4,
+        "non_pretrain_sd_dex": 0.65
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 23.75,
+          "p10_log10C": 23.5,
+          "p90_log10C": 23.99
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 22.5,
+          "p10_log10C": 21.99,
+          "p90_log10C": 22.97
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 21.24,
+          "p10_log10C": 20.49,
+          "p90_log10C": 21.96
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 19.99,
+          "p10_log10C": 18.99,
+          "p90_log10C": 20.95
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 18.74,
+          "p10_log10C": 17.49,
+          "p90_log10C": 19.93
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.7894,
+          "recall_p10_p90": [
+            0.6871,
+            0.8772
+          ],
+          "fpr_mean": 0.2093,
+          "f1_mean": 0.6579,
+          "loss_alpha3_mean": 0.316,
+          "yr5_recall_mean": 0.9084,
+          "yr5_fpr_mean": 0.3295,
+          "yr5_screened_models_mean": 164.8
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.7513,
+          "recall_p10_p90": [
+            0.6943,
+            0.8026
+          ],
+          "fpr_mean": 0.1422,
+          "f1_mean": 0.6913,
+          "loss_alpha3_mean": 0.2946,
+          "yr5_recall_mean": 0.8247,
+          "yr5_fpr_mean": 0.1855,
+          "yr5_screened_models_mean": 120.3
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9665,
+          "recall_p10_p90": [
+            0.9502,
+            0.9806
+          ],
+          "fpr_mean": 0.736,
+          "f1_mean": 0.4662,
+          "loss_alpha3_mean": 0.5757,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0.965,
+          "yr5_screened_models_mean": 337
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.8992,
+          "recall_p10_p90": [
+            0.8736,
+            0.9213
+          ],
+          "fpr_mean": 0.0412,
+          "f1_mean": 0.8896,
+          "loss_alpha3_mean": 0.1071,
+          "yr5_recall_mean": 0.9008,
+          "yr5_fpr_mean": 0.0412,
+          "yr5_screened_models_mean": 346
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.818,
+          "recall_p10_p90": [
+            0.7842,
+            0.8487
+          ],
+          "fpr_mean": 0.0452,
+          "f1_mean": 0.8378,
+          "loss_alpha3_mean": 0.1716,
+          "yr5_recall_mean": 0.8182,
+          "yr5_fpr_mean": 0.0457,
+          "yr5_screened_models_mean": 126
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.86,
+          "recall_p10_p90": [
+            0.8302,
+            0.8876
+          ],
+          "fpr_mean": 0.047,
+          "f1_mean": 0.8601,
+          "loss_alpha3_mean": 0.1411,
+          "yr5_recall_mean": 0.8602,
+          "yr5_fpr_mean": 0.0475,
+          "yr5_screened_models_mean": 126
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.8893,
+          "recall_p10_p90": [
+            0.8616,
+            0.9153
+          ],
+          "fpr_mean": 0.0483,
+          "f1_mean": 0.8749,
+          "loss_alpha3_mean": 0.1199,
+          "yr5_recall_mean": 0.889,
+          "yr5_fpr_mean": 0.0488,
+          "yr5_screened_models_mean": 126
+        }
+      }
+    },
+    {
+      "id": "S4_Algorithmic_Slowdown",
+      "label": "S4: Algorithmic Slowdown (Stress Test Favoring Static)",
+      "description": "Post-2025 reasoning gains prove a one-off shift; algorithmic progress slows to ~18-mo halving (0.20 dex/yr); pre-training compute dominates.",
+      "objective": "frontier",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.2,
+          0.06
+        ],
+        "implied_halving_months": 18.1,
+        "frontier_growth_dex_yr": 0.55,
+        "non_pretrain_sd_dex": 0.15
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.79,
+          "p10_log10C": 24.73,
+          "p90_log10C": 24.87
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 24.59,
+          "p10_log10C": 24.45,
+          "p90_log10C": 24.74
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 24.38,
+          "p10_log10C": 24.18,
+          "p90_log10C": 24.61
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 24.18,
+          "p10_log10C": 23.91,
+          "p90_log10C": 24.48
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 23.97,
+          "p10_log10C": 23.63,
+          "p90_log10C": 24.36
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.92,
+          "recall_p10_p90": [
+            0.8794,
+            0.9577
+          ],
+          "fpr_mean": 0.2616,
+          "f1_mean": 0.6849,
+          "loss_alpha3_mean": 0.2558,
+          "yr5_recall_mean": 0.9995,
+          "yr5_fpr_mean": 0.5179,
+          "yr5_screened_models_mean": 83.5
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.923,
+          "recall_p10_p90": [
+            0.8914,
+            0.9521
+          ],
+          "fpr_mean": 0.1538,
+          "f1_mean": 0.7749,
+          "loss_alpha3_mean": 0.1731,
+          "yr5_recall_mean": 0.9939,
+          "yr5_fpr_mean": 0.2485,
+          "yr5_screened_models_mean": 56.8
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9877,
+          "recall_p10_p90": [
+            0.9746,
+            1
+          ],
+          "fpr_mean": 0.7059,
+          "f1_mean": 0.4819,
+          "loss_alpha3_mean": 0.538,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0.9885,
+          "yr5_screened_models_mean": 129.9
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9139,
+          "recall_p10_p90": [
+            0.8833,
+            0.9462
+          ],
+          "fpr_mean": 0.0349,
+          "f1_mean": 0.9054,
+          "loss_alpha3_mean": 0.091,
+          "yr5_recall_mean": 0.9166,
+          "yr5_fpr_mean": 0.0337,
+          "yr5_screened_models_mean": 131
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9583,
+          "recall_p10_p90": [
+            0.9369,
+            0.9784
+          ],
+          "fpr_mean": 0.0579,
+          "f1_mean": 0.899,
+          "loss_alpha3_mean": 0.0747,
+          "yr5_recall_mean": 0.9596,
+          "yr5_fpr_mean": 0.0567,
+          "yr5_screened_models_mean": 52.6
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9598,
+          "recall_p10_p90": [
+            0.9385,
+            0.9822
+          ],
+          "fpr_mean": 0.0583,
+          "f1_mean": 0.8993,
+          "loss_alpha3_mean": 0.0738,
+          "yr5_recall_mean": 0.9609,
+          "yr5_fpr_mean": 0.057,
+          "yr5_screened_models_mean": 52.6
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.961,
+          "recall_p10_p90": [
+            0.9401,
+            0.9831
+          ],
+          "fpr_mean": 0.0586,
+          "f1_mean": 0.8994,
+          "loss_alpha3_mean": 0.0732,
+          "yr5_recall_mean": 0.962,
+          "yr5_fpr_mean": 0.0575,
+          "yr5_screened_models_mean": 52.6
+        }
+      }
+    },
+    {
+      "id": "S5_Hardware_Commoditization",
+      "label": "S5: Hardware Commoditization & Proliferation Shock",
+      "description": "6-mo algorithmic halving (0.60 dex/yr) + rapid hardware cost declines drive a 1.75x/yr surge in model releases.",
+      "objective": "frontier",
+      "parameters": {
+        "lambda_dex_yr": [
+          0.6,
+          0.1
+        ],
+        "implied_halving_months": 6,
+        "frontier_growth_dex_yr": 0.65,
+        "non_pretrain_sd_dex": 0.3
+      },
+      "iso_compute_trajectory": [
+        {
+          "horizon_years": 1,
+          "calendar_year": 2027.5,
+          "median_log10C": 24.4,
+          "p10_log10C": 24.29,
+          "p90_log10C": 24.53
+        },
+        {
+          "horizon_years": 2,
+          "calendar_year": 2028.5,
+          "median_log10C": 23.8,
+          "p10_log10C": 23.57,
+          "p90_log10C": 24.06
+        },
+        {
+          "horizon_years": 3,
+          "calendar_year": 2029.5,
+          "median_log10C": 23.2,
+          "p10_log10C": 22.86,
+          "p90_log10C": 23.6
+        },
+        {
+          "horizon_years": 4,
+          "calendar_year": 2030.5,
+          "median_log10C": 22.6,
+          "p10_log10C": 22.15,
+          "p90_log10C": 23.13
+        },
+        {
+          "horizon_years": 5,
+          "calendar_year": 2031.5,
+          "median_log10C": 22,
+          "p10_log10C": 21.44,
+          "p90_log10C": 22.66
+        }
+      ],
+      "regimes": {
+        "R1_Static_1e25": {
+          "recall_mean": 0.9529,
+          "recall_p10_p90": [
+            0.9277,
+            0.9754
+          ],
+          "fpr_mean": 0.3958,
+          "f1_mean": 0.6135,
+          "loss_alpha3_mean": 0.3316,
+          "yr5_recall_mean": 0.9995,
+          "yr5_fpr_mean": 0.6428,
+          "yr5_screened_models_mean": 293
+        },
+        "R2_Periodic_24m": {
+          "recall_mean": 0.9285,
+          "recall_p10_p90": [
+            0.9026,
+            0.9513
+          ],
+          "fpr_mean": 0.1965,
+          "f1_mean": 0.7396,
+          "loss_alpha3_mean": 0.201,
+          "yr5_recall_mean": 0.9864,
+          "yr5_fpr_mean": 0.2876,
+          "yr5_screened_models_mean": 185.3
+        },
+        "R3_Indexed_Fixed045": {
+          "recall_mean": 0.9928,
+          "recall_p10_p90": [
+            0.9865,
+            0.9973
+          ],
+          "fpr_mean": 0.8184,
+          "f1_mean": 0.4488,
+          "loss_alpha3_mean": 0.6177,
+          "yr5_recall_mean": 1,
+          "yr5_fpr_mean": 0.9943,
+          "yr5_screened_models_mean": 398.3
+        },
+        "R4_Capability_Eval": {
+          "recall_mean": 0.9066,
+          "recall_p10_p90": [
+            0.8864,
+            0.925
+          ],
+          "fpr_mean": 0.0378,
+          "f1_mean": 0.898,
+          "loss_alpha3_mean": 0.0988,
+          "yr5_recall_mean": 0.905,
+          "yr5_fpr_mean": 0.0371,
+          "yr5_screened_models_mean": 400
+        },
+        "R5a_Hybrid_p0": {
+          "recall_mean": 0.9338,
+          "recall_p10_p90": [
+            0.9159,
+            0.9505
+          ],
+          "fpr_mean": 0.0554,
+          "f1_mean": 0.8899,
+          "loss_alpha3_mean": 0.0914,
+          "yr5_recall_mean": 0.9341,
+          "yr5_fpr_mean": 0.0555,
+          "yr5_screened_models_mean": 158.9
+        },
+        "R5b_Hybrid_p50": {
+          "recall_mean": 0.9412,
+          "recall_p10_p90": [
+            0.9258,
+            0.9571
+          ],
+          "fpr_mean": 0.0562,
+          "f1_mean": 0.8927,
+          "loss_alpha3_mean": 0.0864,
+          "yr5_recall_mean": 0.9411,
+          "yr5_fpr_mean": 0.0562,
+          "yr5_screened_models_mean": 158.9
+        },
+        "R5c_Hybrid_p85": {
+          "recall_mean": 0.9459,
+          "recall_p10_p90": [
+            0.9307,
+            0.9599
+          ],
+          "fpr_mean": 0.0568,
+          "f1_mean": 0.8945,
+          "loss_alpha3_mean": 0.0833,
+          "yr5_recall_mean": 0.946,
+          "yr5_fpr_mean": 0.0567,
+          "yr5_screened_models_mean": 158.9
+        }
+      }
+    }
+  ],
+  "frontier_minimax_regret_loss3": [
+    {
+      "regime": "R1_Static_1e25",
+      "mean_loss3": 0.3145,
+      "max_loss3": 0.3807,
+      "max_regret_loss3": 0.2953,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.2886,
+          "regret": 0.2102
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.3807,
+          "regret": 0.2953
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.316,
+          "regret": 0.2089
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.2558,
+          "regret": 0.1826
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.3316,
+          "regret": 0.2483
+        }
+      ]
+    },
+    {
+      "regime": "R2_Periodic_24m",
+      "mean_loss3": 0.2149,
+      "max_loss3": 0.2946,
+      "max_regret_loss3": 0.1875,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.1832,
+          "regret": 0.1048
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.2225,
+          "regret": 0.1371
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.2946,
+          "regret": 0.1875
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.1731,
+          "regret": 0.0999
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.201,
+          "regret": 0.1177
+        }
+      ]
+    },
+    {
+      "regime": "R3_Indexed_Fixed045",
+      "mean_loss3": 0.5808,
+      "max_loss3": 0.6177,
+      "max_regret_loss3": 0.5344,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.5623,
+          "regret": 0.4839
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.6102,
+          "regret": 0.5248
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.5757,
+          "regret": 0.4686
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.538,
+          "regret": 0.4648
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.6177,
+          "regret": 0.5344
+        }
+      ]
+    },
+    {
+      "regime": "R4_Capability_Eval",
+      "mean_loss3": 0.0981,
+      "max_loss3": 0.1071,
+      "max_regret_loss3": 0.0184,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0968,
+          "regret": 0.0184
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0969,
+          "regret": 0.0115
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.1071,
+          "regret": 0
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.091,
+          "regret": 0.0178
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0988,
+          "regret": 0.0155
+        }
+      ]
+    },
+    {
+      "regime": "R5a_Hybrid_p0",
+      "mean_loss3": 0.1031,
+      "max_loss3": 0.1716,
+      "max_regret_loss3": 0.0645,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0808,
+          "regret": 0.0024
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0969,
+          "regret": 0.0115
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.1716,
+          "regret": 0.0645
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0747,
+          "regret": 0.0015
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0914,
+          "regret": 0.0081
+        }
+      ]
+    },
+    {
+      "regime": "R5b_Hybrid_p50",
+      "mean_loss3": 0.0942,
+      "max_loss3": 0.1411,
+      "max_regret_loss3": 0.034,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0794,
+          "regret": 0.001
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0904,
+          "regret": 0.005
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.1411,
+          "regret": 0.034
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0738,
+          "regret": 0.0006
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0864,
+          "regret": 0.0031
+        }
+      ]
+    },
+    {
+      "regime": "R5c_Hybrid_p85",
+      "mean_loss3": 0.088,
+      "max_loss3": 0.1199,
+      "max_regret_loss3": 0.0128,
+      "by_scenario": [
+        {
+          "scenario": "S1_Ho_Pretraining_Baseline",
+          "loss3": 0.0784,
+          "regret": 0
+        },
+        {
+          "scenario": "S2_Controlled_ECI_Pace",
+          "loss3": 0.0854,
+          "regret": 0
+        },
+        {
+          "scenario": "S3_Inference_Distillation_Decoupling",
+          "loss3": 0.1199,
+          "regret": 0.0128
+        },
+        {
+          "scenario": "S4_Algorithmic_Slowdown",
+          "loss3": 0.0732,
+          "regret": 0
+        },
+        {
+          "scenario": "S5_Hardware_Commoditization",
+          "loss3": 0.0833,
+          "regret": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compute thresholds in AI regulation: data explorer</title>
+  <style>
+    :root {
+      --bg: #FBFAF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F5F3EE;
+      --border: #E4E0D8;
+      --border-strong: #C9C3B7;
+      --text: #1C1B19;
+      --text-secondary: #4A4741;
+      --text-muted: #77736B;
+      --navy: #1C1B19;
+      --accent: #2F5D8C;
+      --accent-soft: #E6EDF4;
+      --blue: #2F5D8C;
+      --indigo: #6B4E7A;
+      --amber: #A8741F;
+      --amber-soft: #F6EEDD;
+      --crimson: #A8423A;
+      --crimson-soft: #F5E4E1;
+      --serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #161513;
+      --surface: #1D1C1A;
+      --surface-alt: #24231F;
+      --border: #34322D;
+      --border-strong: #4A4740;
+      --text: #ECE9E2;
+      --text-secondary: #C4C0B6;
+      --text-muted: #8F8A80;
+      --navy: #ECE9E2;
+      --accent: #8DB3DA;
+      --accent-soft: rgba(141,179,218,0.12);
+      --blue: #8DB3DA;
+      --indigo: #B79AC6;
+      --amber: #D9AA55;
+      --amber-soft: rgba(217,170,85,0.12);
+      --crimson: #D9837A;
+      --crimson-soft: rgba(217,131,122,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; font-size: 15px; }
+    a { color: var(--accent); }
+    code { font-family: var(--mono); font-size: 0.86em; }
+
+    .topbar { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 0 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .brand { font-family: var(--serif); font-size: 1rem; padding: 16px 0 12px; color: var(--text); }
+    .nav-tabs { display: flex; gap: 22px; overflow-x: auto; }
+    .nav-tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); padding: 16px 0 11px; font: inherit; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--text); border-bottom-color: var(--text); }
+    .theme-btn { background: none; border: 1px solid var(--border-strong); color: var(--text-secondary); border-radius: 3px; padding: 4px 10px; font: inherit; font-size: 0.8rem; cursor: pointer; margin-bottom: 10px; }
+    .theme-btn:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .hero { padding: 44px 28px 8px; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; margin: 0 0 14px; max-width: 820px; letter-spacing: -0.01em; }
+    .hero p { margin: 0 0 30px; color: var(--text-secondary); max-width: 700px; font-size: 1rem; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--text); border-bottom: 1px solid var(--border); }
+    @media (max-width: 860px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); } .hkpi:nth-child(3) { padding-left: 0; border-left: none; } .hkpi:nth-child(n+3) { border-top: 1px solid var(--border); } }
+    .hkpi { padding: 14px 18px 16px 0; }
+    .hkpi + .hkpi { padding-left: 18px; border-left: 1px solid var(--border); }
+    .hkpi-label { font-size: 0.8rem; color: var(--text-muted); }
+    .hkpi-val { font-family: var(--serif); font-size: 1.9rem; font-variant-numeric: tabular-nums; margin: 2px 0; }
+    .hkpi-sub { font-size: 0.8rem; color: var(--text-secondary); }
+
+    .main { max-width: 1180px; margin: 0 auto; padding: 30px 28px 64px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-head { margin: 6px 0 22px; }
+    .section-head h2 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 1.55rem; }
+    .section-head p { margin: 0; color: var(--text-secondary); max-width: 720px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: start; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .grid-sim { display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: start; }
+    @media (max-width: 1020px) { .grid-2, .grid-2-eq, .grid-sim { grid-template-columns: 1fr; } }
+
+    .card { margin-bottom: 36px; }
+    .card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .card-title h3 { margin: 0; font-size: 0.98rem; font-weight: 600; }
+    .pill-tag { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+    .pill-emp, .pill-proj { color: var(--text-muted); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; align-items: center; }
+    .chip { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); padding: 4px 10px; border-radius: 3px; font: inherit; font-size: 0.82rem; cursor: pointer; }
+    .chip:hover { border-color: var(--text-muted); color: var(--text); }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .sep { width: 1px; height: 18px; background: var(--border-strong); margin: 0 6px; }
+    select { font: inherit; }
+
+    .control { margin-bottom: 16px; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+    .control label span { font-family: var(--mono); color: var(--text-secondary); font-size: 0.82rem; }
+    .control input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .control small { display: block; color: var(--text-muted); font-size: 0.78rem; line-height: 1.4; }
+
+    .callout { padding: 10px 0 10px 14px; font-size: 0.88rem; margin-bottom: 18px; border-left: 2px solid var(--border-strong); color: var(--text-secondary); }
+    .callout strong { color: var(--text); font-weight: 600; }
+    .callout.warn { border-left-color: var(--amber); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 7px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; padding-left: 0; }
+    thead th { border-top: 1px solid var(--text); border-bottom: 1px solid var(--text-muted); font-weight: 600; color: var(--text); }
+    tbody tr:last-child td { border-bottom: 1px solid var(--text); }
+    tbody td { border-bottom: 1px solid var(--surface-alt); }
+    tr.highlight td { background: var(--accent-soft); }
+
+    .badge { font-size: 0.8rem; }
+    .b-good { color: var(--accent); }
+    .b-warn { color: var(--amber); }
+    .b-bad { color: var(--crimson); }
+
+    .chart-box { position: relative; width: 100%; }
+    canvas { width: 100%; display: block; }
+    .tooltip { position: absolute; pointer-events: none; z-index: 30; display: none; background: var(--surface); color: var(--text); padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 3px; font-size: 0.8rem; min-width: 220px; line-height: 1.45; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .tooltip .tt-title { font-weight: 600; margin-bottom: 4px; color: var(--text) !important; }
+    .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; }
+    .tooltip .tt-k { color: var(--text-muted); }
+    .tooltip .tt-v { font-family: var(--mono); }
+
+    .mini-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 18px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    @media (max-width: 720px) { .mini-kpis { grid-template-columns: repeat(2, 1fr); } .mkpi:nth-child(3) { padding-left: 0; border-left: none; } }
+    .mkpi { padding: 10px 12px 10px 0; }
+    .mkpi + .mkpi { padding-left: 12px; border-left: 1px solid var(--border); }
+    .mkpi-l { font-size: 0.78rem; color: var(--text-muted); }
+    .mkpi-v { font-family: var(--serif); font-size: 1.35rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .mkpi-s { font-size: 0.76rem; color: var(--text-secondary); }
+
+    pre.bibtex { background: var(--surface-alt); color: var(--text); padding: 14px; border: 1px solid var(--border); font-family: var(--mono); font-size: 0.8rem; overflow-x: auto; line-height: 1.5; }
+    .btn-primary { background: none; color: var(--text); border: 1px solid var(--border-strong); border-radius: 3px; padding: 4px 10px; font: inherit; font-size: 0.82rem; cursor: pointer; }
+    .btn-primary:hover { border-color: var(--text-muted); }
+    .prose p { font-size: 0.92rem; color: var(--text-secondary); }
+    .prose p strong { color: var(--text); font-weight: 600; }
+
+    footer { max-width: 1180px; margin: 0 auto; border-top: 1px solid var(--border); padding: 20px 28px 40px; font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Compute thresholds in AI regulation</div>
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" onclick="switchTab('empirical', this)">Compute and capability</button>
+      <button class="nav-tab" onclick="switchTab('mnar', this)">Disclosure</button>
+      <button class="nav-tab" onclick="switchTab('backtest', this)">Backtests</button>
+      <button class="nav-tab" onclick="switchTab('simulator', this)">Scenarios</button>
+      <button class="nav-tab" onclick="switchTab('manuscript', this)">Paper and code</button>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Dark</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>How quickly do compute thresholds in AI regulation go out of date?</h1>
+    <p>The EU AI Act presumes systemic risk above 10<sup>25</sup> training FLOP; California's SB 53 uses 10<sup>26</sup>. This page lets you explore the data behind a paper testing whether those lines still pick out the most capable models, using Epoch AI records for 2019–2026.</p>
+    <div class="hero-kpis">
+      <div class="hkpi">
+        <div class="hkpi-label">Compute needed for a fixed capability halves every</div>
+        <div class="hkpi-val">4.2 months</div>
+        <div class="hkpi-sub">with architecture controls (2.6 without)</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-label">Closed-weight models with public compute, 2026</div>
+        <div class="hkpi-val">1 of 60</div>
+        <div class="hkpi-sub">down from 5 of 17 in 2023</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-label">Accuracy of the 10²⁵ rule since mid-2024</div>
+        <div class="hkpi-val">MCC 0.16</div>
+        <div class="hkpi-sub">0 is chance, 1 is perfect</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-label">Two-tier rule, worst-case regret vs. static</div>
+        <div class="hkpi-val">−78 to −97%</div>
+        <div class="hkpi-sub">across five 2027–2031 scenarios</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ====================================================================== -->
+  <!-- TAB 1: EMPIRICAL LANDSCAPE -->
+  <!-- ====================================================================== -->
+  <section id="tab-empirical" class="view active">
+    <div class="section-head">
+      <div>
+        <h2>Training compute and measured capability</h2>
+        <p>98 general-purpose models with a known training-compute estimate, plotted against the Epoch Capabilities Index (ECI). Colour shows release year: <span style="color:#2F5D8C">2023</span>, <span style="color:#3A7D6B">2024</span>, <span style="color:#B8862B">2025</span>, <span style="color:#A8423A">2026</span>. Filled points are open-weight, hollow points closed-weight, diamonds reasoning models. Hover a point for details.</p>
+      </div>
+      
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>Compute vs. ECI</h3>
+        <span id="scatterStats" class="pill-tag">Showing 98 models</span>
+      </div>
+      <div class="toolbar">
+        <button class="chip active" data-filter="all" onclick="setScatterFilter('all', this)">All (98)</button>
+        <button class="chip" data-filter="2023" onclick="setScatterFilter('2023', this)">2023</button>
+        <button class="chip" data-filter="2024" onclick="setScatterFilter('2024', this)">2024</button>
+        <button class="chip" data-filter="2025" onclick="setScatterFilter('2025', this)">2025</button>
+        <button class="chip" data-filter="2026" onclick="setScatterFilter('2026', this)">2026</button>
+        <span class="sep"></span>
+        <button class="chip" data-filter="open" onclick="setScatterFilter('open', this)">Open weights</button>
+        <button class="chip" data-filter="closed" onclick="setScatterFilter('closed', this)">Closed weights</button>
+        <button class="chip" data-filter="moe" onclick="setScatterFilter('moe', this)">Mixture-of-experts (38)</button>
+        <button class="chip" data-filter="reas" onclick="setScatterFilter('reas', this)">Reasoning models</button>
+        <span class="sep"></span>
+        <label style="font-size:0.79rem;font-weight:600;color:var(--text-secondary);display:flex;align-items:center;gap:6px;">
+          Threshold line
+          <select id="statLineSel" onchange="drawScatter()" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:600;font-size:0.78rem;">
+            <option value="25">10²⁵ FLOP (EU AI Act)</option>
+            <option value="26">10²⁶ FLOP (CA SB 53)</option>
+            <option value="24">10²⁴ FLOP</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-box">
+        <canvas id="scatterCanvas" height="430"></canvas>
+        <div id="scatterTooltip" class="tooltip"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <h3>Halving time of compute needed for a fixed capability</h3>
+          <span class="pill-tag">months, 95% CI</span>
+        </div>
+        <canvas id="forestCanvas" height="410"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h3>What if compute estimates are noisy?</h3>
+          
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:0;">
+          Error in compute estimates biases the halving time downward. Set the assumed error to see the corrected estimate.
+        </p>
+        <div class="control">
+          <label>Assumed compute error (σ<sub>u</sub>) <span id="eivLabel">0.25 dex (1.78×)</span></label>
+          <input id="eivSlider" type="range" min="0" max="4" step="1" value="2" oninput="updateEIV()" />
+          <small>Epoch AI estimates typically carry 1.5–3× uncertainty (0.18–0.45 dex).</small>
+        </div>
+        <div class="mini-kpis" style="grid-template-columns:1fr 1fr;">
+          <div class="mkpi"><div class="mkpi-l">Reliability κ</div><div class="mkpi-v" id="eivKappa">—</div></div>
+          <div class="mkpi"><div class="mkpi-l">Corrected halving time</div><div class="mkpi-v" id="eivHL" style="color:var(--accent)">—</div></div>
+          <div class="mkpi"><div class="mkpi-l">Corrected β<sub>C</sub></div><div class="mkpi-v" id="eivBC">—</div></div>
+          <div class="mkpi"><div class="mkpi-l">Corrected β<sub>t</sub></div><div class="mkpi-v" id="eivBT">—</div></div>
+        </div>
+        <div class="callout" style="margin-bottom:0;font-size:0.81rem;">
+          Dropping any one of the 12 largest developers changes the uncontrolled estimate only within <strong>2.5–3.0 months</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 2: OBSERVABILITY CRISIS & MANSKI MNAR BOUNDS -->
+  <!-- ====================================================================== -->
+  <section id="tab-mnar" class="view">
+    <div class="section-head">
+      <div>
+        <h2>Who still discloses compute?</h2>
+        <p>Public compute figures have almost disappeared for closed-weight models. Because the missing models are not a random subset, the coverage of the 10<sup>25</sup> rule can only be bounded, not estimated. The slider below shows how the answer depends on what you assume about them.</p>
+      </div>
+      
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-title">
+          <h3>Share of models with a public compute estimate</h3>
+          
+        </div>
+        <canvas id="discCanvas" height="310"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h3>Bounding coverage of the 10²⁵ rule, 2024–2026</h3>
+          
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:0;">
+          Of the 165 models scoring ECI ≥ 130 in 2024–2026, 100 are closed-weight with no public compute. What share of them do you assume is above 10²⁵ FLOP?
+        </p>
+        <div class="control">
+          <label>Assumed share above 10²⁵ <span id="qClosedVal">50%</span></label>
+          <input id="qClosedSlider" type="range" min="0" max="100" step="5" value="50" oninput="updateManski()" />
+          <small>0% gives the lower bound and 100% the upper bound. Many closed releases are small "mini" or "flash" tiers, so the truth is likely in between.</small>
+        </div>
+        <div class="mini-kpis" style="grid-template-columns:1fr 1fr;">
+          <div class="mkpi">
+            <div class="mkpi-l">Coverage of ECI ≥ 130</div>
+            <div class="mkpi-v" id="mRec130" style="color:var(--crimson)">—</div>
+            <div class="mkpi-s" id="mMiss130">—</div>
+          </div>
+          <div class="mkpi">
+            <div class="mkpi-l">Coverage of ECI ≥ 140</div>
+            <div class="mkpi-v" id="mRec140" style="color:var(--amber)">—</div>
+            <div class="mkpi-s" id="mMiss140">—</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-bottom:0;font-size:0.81rem;">
+          Even if every undisclosed closed model were above 10²⁵ FLOP, coverage would reach only <strong>70%</strong>, because many documented open-weight models score highly with less compute.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>Does more compute still mean more capability?</h3>
+        <span class="pill-tag">rank correlation by year</span>
+      </div>
+      <canvas id="rankCanvas" height="290"></canvas>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 3: HISTORICAL BACKTESTS -->
+  <!-- ====================================================================== -->
+  <section id="tab-backtest" class="view">
+    <div class="section-head">
+      <div>
+        <h2>How would each rule have performed since the AI Act?</h2>
+        <p>Each rule is set using only models released before July 2024, then scored on the 56 models released afterwards. Results average 400 draws of measurement noise.</p>
+      </div>
+      
+    </div>
+
+    <div class="toolbar">
+      <button class="chip active" onclick="setBacktestMode('balanced140', this)">Fixed bar: ECI ≥ 140</button>
+      <button class="chip" onclick="setBacktestMode('frontier264', this)">Moving frontier</button>
+      <button class="chip" onclick="setBacktestMode('fixed125', this)">Fixed bar: ECI ≥ 125</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <h3 id="btTableTitle">Out-of-sample performance</h3>
+          <span class="pill-tag" id="btPrevBadge">—</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Before deployment?</th>
+                <th>Recall</th>
+                <th>FPR</th>
+                <th>Bal. Acc</th>
+                <th>MCC</th>
+                <th>Loss (α=3)</th>
+                <th>Burden</th>
+              </tr>
+            </thead>
+            <tbody id="btTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h3>Accuracy against administrative burden</h3>
+          <span class="pill-tag">top-left is best</span>
+        </div>
+        <canvas id="paretoCanvas" height="350"></canvas>
+        <div class="callout" style="margin-top:14px;margin-bottom:0;font-size:0.8rem;">
+          Static thresholds were not always poor. On MMLU in 2023–24, a threshold calibrated on earlier data caught <strong>84%</strong> of qualifying models. On GPQA, where reasoning post-training matters, it caught <strong>18%</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="card" id="noiseCard">
+      <div class="card-title">
+        <h3>What if the regulator's own tests are imperfect?</h3>
+        <span class="pill-tag">accuracy (MCC) as evaluation noise grows</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0;max-width:760px">The table above assumes the regulator measures capability about as well as Epoch does. Here, extra noise is added to the regulator's evaluation. Columns give the noise in ECI points and the resulting correlation between the regulator's test and the true target. Compute-only rules are unaffected; rules that rely on evaluation lose much of their advantage once that correlation drops to about 0.8.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>3 pts (r = 0.97)</th><th>6 pts (0.90)</th><th>10 pts (0.79)</th><th>15 pts (0.66)</th></tr></thead>
+          <tbody id="noiseTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <!-- ====================================================================== -->
+  <section id="tab-simulator" class="view">
+    <div class="section-head">
+      <div>
+        <h2>Scenarios for 2027–2031</h2>
+        <p>These are simulations, not observations. Adjust the assumptions and see which rule holds up, including in a future where algorithmic progress slows down.</p>
+      </div>
+      
+    </div>
+
+    <div class="callout warn">
+      Each change re-runs 160 simulated worlds in your browser. A <em>fixed floor</em> targets an absolute capability level (for example a given cyber capability); the <em>moving frontier</em> targets the top quarter of models each year.
+    </div>
+
+    <div class="grid-sim">
+      <div class="card">
+        <div class="card-title">
+          <h3>Assumptions</h3>
+          
+        </div>
+        <div class="toolbar" style="margin-bottom:12px;">
+          <button class="chip active" id="objFixed" onclick="setSimObjective('fixed')">Fixed floor</button>
+          <button class="chip" id="objFront" onclick="setSimObjective('frontier')">Moving frontier</button>
+        </div>
+        <div class="toolbar" style="margin-bottom:14px;">
+          <button class="chip" onclick="applyPreset('s1')">S1: Ho</button>
+          <button class="chip" onclick="applyPreset('s2')">S2: ECI M2</button>
+          <button class="chip" onclick="applyPreset('s3')">S3: Decouple</button>
+          <button class="chip" onclick="applyPreset('s4')">S4: Slowdown</button>
+          <button class="chip" onclick="applyPreset('s5')">S5: Proliferate</button>
+        </div>
+
+        <div class="control">
+          <label>Algorithmic efficiency gain (λ) <span id="v_lam">0.85 dex/yr</span></label>
+          <input id="lam" type="range" min="0.10" max="1.60" step="0.05" value="0.85" oninput="runSim()" />
+          <small>Implied T₁/₂ = <strong id="v_hl">4.2 mo</strong> (Ho et al. = 0.45; Slowdown = 0.20)</small>
+        </div>
+        <div class="control">
+          <label>Spread from post-training (σ<sub>ν</sub>) <span id="v_sigEff">0.35 dex</span></label>
+          <input id="sigEff" type="range" min="0.05" max="0.80" step="0.05" value="0.35" oninput="runSim()" />
+          <small>Reasoning, RL post-training, mixture-of-experts and distillation</small>
+        </div>
+        <div class="control">
+          <label>Frontier compute growth (g<sub>C</sub>) <span id="v_gC">0.72 dex/yr</span></label>
+          <input id="gC" type="range" min="0.20" max="1.00" step="0.04" value="0.72" oninput="runSim()" />
+          <small>2018–2026 historical frontier growth = 0.72 dex/yr (5.3×/yr)</small>
+        </div>
+        <div class="control">
+          <label>Compute measurement error (σ<sub>C</sub>) <span id="v_sigC">0.25 dex</span></label>
+          <input id="sigC" type="range" min="0.00" max="0.50" step="0.05" value="0.25" oninput="runSim()" />
+        </div>
+        <div class="control">
+          <label>Regulator catches sub-threshold models (p<sub>det</sub>) <span id="v_pdet">50%</span></label>
+          <input id="pdet" type="range" min="0" max="95" step="5" value="50" oninput="runSim()" />
+          <small>Probability that monitoring catches a capable model below the line</small>
+        </div>
+        <div class="control">
+          <label>Review cycle <span id="v_per">24 mo</span></label>
+          <input id="per" type="range" min="6" max="36" step="6" value="24" oninput="runSim()" />
+        </div>
+        <div class="control" style="margin-bottom:0;">
+          <label>Cost of a miss vs. a false alarm (α) <span id="v_alpha">3.0×</span></label>
+          <input id="alpha" type="range" min="1" max="10" step="0.5" value="3" oninput="runSim()" />
+        </div>
+      </div>
+
+      <div>
+        <div class="mini-kpis">
+          <div class="mkpi"><div class="mkpi-l">Year-5 compute for fixed capability</div><div class="mkpi-v" id="k_iso">—</div></div>
+          <div class="mkpi"><div class="mkpi-l">Static 10²⁵ recall</div><div class="mkpi-v" id="k_stat" style="color:var(--crimson)">—</div></div>
+          <div class="mkpi"><div class="mkpi-l">Two-tier recall / FPR</div><div class="mkpi-v" id="k_hyb" style="color:var(--accent)">—</div></div>
+          <div class="mkpi"><div class="mkpi-l">Lowest-loss rule</div><div class="mkpi-v" id="k_win" style="font-size:1.02rem">—</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Recall by year</h3>
+            <span class="pill-tag" id="simObjTag">Fixed Hazard Floor</span>
+          </div>
+          <canvas id="simCanvas" height="270"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Summary</h3>
+            
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rule</th><th>Before deployment?</th><th>5-year recall</th><th>Year-5 recall</th><th>FPR</th><th>F1</th><th>Weighted loss</th></tr>
+              </thead>
+              <tbody id="simTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>Worst-case regret across the five scenarios</h3>
+        <span class="pill-tag">400 worlds each; lower is better</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>S1: Ho</th><th>S2: ECI</th><th>S3: Decouple</th><th>S4: Slowdown</th><th>S5: Proliferate</th>
+              <th>Max regret, fixed</th>
+              <th>Max regret, frontier</th>
+            </tr>
+          </thead>
+          <tbody id="regretTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 5: PAPER & REPRODUCIBILITY -->
+  <!-- ====================================================================== -->
+  <section id="tab-manuscript" class="view">
+    <div class="section-head">
+      <div>
+        <h2>Paper and code</h2>
+        <p>Every number on this page is generated from Epoch AI&#8217;s public data by <code>node src/run_all.mjs</code>.</p>
+      </div>
+      
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card prose">
+        <div class="card-title"><h3>Two results worth knowing</h3></div>
+        <p style="font-size:0.86rem;"><strong>Noisy compute estimates make thresholds look like they decay faster than they do.</strong> Measurement error weakens the estimated effect of compute and pushes some of it onto the time trend, so the uncorrected halving time is too short.</p>
+        <p style="font-size:0.86rem;"><strong>Coverage does not decay smoothly.</strong> Efficiency gains push capable models below the line while growing budgets pull new flagships back above it. That is why coverage went 100% → 20% → 35% across 2024–2026.</p>
+        <p style="font-size:0.86rem;margin-bottom:0;">Files: <code>paper/compute-thresholds-paper.pdf</code> (the paper), <code>outputs/</code> (figures, tables and JSON results), <code>archive/v2-drafts/</code> (earlier technical draft).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h3>Citation</h3>
+          <button class="btn-primary" onclick="copyBib()" id="copyBibBtn">Copy</button>
+        </div>
+        <pre class="bibtex" id="bibBlock">@techreport{halflife2026airegulation,
+  title       = {When the Bright Line Moves: Compute Thresholds and the
+                 Limits of Frontier AI Regulation},
+  year        = {2026},
+  month       = {December},
+  author      = {Pant, Gaurang},
+  type        = {Working Paper},
+  note        = {Empirical pipeline built on Epoch AI Models and Capabilities
+                 Hub (2019--2026, CC-BY 4.0)}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Data: Epoch AI (CC-BY 4.0). Code: MIT. Benchmark capability is not the same thing as risk; compute is evaluated here only as a screening proxy.
+</footer>
+
+<script>
+const DATA = {"models":[{"model":"LLaMA-65B","org":"Meta AI","date":"2023-02-24","year":2023,"yf":2023.1479,"eci":101.9,"lo":94.02,"hi":108.99,"logC":23.7404,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"LLaMA-33B","org":"Meta AI","date":"2023-02-24","year":2023,"yf":2023.1479,"eci":97.02,"lo":87.71,"hi":105.08,"logC":23.4362,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"LLaMA-13B","org":"Meta AI","date":"2023-02-24","year":2023,"yf":2023.1479,"eci":86.03,"lo":74.67,"hi":95.6,"logC":22.8921,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"LLaMA-7B","org":"Meta AI","date":"2023-02-24","year":2023,"yf":2023.1479,"eci":78.15,"lo":65.33,"hi":89.41,"logC":22.6021,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"GPT-4 (Mar 2023)","org":"OpenAI","date":"2023-03-14","year":2023,"yf":2023.1973,"eci":121.63,"lo":117.88,"hi":124.97,"logC":25.3222,"open":0,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"Cerebras-GPT-13B","org":"Cerebras Systems","date":"2023-03-20","year":2023,"yf":2023.2137,"eci":50.44,"lo":28.72,"hi":68.83,"logC":22.3617,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Falcon-7B","org":"Technology Innovation Institute","date":"2023-04-24","year":2023,"yf":2023.3096,"eci":74.1,"lo":59.62,"hi":86.21,"logC":22.7993,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"RedPajama-INCITE-7B-Base","org":"Together","date":"2023-05-04","year":2023,"yf":2023.337,"eci":58.95,"lo":40.15,"hi":75.18,"logC":22.6128,"open":0,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"MPT-7B","org":"MosaicML","date":"2023-05-05","year":2023,"yf":2023.3397,"eci":74.44,"lo":60.27,"hi":86.67,"logC":22.6232,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Falcon-40B","org":"Technology Innovation Institute","date":"2023-05-25","year":2023,"yf":2023.3945,"eci":91.31,"lo":81.14,"hi":100.1,"logC":23.3802,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"GPT-4 (Jun 2023)","org":"OpenAI","date":"2023-06-13","year":2023,"yf":2023.4466,"eci":119.92,"lo":116.23,"hi":123.28,"logC":25.3222,"open":0,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"MPT-30B","org":"MosaicML","date":"2023-06-22","year":2023,"yf":2023.4712,"eci":86,"lo":74.67,"hi":95.75,"logC":23.2765,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"XGen-7B","org":"Salesforce","date":"2023-06-27","year":2023,"yf":2023.4849,"eci":71.36,"lo":55.25,"hi":84.65,"logC":22.9042,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Claude 2","org":"Anthropic","date":"2023-07-11","year":2023,"yf":2023.5233,"eci":117.32,"lo":113.06,"hi":121.2,"logC":24.5873,"open":0,"moe":0,"code":0,"reas":0,"conf":"Speculative"},{"model":"Llama 2-70B","org":"Meta AI","date":"2023-07-18","year":2023,"yf":2023.5425,"eci":105.95,"lo":100.05,"hi":111.31,"logC":23.9085,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 2-13B","org":"Meta AI","date":"2023-07-18","year":2023,"yf":2023.5425,"eci":96.92,"lo":88.7,"hi":104.39,"logC":23.2041,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 2-34B","org":"Meta AI","date":"2023-07-18","year":2023,"yf":2023.5425,"eci":94.48,"lo":84.45,"hi":102.9,"logC":23.6107,"open":0,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 2-7B","org":"Meta AI","date":"2023-07-18","year":2023,"yf":2023.5425,"eci":83.93,"lo":72.11,"hi":94.1,"logC":22.9243,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Falcon-180B","org":"Technology Innovation Institute","date":"2023-09-06","year":2023,"yf":2023.6795,"eci":107.25,"lo":98.87,"hi":114.78,"logC":24.5752,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Baichuan2-13B","org":"Baichuan","date":"2023-09-06","year":2023,"yf":2023.6795,"eci":92.38,"lo":81.88,"hi":101.33,"logC":23.3075,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Phi-1.5","org":"Microsoft","date":"2023-09-11","year":2023,"yf":2023.6932,"eci":69.41,"lo":52.31,"hi":84.04,"logC":21.0682,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Baichuan 2-7B","org":"Baichuan","date":"2023-09-20","year":2023,"yf":2023.7178,"eci":84.29,"lo":71.77,"hi":94.73,"logC":23.0382,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen-14B","org":"Alibaba","date":"2023-09-24","year":2023,"yf":2023.7288,"eci":102.18,"lo":93.71,"hi":109.75,"logC":23.3979,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen-7B","org":"Alibaba","date":"2023-09-28","year":2023,"yf":2023.7397,"eci":89.69,"lo":79.06,"hi":98.85,"logC":23.0043,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Yi 6B","org":"01.AI","date":"2023-11-22","year":2023,"yf":2023.8904,"eci":94.81,"lo":84.69,"hi":103.46,"logC":23.1004,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Mixtral 8x7B","org":"Mistral AI","date":"2023-12-11","year":2023,"yf":2023.9425,"eci":113.35,"lo":108.5,"hi":117.74,"logC":23.8887,"open":1,"moe":1,"code":0,"reas":0,"conf":"Speculative"},{"model":"Phi-2","org":"Microsoft","date":"2023-12-12","year":2023,"yf":2023.9452,"eci":96.66,"lo":87.34,"hi":104.35,"logC":22.356,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Gemma 7B","org":"Google DeepMind","date":"2024-02-21","year":2024,"yf":2024.1393,"eci":103.5,"lo":96.35,"hi":110.04,"logC":23.4871,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Gemma 2B","org":"Google DeepMind","date":"2024-02-21","year":2024,"yf":2024.1393,"eci":76.6,"lo":62.95,"hi":88.15,"logC":22.6543,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Nemotron-4 15B","org":"Nvidia","date":"2024-02-26","year":2024,"yf":2024.153,"eci":99.63,"lo":90.63,"hi":107.45,"logC":23.8751,"open":0,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Mixtral 8x22B","org":"Mistral AI","date":"2024-04-17","year":2024,"yf":2024.2923,"eci":118.79,"lo":114.4,"hi":122.52,"logC":24.3692,"open":1,"moe":1,"code":0,"reas":0,"conf":"Speculative"},{"model":"Llama 3-70B","org":"Meta AI","date":"2024-04-18","year":2024,"yf":2024.2951,"eci":121.4,"lo":117.61,"hi":124.69,"logC":24.8955,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 3-8B","org":"Meta AI","date":"2024-04-18","year":2024,"yf":2024.2951,"eci":109.27,"lo":103.99,"hi":113.89,"logC":23.8573,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"phi-3-small 7.4B","org":"Microsoft","date":"2024-04-23","year":2024,"yf":2024.3087,"eci":116.38,"lo":110.57,"hi":121.87,"logC":23.3286,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"phi-3-medium 14B","org":"Microsoft","date":"2024-04-23","year":2024,"yf":2024.3087,"eci":114.26,"lo":109.6,"hi":118.52,"logC":23.6055,"open":1,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"phi-3-mini 3.8B","org":"Microsoft","date":"2024-04-23","year":2024,"yf":2024.3087,"eci":110.75,"lo":104.58,"hi":116.45,"logC":22.8764,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"DeepSeek-V2 (MoE-236B, May 2024)","org":"DeepSeek","date":"2024-05-07","year":2024,"yf":2024.347,"eci":120.8,"lo":114.31,"hi":127.31,"logC":24.0086,"open":1,"moe":1,"code":0,"reas":0,"conf":"Metadata"},{"model":"Falcon 2 11B","org":"Technology Innovation Institute","date":"2024-05-09","year":2024,"yf":2024.3525,"eci":99.73,"lo":89.19,"hi":109.02,"logC":23.5563,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen2-72B","org":"Alibaba","date":"2024-06-07","year":2024,"yf":2024.4317,"eci":122.41,"lo":118.79,"hi":125.59,"logC":24.48,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Claude 3.5 Sonnet","org":"Anthropic","date":"2024-06-20","year":2024,"yf":2024.4672,"eci":130,"lo":null,"hi":null,"logC":25.4314,"open":0,"moe":0,"code":0,"reas":0,"conf":"Speculative"},{"model":"Gemma 2 27B","org":"Google DeepMind","date":"2024-06-24","year":2024,"yf":2024.4781,"eci":118.73,"lo":114.6,"hi":122.35,"logC":24.3235,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Gemma 2 9B","org":"Google DeepMind","date":"2024-06-24","year":2024,"yf":2024.4781,"eci":112.51,"lo":107.22,"hi":117.38,"logC":23.6355,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 3.1-405B","org":"Meta AI","date":"2024-07-23","year":2024,"yf":2024.5574,"eci":127.92,"lo":125.11,"hi":130.54,"logC":25.5798,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 3.1-70B","org":"Meta AI","date":"2024-07-23","year":2024,"yf":2024.5574,"eci":124.72,"lo":121.5,"hi":127.66,"logC":24.8992,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 3.1-8B","org":"Meta AI","date":"2024-07-23","year":2024,"yf":2024.5574,"eci":110.97,"lo":105.44,"hi":115.87,"logC":24.0878,"open":1,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"Qwen2.5-72B","org":"Alibaba","date":"2024-09-19","year":2024,"yf":2024.7158,"eci":127.22,"lo":124.38,"hi":129.87,"logC":24.8921,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"INTELLECT-1","org":"Prime Intellect,Hugging Face,Arcee AI","date":"2024-11-29","year":2024,"yf":2024.9098,"eci":84.1,"lo":71.53,"hi":94.56,"logC":22.7782,"open":0,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 3.3 70B","org":"Meta AI","date":"2024-12-06","year":2024,"yf":2024.929,"eci":126.2,"lo":123.27,"hi":128.85,"logC":24.8366,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Grok-2 (Dec 2024)","org":"xAI","date":"2024-12-12","year":2024,"yf":2024.9454,"eci":129.74,"lo":127.05,"hi":132.31,"logC":25.4713,"open":0,"moe":0,"code":0,"reas":0,"conf":"Metadata"},{"model":"Phi-4","org":"Microsoft Research","date":"2024-12-12","year":2024,"yf":2024.9454,"eci":129.29,"lo":126.27,"hi":132.05,"logC":23.9694,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"DeepSeek-V3","org":"DeepSeek","date":"2024-12-26","year":2024,"yf":2024.9836,"eci":131.64,"lo":129.14,"hi":134.03,"logC":24.5185,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"DeepSeek-R1","org":"DeepSeek","date":"2025-01-20","year":2025,"yf":2025.0521,"eci":138.57,"lo":136.65,"hi":140.38,"logC":24.5185,"open":1,"moe":1,"code":0,"reas":1,"conf":"Confident"},{"model":"Claude 3.7 Sonnet","org":"Anthropic","date":"2025-02-24","year":2025,"yf":2025.1479,"eci":140.99,"lo":139.4,"hi":142.56,"logC":25.525,"open":0,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"GPT-4.5","org":"OpenAI","date":"2025-02-27","year":2025,"yf":2025.1562,"eci":136.4,"lo":134.41,"hi":138.42,"logC":26.5798,"open":0,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"QwQ-32B","org":"Alibaba","date":"2025-03-05","year":2025,"yf":2025.1726,"eci":136.52,"lo":133.84,"hi":139.08,"logC":24.5453,"open":1,"moe":0,"code":0,"reas":1,"conf":"Speculative"},{"model":"Gemma 3 27B","org":"Google DeepMind","date":"2025-03-12","year":2025,"yf":2025.1918,"eci":127.61,"lo":124.65,"hi":130.4,"logC":24.3556,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"DeepSeek-V3 (Mar 2025)","org":"DeepSeek","date":"2025-03-24","year":2025,"yf":2025.2247,"eci":135.27,"lo":133.11,"hi":137.3,"logC":24.5185,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"Llama 4 Scout","org":"Meta AI","date":"2025-04-05","year":2025,"yf":2025.2575,"eci":127.71,"lo":125.02,"hi":130.21,"logC":24.6107,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Llama 4 Maverick","org":"Meta AI","date":"2025-04-06","year":2025,"yf":2025.2603,"eci":132.2,"lo":129.79,"hi":134.37,"logC":24.351,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Grok 3","org":"xAI","date":"2025-04-09","year":2025,"yf":2025.2685,"eci":137.52,"lo":135.64,"hi":139.29,"logC":26.5441,"open":0,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"Qwen3-235B-A22B","org":"Alibaba","date":"2025-04-28","year":2025,"yf":2025.3205,"eci":138.38,"lo":136.08,"hi":140.63,"logC":24.6769,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Qwen3-8B","org":"Alibaba","date":"2025-04-28","year":2025,"yf":2025.3205,"eci":132.2,"lo":129.17,"hi":135.04,"logC":24.2483,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen3-32B","org":"Alibaba","date":"2025-04-29","year":2025,"yf":2025.3233,"eci":136.87,"lo":134.39,"hi":139.25,"logC":24.8503,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen3-14B","org":"Alibaba","date":"2025-04-29","year":2025,"yf":2025.3233,"eci":136.13,"lo":133.45,"hi":138.7,"logC":24.5047,"open":1,"moe":0,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen3-30B-A3B","org":"Alibaba","date":"2025-04-29","year":2025,"yf":2025.3233,"eci":134.26,"lo":131.46,"hi":136.85,"logC":23.8116,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"DeepSeek-R1 (May 2025)","org":"DeepSeek","date":"2025-05-28","year":2025,"yf":2025.4027,"eci":140.68,"lo":138.91,"hi":142.43,"logC":24.5185,"open":1,"moe":1,"code":0,"reas":1,"conf":"Confident"},{"model":"Grok 4","org":"xAI","date":"2025-07-09","year":2025,"yf":2025.5178,"eci":146.89,"lo":145.46,"hi":148.34,"logC":26.699,"open":0,"moe":0,"code":0,"reas":0,"conf":"Speculative"},{"model":"Kimi K2 (Jul 2025)","org":"Moonshot","date":"2025-07-12","year":2025,"yf":2025.526,"eci":141.2,"lo":138.2,"hi":143.91,"logC":24.4736,"open":1,"moe":1,"code":0,"reas":0,"conf":"Metadata"},{"model":"Qwen3-235B-A22B-Thinking (Jul 2025)","org":"Alibaba","date":"2025-07-25","year":2025,"yf":2025.5616,"eci":143.27,"lo":141.37,"hi":145.13,"logC":24.6769,"open":1,"moe":1,"code":0,"reas":1,"conf":"Likely"},{"model":"Qwen3-235B-A22B-Instruct (Jul 2025)","org":"Alibaba","date":"2025-07-25","year":2025,"yf":2025.5616,"eci":137.96,"lo":135.81,"hi":140.11,"logC":24.6769,"open":1,"moe":1,"code":0,"reas":0,"conf":"Metadata"},{"model":"Qwen3-30B-A3B-Instruct (Jul 2025)","org":"Alibaba","date":"2025-07-29","year":2025,"yf":2025.5726,"eci":134.89,"lo":132.07,"hi":137.57,"logC":23.8116,"open":1,"moe":1,"code":0,"reas":0,"conf":"Metadata"},{"model":"Qwen3-30B-A3B-Thinking (Jul 2025)","org":"Alibaba","date":"2025-07-30","year":2025,"yf":2025.5753,"eci":138.37,"lo":135.84,"hi":140.79,"logC":23.8116,"open":1,"moe":1,"code":0,"reas":1,"conf":"Metadata"},{"model":"gpt-oss-120b","org":"OpenAI","date":"2025-08-05","year":2025,"yf":2025.5918,"eci":140.26,"lo":138.37,"hi":142.1,"logC":24.6937,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"gpt-oss-20b","org":"OpenAI","date":"2025-08-05","year":2025,"yf":2025.5918,"eci":134.97,"lo":132.48,"hi":137.29,"logC":23.7396,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"GPT-5","org":"OpenAI","date":"2025-08-07","year":2025,"yf":2025.5973,"eci":150,"lo":null,"hi":null,"logC":25.8195,"open":0,"moe":0,"code":0,"reas":0,"conf":"Speculative"},{"model":"DeepSeek-V3.1","org":"DeepSeek","date":"2025-08-21","year":2025,"yf":2025.6356,"eci":140.83,"lo":137.64,"hi":144.07,"logC":24.5556,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"Qwen3-Max","org":"Alibaba","date":"2025-09-24","year":2025,"yf":2025.7288,"eci":142.47,"lo":140.55,"hi":144.46,"logC":25.1796,"open":0,"moe":0,"code":0,"reas":0,"conf":"Speculative"},{"model":"DeepSeek-V3.2-Exp","org":"DeepSeek","date":"2025-09-29","year":2025,"yf":2025.7425,"eci":144.4,"lo":142.12,"hi":146.79,"logC":24.6212,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"Kimi K2 Thinking","org":"Moonshot","date":"2025-11-06","year":2025,"yf":2025.8466,"eci":145.44,"lo":143.6,"hi":147.27,"logC":24.6232,"open":1,"moe":1,"code":0,"reas":1,"conf":"Likely"},{"model":"DeepSeek-V3.2","org":"DeepSeek","date":"2025-12-01","year":2025,"yf":2025.9151,"eci":146.21,"lo":144.71,"hi":147.69,"logC":24.6232,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"GLM-4.7","org":"Z.ai (Zhipu AI)","date":"2025-12-22","year":2025,"yf":2025.9726,"eci":143.37,"lo":141.44,"hi":145.29,"logC":24.6454,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Kimi K2.5","org":"Moonshot","date":"2026-01-27","year":2026,"yf":2026.0712,"eci":148.77,"lo":147.23,"hi":150.39,"logC":24.7634,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"GLM-5","org":"Z.ai (Zhipu AI)","date":"2026-02-11","year":2026,"yf":2026.1123,"eci":146.45,"lo":144.81,"hi":148.07,"logC":24.8351,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"DeepSeek-V4-Pro","org":"DeepSeek","date":"2026-04-24","year":2026,"yf":2026.3096,"eci":150.15,"lo":148.45,"hi":152.01,"logC":24.9869,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"DeepSeek-V4-Flash","org":"DeepSeek","date":"2026-04-24","year":2026,"yf":2026.3096,"eci":146.87,"lo":143.51,"hi":150.19,"logC":24.3972,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Nemotron 3 Ultra","org":"Nvidia","date":"2026-06-04","year":2026,"yf":2026.4219,"eci":146.97,"lo":144.93,"hi":149.02,"logC":24.8195,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Inkling","org":"Thinking Machines","date":"2026-07-15","year":2026,"yf":2026.5342,"eci":148.35,"lo":146.75,"hi":149.95,"logC":25.0414,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Kimi K3","org":"Moonshot","date":"2026-07-16","year":2026,"yf":2026.537,"eci":158.37,"lo":156.41,"hi":160.48,"logC":25.3011,"open":1,"moe":1,"code":0,"reas":0,"conf":"Speculative"},{"model":"DeepSeek V4 Flash 0731","org":"DeepSeek","date":"2026-07-31","year":2026,"yf":2026.5781,"eci":154.34,"lo":152.5,"hi":156.33,"logC":24.3972,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"DeepSeek V4 Pro 0813","org":"DeepSeek","date":"2026-08-13","year":2026,"yf":2026.6137,"eci":155.85,"lo":154.01,"hi":157.81,"logC":24.9869,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"GLM-5.3-Flash","org":"Z.ai (Zhipu AI)","date":"2026-08-20","year":2026,"yf":2026.6329,"eci":153.58,"lo":151.79,"hi":155.48,"logC":24.5105,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"GPT-6 Astra","org":"OpenAI","date":"2026-09-03","year":2026,"yf":2026.6712,"eci":168.87,"lo":166.01,"hi":171.94,"logC":26.9731,"open":0,"moe":0,"code":0,"reas":0,"conf":"Likely"},{"model":"DeepSeek V4.1 Flash","org":"DeepSeek","date":"2026-09-09","year":2026,"yf":2026.6877,"eci":156.86,"lo":155,"hi":158.87,"logC":24.6355,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Beam 1.0","org":"Reflection","date":"2026-10-05","year":2026,"yf":2026.7589,"eci":150.8,"lo":148.58,"hi":153.04,"logC":24.5165,"open":1,"moe":1,"code":0,"reas":0,"conf":"Likely"},{"model":"Mistral Large 4 Preview","org":"Mistral AI","date":"2026-10-06","year":2026,"yf":2026.7616,"eci":152.72,"lo":150.92,"hi":154.66,"logC":25.0934,"open":1,"moe":0,"code":0,"reas":0,"conf":"Metadata"},{"model":"DeepSeek V4.1 Flash 1017","org":"DeepSeek","date":"2026-10-17","year":2026,"yf":2026.7918,"eci":159.23,"lo":157.07,"hi":161.6,"logC":24.6355,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"},{"model":"Kimi K3.1 Pro","org":"Moonshot","date":"2026-10-23","year":2026,"yf":2026.8082,"eci":160.92,"lo":158.72,"hi":163.31,"logC":25.3011,"open":1,"moe":1,"code":0,"reas":0,"conf":"Speculative"},{"model":"Mistral Large 4","org":"Mistral AI","date":"2026-10-29","year":2026,"yf":2026.8247,"eci":154.48,"lo":151.82,"hi":157.18,"logC":25.0934,"open":1,"moe":1,"code":0,"reas":0,"conf":"Confident"}],"disclosure":{"2023":{"total":44,"disclosed":29,"open_total":27,"open_disclosed":24,"closed_total":17,"closed_disclosed":5},"2024":{"total":59,"disclosed":30,"open_total":29,"open_disclosed":26,"closed_total":30,"closed_disclosed":4},"2025":{"total":67,"disclosed":30,"open_total":24,"open_disclosed":24,"closed_total":43,"closed_disclosed":6},"2026":{"total":94,"disclosed":17,"open_total":34,"open_disclosed":16,"closed_total":60,"closed_disclosed":1}},"m1":{"label":"M1_GPAI_Clean_OLS","n":98,"k":3,"n_clusters":23,"r2":0.9112,"adj_r2":0.9093,"rmse":7.773,"aic":686.04,"bic":693.79,"coeffs":[{"name":"intercept","estimate":-169.4519,"se_ols":23.0137,"se_hc3":34.7964,"se_cr1":37.265,"t_stat":-4.547,"p_value":0.0001585},{"name":"log10_compute","estimate":10.875,"se_ols":0.99,"se_hc3":1.4777,"se_cr1":1.5609,"t_stat":6.967,"p_value":5.405e-7},{"name":"t_since_2023","estimate":15.1051,"se_ols":0.9133,"se_hc3":0.9733,"se_cr1":1.0599,"t_stat":14.251,"p_value":1.37e-12}],"half_life_cr1":{"dex_per_year":1.389,"dex_per_year_se":0.2598,"dex_per_year_ci95":[0.8797,1.8983],"halving_months":2.6,"halving_months_ci95":[1.9,4.11]},"half_life_hc3":{"dex_per_year":1.389,"halving_months":2.6,"halving_months_ci95":[1.91,4.06]}},"m2":{"label":"M2_GPAI_Full_Controls","n":98,"k":6,"n_clusters":23,"r2":0.9327,"adj_r2":0.9291,"rmse":6.765,"aic":664.82,"bic":680.33,"coeffs":[{"name":"intercept","estimate":-235.1143,"se_ols":25.6822,"se_hc3":38.3435,"se_cr1":41.0746,"t_stat":-5.724,"p_value":0.000009311},{"name":"log10_compute","estimate":13.5063,"se_ols":1.0623,"se_hc3":1.5626,"se_cr1":1.6696,"t_stat":8.089,"p_value":4.906e-8},{"name":"t_since_2023","estimate":11.5264,"se_ols":1.1206,"se_hc3":1.2115,"se_cr1":1.3371,"t_stat":8.621,"p_value":1.671e-8},{"name":"is_moe","estimate":5.871,"se_ols":2.1762,"se_hc3":1.8294,"se_cr1":2.3589,"t_stat":2.489,"p_value":0.02087},{"name":"is_reasoning_proxy","estimate":5.2724,"se_ols":3.0315,"se_hc3":1.4735,"se_cr1":1.038,"t_stat":5.079,"p_value":0.00004348},{"name":"is_open_weights","estimate":7.1394,"se_ols":2.4319,"se_hc3":3.4049,"se_cr1":3.3391,"t_stat":2.138,"p_value":0.04387}],"half_life_cr1":{"dex_per_year":0.8534,"dex_per_year_se":0.1815,"dex_per_year_ci95":[0.4976,1.2092],"halving_months":4.23,"halving_months_ci95":[2.99,7.26]},"half_life_hc3":{"dex_per_year":0.8534,"halving_months":4.23,"halving_months_ci95":[3.04,6.97]}},"specs":[{"label":"M1_All_Models_OLS","n":106,"r2":0.8925,"bC":12.0771,"bT":15.1478,"hl":2.88,"ci":[2.1,4.57]},{"label":"M1_GPAI_Clean_OLS","n":98,"r2":0.9112,"bC":10.875,"bT":15.1051,"hl":2.6,"ci":[1.9,4.11]},{"label":"M1b_GPAI_FamilyCluster","n":98,"r2":0.9112,"bC":10.875,"bT":15.1051,"hl":2.6,"ci":[1.89,4.18]},{"label":"M1c_GPAI_EmpiricalBayes_FGLS","n":98,"r2":0.9109,"bC":9.1499,"bT":14.9301,"hl":2.21,"ci":[1.63,3.46]},{"label":"M1d_GPAI_Huber_Robust","n":98,"r2":0.9306,"bC":9.9693,"bT":15.0132,"hl":2.4,"ci":[1.87,3.34]},{"label":"M2_GPAI_Full_Controls","n":98,"r2":0.9327,"bC":13.5063,"bT":11.5264,"hl":4.23,"ci":[2.99,7.26]},{"label":"M3_GPAI_Compute_x_Time","n":98,"r2":0.9329,"bC":16.9058,"bT":15.7127,"hl":3.89,"ci":[3.14,5.1]},{"label":"M3b_CommonSupport25_Interaction","n":65,"r2":0.9558,"bC":8.8251,"bT":13.6706,"hl":2.33,"ci":[1.83,3.22]},{"label":"M3c_CommonSupport25_Main","n":65,"r2":0.9485,"bC":5.3587,"bT":13.8108,"hl":1.4,"ci":[0.98,2.45]},{"label":"M4_GPAI_Quadratic_Compute","n":98,"r2":0.9314,"bC":11.2041,"bT":14.3396,"hl":2.82,"ci":[1.93,5.25]},{"label":"M5_GPAI_Unique_Runs","n":83,"r2":0.9059,"bC":10.9595,"bT":14.8417,"hl":2.67,"ci":[1.89,4.55]},{"label":"M6_GPAI_Open_Weights_Only","n":82,"r2":0.9366,"bC":12.1845,"bT":14.798,"hl":2.97,"ci":[2.19,4.64]},{"label":"M7_GPAI_Confident_Likely","n":81,"r2":0.9139,"bC":11.4258,"bT":15.2065,"hl":2.71,"ci":[2.05,4]},{"label":"M8_GPAI_Pre2026_Sample","n":81,"r2":0.8815,"bC":11.0213,"bT":16.188,"hl":2.46,"ci":[1.69,4.5]},{"label":"M9_GPAI_IPW_Adjusted","n":98,"r2":0.8883,"bC":10.4525,"bT":14.6369,"hl":2.58,"ci":[1.51,9]}],"benchmarks":[{"benchmark":"MMLU","n":80,"n_orgs":27,"year_span":"2021-2024","r2_logit":0.669,"beta_C":1.2332,"se_C_cr1":0.22,"p_C":0.00000683,"beta_t":0.5924,"se_t_cr1":0.1522,"p_t":0.000618,"dex_per_year":0.4804,"halving_months":7.52,"halving_months_ci95":[4.26,32.14],"halving_months_unsaturated":10.03},{"benchmark":"GSM8K","n":60,"n_orgs":22,"year_span":"2019-2024","r2_logit":0.7414,"beta_C":1.3928,"se_C_cr1":0.1932,"p_C":4.2e-7,"beta_t":0.8259,"se_t_cr1":0.2181,"p_t":0.00108,"dex_per_year":0.593,"halving_months":6.09,"halving_months_ci95":[3.87,14.25],"halving_months_unsaturated":5.32},{"benchmark":"HellaSwag","n":54,"n_orgs":23,"year_span":"2019-2024","r2_logit":0.8053,"beta_C":0.737,"se_C_cr1":0.0686,"p_C":3.26e-10,"beta_t":0.0516,"se_t_cr1":0.0391,"p_t":0.2,"dex_per_year":0.0701,"halving_months":51.56,"halving_months_ci95":[20.1,null],"halving_months_unsaturated":37.14},{"benchmark":"Winogrande","n":57,"n_orgs":23,"year_span":"2019-2024","r2_logit":0.5998,"beta_C":0.8845,"se_C_cr1":0.1376,"p_C":0.00000181,"beta_t":-0.042,"se_t_cr1":0.0947,"p_t":0.661,"dex_per_year":-0.0475,"halving_months":-76.02,"halving_months_ci95":[23.81,null],"halving_months_unsaturated":-76.02},{"benchmark":"ARC-Challenge","n":54,"n_orgs":21,"year_span":"2019-2024","r2_logit":0.5938,"beta_C":1.3099,"se_C_cr1":0.3166,"p_C":0.000509,"beta_t":0.4162,"se_t_cr1":0.2403,"p_t":0.0986,"dex_per_year":0.3178,"halving_months":11.37,"halving_months_ci95":[4.41,null],"halving_months_unsaturated":10.49},{"benchmark":"BBH","n":33,"n_orgs":12,"year_span":"2023-2024","r2_logit":0.6481,"beta_C":0.9171,"se_C_cr1":0.2542,"p_C":0.00411,"beta_t":0.8686,"se_t_cr1":0.5021,"p_t":0.112,"dex_per_year":0.9471,"halving_months":3.81,"halving_months_ci95":[1.47,null],"halving_months_unsaturated":3.81},{"benchmark":"GPQA Diamond","n":77,"n_orgs":17,"year_span":"2023-2026","r2_logit":0.8641,"beta_C":0.9106,"se_C_cr1":0.226,"p_C":0.000969,"beta_t":1.729,"se_t_cr1":0.1283,"p_t":3.78e-10,"dex_per_year":1.8988,"halving_months":1.9,"halving_months_ci95":[1.24,4.08],"halving_months_unsaturated":1.3},{"benchmark":"MATH Level 5","n":38,"n_orgs":12,"year_span":"2023-2025","r2_logit":0.8343,"beta_C":0.6812,"se_C_cr1":0.1652,"p_C":0.00169,"beta_t":2.5205,"se_t_cr1":0.3068,"p_t":0.00000507,"dex_per_year":3.7,"halving_months":0.98,"halving_months_ci95":[0.58,3],"halving_months_unsaturated":1.16}],"eiv":[{"assumed_sigma_log10C":0,"implied_factor_error_1sigma":1,"reliability_kappa":1,"deattenuated_beta_C":10.875,"deattenuated_beta_t":15.105,"deattenuated_dex_per_year":1.389,"deattenuated_halving_months":2.6},{"assumed_sigma_log10C":0.15,"implied_factor_error_1sigma":1.41,"reliability_kappa":0.966,"deattenuated_beta_C":11.257,"deattenuated_beta_t":14.891,"deattenuated_dex_per_year":1.3228,"deattenuated_halving_months":2.73},{"assumed_sigma_log10C":0.25,"implied_factor_error_1sigma":1.78,"reliability_kappa":0.9057,"deattenuated_beta_C":12.008,"deattenuated_beta_t":14.47,"deattenuated_dex_per_year":1.205,"deattenuated_halving_months":3},{"assumed_sigma_log10C":0.35,"implied_factor_error_1sigma":2.24,"reliability_kappa":0.8151,"deattenuated_beta_C":13.342,"deattenuated_beta_t":13.722,"deattenuated_dex_per_year":1.0285,"deattenuated_halving_months":3.51},{"assumed_sigma_log10C":0.45,"implied_factor_error_1sigma":2.82,"reliability_kappa":0.6943,"deattenuated_beta_C":15.663,"deattenuated_beta_t":12.421,"deattenuated_dex_per_year":0.793,"deattenuated_halving_months":4.56}],"looo":{"specs":[{"dropped_org":"Meta AI","n_dropped":16,"n_remaining":82,"beta_C":10.8671,"beta_t":15.6628,"dex_per_year":1.4413,"halving_months":2.51},{"dropped_org":"Alibaba","n_dropped":15,"n_remaining":83,"beta_C":11.185,"beta_t":14.7454,"dex_per_year":1.3183,"halving_months":2.74},{"dropped_org":"DeepSeek","n_dropped":14,"n_remaining":84,"beta_C":11.047,"beta_t":14.5972,"dex_per_year":1.3214,"halving_months":2.73},{"dropped_org":"OpenAI","n_dropped":7,"n_remaining":91,"beta_C":11.2936,"beta_t":15.3111,"dex_per_year":1.3557,"halving_months":2.66},{"dropped_org":"Microsoft","n_dropped":5,"n_remaining":93,"beta_C":11.5474,"beta_t":14.9904,"dex_per_year":1.2982,"halving_months":2.78},{"dropped_org":"Google DeepMind","n_dropped":5,"n_remaining":93,"beta_C":10.5459,"beta_t":15.1917,"dex_per_year":1.4405,"halving_months":2.51},{"dropped_org":"Moonshot","n_dropped":5,"n_remaining":93,"beta_C":10.9066,"beta_t":15.0305,"dex_per_year":1.3781,"halving_months":2.62},{"dropped_org":"Technology Innovation Institute","n_dropped":4,"n_remaining":94,"beta_C":10.7587,"beta_t":15.0001,"dex_per_year":1.3942,"halving_months":2.59},{"dropped_org":"Mistral AI","n_dropped":4,"n_remaining":94,"beta_C":10.7676,"beta_t":15.5101,"dex_per_year":1.4404,"halving_months":2.51},{"dropped_org":"Anthropic","n_dropped":3,"n_remaining":95,"beta_C":10.6228,"beta_t":15.3867,"dex_per_year":1.4485,"halving_months":2.49},{"dropped_org":"xAI","n_dropped":3,"n_remaining":95,"beta_C":12.1784,"beta_t":14.5276,"dex_per_year":1.1929,"halving_months":3.03},{"dropped_org":"Z.ai (Zhipu AI)","n_dropped":3,"n_remaining":95,"beta_C":10.8914,"beta_t":15.0845,"dex_per_year":1.385,"halving_months":2.61}],"halving_months_range":[2.49,3.03],"dex_per_year_range":[1.1929,1.4485]},"mnar":{"ECI_ge_130":{"n_total_qualifying_2024_2026":165,"n_disclosed":47,"n_disclosed_gt_1e25":13,"disclosed_only_recall":0.2766,"n_undisclosed_closed":100,"n_undisclosed_open":18,"manski_worst_case_bounds":[0.0788,0.7939],"scenario_sweep":[{"assumed_closed_gt_1e25_pct":0,"implied_population_recall":0.0928,"implied_under_inclusion_pct":90.7},{"assumed_closed_gt_1e25_pct":25,"implied_population_recall":0.2443,"implied_under_inclusion_pct":75.6},{"assumed_closed_gt_1e25_pct":50,"implied_population_recall":0.3958,"implied_under_inclusion_pct":60.4},{"assumed_closed_gt_1e25_pct":75,"implied_population_recall":0.5473,"implied_under_inclusion_pct":45.3},{"assumed_closed_gt_1e25_pct":100,"implied_population_recall":0.6988,"implied_under_inclusion_pct":30.1}]},"ECI_ge_140":{"n_total_qualifying_2024_2026":133,"n_disclosed":30,"n_disclosed_gt_1e25":10,"disclosed_only_recall":0.3333,"n_undisclosed_closed":86,"n_undisclosed_open":17,"manski_worst_case_bounds":[0.0752,0.8496],"scenario_sweep":[{"assumed_closed_gt_1e25_pct":0,"implied_population_recall":0.1008,"implied_under_inclusion_pct":89.9},{"assumed_closed_gt_1e25_pct":25,"implied_population_recall":0.2624,"implied_under_inclusion_pct":73.8},{"assumed_closed_gt_1e25_pct":50,"implied_population_recall":0.4241,"implied_under_inclusion_pct":57.6},{"assumed_closed_gt_1e25_pct":75,"implied_population_recall":0.5857,"implied_under_inclusion_pct":41.4},{"assumed_closed_gt_1e25_pct":100,"implied_population_recall":0.7474,"implied_under_inclusion_pct":25.3}]}},"mnarStruct":[{"closed_2025_compute_prior_log10":25,"n_total":189,"n_imputed_closed":91,"beta_C":10.5549,"beta_t":13.7126,"dex_per_year":1.2992,"halving_months":2.78,"halving_months_ci95":[1.99,4.61]},{"closed_2025_compute_prior_log10":25.5,"n_total":189,"n_imputed_closed":91,"beta_C":8.5543,"beta_t":13.9933,"dex_per_year":1.6358,"halving_months":2.21,"halving_months_ci95":[1.46,4.53]},{"closed_2025_compute_prior_log10":26,"n_total":189,"n_imputed_closed":91,"beta_C":6.6056,"beta_t":14.7652,"dex_per_year":2.2353,"halving_months":1.62,"halving_months_ci95":[1.01,4.02]},{"closed_2025_compute_prior_log10":26.5,"n_total":189,"n_imputed_closed":91,"beta_C":5.1182,"beta_t":15.5457,"dex_per_year":3.0373,"halving_months":1.19,"halving_months_ci95":[0.72,3.31]}],"cohorts":[{"year":2023,"n_disclosed_gpai":27,"n_common_support25":11,"eci_sd":17.79,"log10C_sd":0.91,"within_year_r2":0.6899,"within_year_spearman_rho":0.8735,"within_year_slope_eci_per_dex":16.21,"common_support_spearman_rho":0.9431,"common_support_slope_eci_per_dex":9.31,"coverage_eci130_at_1e25":{"n_above_cap":0,"recall":null},"coverage_eci140_at_1e25":{"n_above_cap":0,"recall":null}},{"year":2024,"n_disclosed_gpai":24,"n_common_support25":14,"eci_sd":14.33,"log10C_sd":0.83,"within_year_r2":0.6532,"within_year_spearman_rho":0.8339,"within_year_slope_eci_per_dex":13.94,"common_support_spearman_rho":0.5648,"common_support_slope_eci_per_dex":4.76,"coverage_eci130_at_1e25":{"n_above_cap":2,"n_captured":1,"recall":0.5},"coverage_eci140_at_1e25":{"n_above_cap":0,"recall":null}},{"year":2025,"n_disclosed_gpai":30,"n_common_support25":26,"eci_sd":5.31,"log10C_sd":0.77,"within_year_r2":0.1485,"within_year_spearman_rho":0.5622,"within_year_slope_eci_per_dex":2.67,"common_support_spearman_rho":0.4585,"common_support_slope_eci_per_dex":1.92,"coverage_eci130_at_1e25":{"n_above_cap":28,"n_captured":6,"recall":0.214},"coverage_eci140_at_1e25":{"n_above_cap":13,"n_captured":4,"recall":0.308}},{"year":2026,"n_disclosed_gpai":17,"n_common_support25":14,"eci_sd":5.97,"log10C_sd":0.59,"within_year_r2":0.471,"within_year_spearman_rho":0.4069,"within_year_slope_eci_per_dex":6.89,"common_support_spearman_rho":0.3797,"common_support_slope_eci_per_dex":6.1,"coverage_eci130_at_1e25":{"n_above_cap":17,"n_captured":6,"recall":0.353},"coverage_eci140_at_1e25":{"n_above_cap":17,"n_captured":6,"recall":0.353}}],"covDecay":[{"window":"2023 H2","n_models":14,"eci125_at_1e24":{"n_pos":0,"recall":null},"eci125_at_1e25":{"n_pos":0,"recall":null},"eci130_at_1e25":{"n_pos":0,"recall":null},"eci140_at_1e25":{"n_pos":0,"recall":null}},{"window":"2024 H1","n_models":15,"eci125_at_1e24":{"n_pos":1,"n_hit":1,"recall":1},"eci125_at_1e25":{"n_pos":1,"n_hit":1,"recall":1},"eci130_at_1e25":{"n_pos":1,"n_hit":1,"recall":1},"eci140_at_1e25":{"n_pos":0,"recall":null}},{"window":"2024 H2","n_models":9,"eci125_at_1e24":{"n_pos":6,"n_hit":5,"recall":0.833},"eci125_at_1e25":{"n_pos":6,"n_hit":2,"recall":0.333},"eci130_at_1e25":{"n_pos":1,"n_hit":0,"recall":0},"eci140_at_1e25":{"n_pos":0,"recall":null}},{"window":"2025 H1","n_models":15,"eci125_at_1e24":{"n_pos":15,"n_hit":14,"recall":0.933},"eci125_at_1e25":{"n_pos":15,"n_hit":3,"recall":0.2},"eci130_at_1e25":{"n_pos":13,"n_hit":3,"recall":0.231},"eci140_at_1e25":{"n_pos":2,"n_hit":1,"recall":0.5}},{"window":"2025 H2","n_models":15,"eci125_at_1e24":{"n_pos":15,"n_hit":12,"recall":0.8},"eci125_at_1e25":{"n_pos":15,"n_hit":3,"recall":0.2},"eci130_at_1e25":{"n_pos":15,"n_hit":3,"recall":0.2},"eci140_at_1e25":{"n_pos":11,"n_hit":3,"recall":0.273}},{"window":"2026 H1-H2","n_models":17,"eci125_at_1e24":{"n_pos":17,"n_hit":17,"recall":1},"eci125_at_1e25":{"n_pos":17,"n_hit":6,"recall":0.353},"eci130_at_1e25":{"n_pos":17,"n_hit":6,"recall":0.353},"eci140_at_1e25":{"n_pos":17,"n_hit":6,"recall":0.353}}],"backtests":{"balanced140":{"name":"Balanced_ECI140_Cal2024.5","mode":"fixed","t_cal":2024.5,"target_desc":"ECI >= 140","n_train":42,"n_test":56,"n_test_positive":30,"prevalence_test":0.536,"calibrated_tau0_log10":25.45,"pre_t0_estimated_lambda_dex_yr":1.0572,"regimes":[{"id":"R1a_Static_Statutory_1e25","label":"Static Compute (10^25 FLOP EU AI Act)","ex_ante_observable":true,"clean":{"n":56,"tp":10,"fp":4,"tn":22,"fn":20,"recall":0.3333,"fpr":0.1538,"precision":0.7143,"f1":0.4545,"balanced_accuracy":0.5897,"mcc":0.2067,"loss_alpha_1":0.4286,"loss_alpha_3":1.1429,"loss_alpha_5":1.8571,"loss_alpha_10":3.6429},"mc_realistic_err":{"recall_mean":0.3587,"recall_ci95":[0.2667,0.4667],"fpr_mean":0.2156,"f1_mean":0.4626,"balanced_accuracy_mean":0.5715,"mcc_mean":0.1568,"loss_alpha3_mean":1.1308,"loss_alpha3_ci95":[0.9643,1.304],"classification_flip_rate":0.0998},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.3587,"fpr_mean":0.2156,"mcc_mean":0.1568,"loss_alpha3_mean":1.1308},{"sigma_eval_extra":6,"recall_mean":0.3587,"fpr_mean":0.2156,"mcc_mean":0.1568,"loss_alpha3_mean":1.1308},{"sigma_eval_extra":10,"recall_mean":0.3587,"fpr_mean":0.2156,"mcc_mean":0.1568,"loss_alpha3_mean":1.1308},{"sigma_eval_extra":15,"recall_mean":0.3587,"fpr_mean":0.2156,"mcc_mean":0.1568,"loss_alpha3_mean":1.1308}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0,"tau_start":25,"tau_end":25},"admin":{"models_screened_pct":25,"models_flagged_pct":25,"composite_burden_index":0.63}},{"id":"R1b_Static_Calibrated","label":"Static Compute (Calibrated 10^25.45)","ex_ante_observable":true,"clean":{"n":56,"tp":4,"fp":4,"tn":22,"fn":26,"recall":0.1333,"fpr":0.1538,"precision":0.5,"f1":0.2105,"balanced_accuracy":0.4897,"mcc":-0.0292,"loss_alpha_1":0.5357,"loss_alpha_3":1.4643,"loss_alpha_5":2.3929,"loss_alpha_10":4.7143},"mc_realistic_err":{"recall_mean":0.1499,"recall_ci95":[0.1,0.2],"fpr_mean":0.1257,"f1_mean":0.2369,"balanced_accuracy_mean":0.5121,"mcc_mean":0.0339,"loss_alpha3_mean":1.4246,"loss_alpha3_ci95":[1.3214,1.5179],"classification_flip_rate":0.0412},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.1499,"fpr_mean":0.1257,"mcc_mean":0.0339,"loss_alpha3_mean":1.4246},{"sigma_eval_extra":6,"recall_mean":0.1499,"fpr_mean":0.1257,"mcc_mean":0.0339,"loss_alpha3_mean":1.4246},{"sigma_eval_extra":10,"recall_mean":0.1499,"fpr_mean":0.1257,"mcc_mean":0.0339,"loss_alpha3_mean":1.4246},{"sigma_eval_extra":15,"recall_mean":0.1499,"fpr_mean":0.1257,"mcc_mean":0.0339,"loss_alpha3_mean":1.4246}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0,"tau_start":25.45,"tau_end":25.45},"admin":{"models_screened_pct":14.3,"models_flagged_pct":14.3,"composite_burden_index":0.57}},{"id":"R2a_Periodic_12m_Lag6m","label":"Periodic Review (12-mo cycle, 6-mo lag)","ex_ante_observable":true,"clean":{"n":56,"tp":14,"fp":4,"tn":22,"fn":16,"recall":0.4667,"fpr":0.1538,"precision":0.7778,"f1":0.5833,"balanced_accuracy":0.6564,"mcc":0.3341,"loss_alpha_1":0.3571,"loss_alpha_3":0.9286,"loss_alpha_5":1.5,"loss_alpha_10":2.9286},"mc_realistic_err":{"recall_mean":0.4322,"recall_ci95":[0.3667,0.5],"fpr_mean":0.1271,"f1_mean":0.5596,"balanced_accuracy_mean":0.6525,"mcc_mean":0.3354,"loss_alpha3_mean":0.9716,"loss_alpha3_ci95":[0.8571,1.1071],"classification_flip_rate":0.0504},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.4322,"fpr_mean":0.1271,"mcc_mean":0.3354,"loss_alpha3_mean":0.9716},{"sigma_eval_extra":6,"recall_mean":0.4322,"fpr_mean":0.1271,"mcc_mean":0.3354,"loss_alpha3_mean":0.9716},{"sigma_eval_extra":10,"recall_mean":0.4322,"fpr_mean":0.1271,"mcc_mean":0.3354,"loss_alpha3_mean":0.9716},{"sigma_eval_extra":15,"recall_mean":0.4322,"fpr_mean":0.1271,"mcc_mean":0.3354,"loss_alpha3_mean":0.9716}],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":25.45,"tau_end":24.4},"admin":{"models_screened_pct":32.1,"models_flagged_pct":32.1,"composite_burden_index":0.92}},{"id":"R2b_Periodic_24m_Lag6m","label":"Periodic Review (24-mo cycle, 6-mo lag)","ex_ante_observable":true,"clean":{"n":56,"tp":14,"fp":4,"tn":22,"fn":16,"recall":0.4667,"fpr":0.1538,"precision":0.7778,"f1":0.5833,"balanced_accuracy":0.6564,"mcc":0.3341,"loss_alpha_1":0.3571,"loss_alpha_3":0.9286,"loss_alpha_5":1.5,"loss_alpha_10":2.9286},"mc_realistic_err":{"recall_mean":0.4407,"recall_ci95":[0.3667,0.5],"fpr_mean":0.1271,"f1_mean":0.5676,"balanced_accuracy_mean":0.6568,"mcc_mean":0.3432,"loss_alpha3_mean":0.9578,"loss_alpha3_ci95":[0.8393,1.0893],"classification_flip_rate":0.0508},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.4407,"fpr_mean":0.1271,"mcc_mean":0.3432,"loss_alpha3_mean":0.9578},{"sigma_eval_extra":6,"recall_mean":0.4407,"fpr_mean":0.1271,"mcc_mean":0.3432,"loss_alpha3_mean":0.9578},{"sigma_eval_extra":10,"recall_mean":0.4407,"fpr_mean":0.1271,"mcc_mean":0.3432,"loss_alpha3_mean":0.9578},{"sigma_eval_extra":15,"recall_mean":0.4407,"fpr_mean":0.1271,"mcc_mean":0.3432,"loss_alpha3_mean":0.9578}],"stability":{"dex_churn_per_year":0.452,"rule_changes_per_year":0.5,"tau_start":25.45,"tau_end":24.4},"admin":{"models_screened_pct":32.1,"models_flagged_pct":32.1,"composite_burden_index":0.83}},{"id":"R3a_Indexed_OOS_Lambda","label":"Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)","ex_ante_observable":true,"clean":{"n":56,"tp":30,"fp":7,"tn":19,"fn":0,"recall":1,"fpr":0.2692,"precision":0.8108,"f1":0.8955,"balanced_accuracy":0.8654,"mcc":0.7698,"loss_alpha_1":0.125,"loss_alpha_3":0.125,"loss_alpha_5":0.125,"loss_alpha_10":0.125},"mc_realistic_err":{"recall_mean":0.9649,"recall_ci95":[0.9,1],"fpr_mean":0.3185,"f1_mean":0.8614,"balanced_accuracy_mean":0.8232,"mcc_mean":0.684,"loss_alpha3_mean":0.2042,"loss_alpha3_ci95":[0.1246,0.3214],"classification_flip_rate":0.0699},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9649,"fpr_mean":0.3185,"mcc_mean":0.684,"loss_alpha3_mean":0.2042},{"sigma_eval_extra":6,"recall_mean":0.9649,"fpr_mean":0.3185,"mcc_mean":0.684,"loss_alpha3_mean":0.2042},{"sigma_eval_extra":10,"recall_mean":0.9649,"fpr_mean":0.3185,"mcc_mean":0.684,"loss_alpha3_mean":0.2042},{"sigma_eval_extra":15,"recall_mean":0.9649,"fpr_mean":0.3185,"mcc_mean":0.684,"loss_alpha3_mean":0.2042}],"stability":{"dex_churn_per_year":1.031,"rule_changes_per_year":4,"tau_start":25.39,"tau_end":22.99},"admin":{"models_screened_pct":66.1,"models_flagged_pct":66.1,"composite_burden_index":1.33}},{"id":"R3b_Indexed_Literature_045","label":"Efficiency-Indexed (Ho et al. 0.45 dex/yr)","ex_ante_observable":true,"clean":{"n":56,"tp":19,"fp":4,"tn":22,"fn":11,"recall":0.6333,"fpr":0.1538,"precision":0.8261,"f1":0.717,"balanced_accuracy":0.7397,"mcc":0.4861,"loss_alpha_1":0.2679,"loss_alpha_3":0.6607,"loss_alpha_5":1.0536,"loss_alpha_10":2.0357},"mc_realistic_err":{"recall_mean":0.6012,"recall_ci95":[0.5,0.7333],"fpr_mean":0.1551,"f1_mean":0.6914,"balanced_accuracy_mean":0.723,"mcc_mean":0.4561,"loss_alpha3_mean":0.713,"loss_alpha3_ci95":[0.5,0.875],"classification_flip_rate":0.0932},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.6012,"fpr_mean":0.1551,"mcc_mean":0.4561,"loss_alpha3_mean":0.713},{"sigma_eval_extra":6,"recall_mean":0.6012,"fpr_mean":0.1551,"mcc_mean":0.4561,"loss_alpha3_mean":0.713},{"sigma_eval_extra":10,"recall_mean":0.6012,"fpr_mean":0.1551,"mcc_mean":0.4561,"loss_alpha3_mean":0.713},{"sigma_eval_extra":15,"recall_mean":0.6012,"fpr_mean":0.1551,"mcc_mean":0.4561,"loss_alpha3_mean":0.713}],"stability":{"dex_churn_per_year":0.439,"rule_changes_per_year":4,"tau_start":25.42,"tau_end":24.4},"admin":{"models_screened_pct":41.1,"models_flagged_pct":41.1,"composite_burden_index":1.06}},{"id":"R4_Capability_Based_Trigger","label":"Pure Capability Trigger (Ex-post Eval)","ex_ante_observable":false,"clean":{"n":56,"tp":30,"fp":0,"tn":26,"fn":0,"recall":1,"fpr":0,"precision":1,"f1":1,"balanced_accuracy":1,"mcc":1,"loss_alpha_1":0,"loss_alpha_3":0,"loss_alpha_5":0,"loss_alpha_10":0},"mc_realistic_err":{"recall_mean":0.9053,"recall_ci95":[0.8,1],"fpr_mean":0.0852,"f1_mean":0.9147,"balanced_accuracy_mean":0.9101,"mcc_mean":0.821,"loss_alpha3_mean":0.1917,"loss_alpha3_ci95":[0.0357,0.3393],"classification_flip_rate":0.0903},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9053,"fpr_mean":0.0852,"mcc_mean":0.821,"loss_alpha3_mean":0.1917},{"sigma_eval_extra":6,"recall_mean":0.84,"fpr_mean":0.1615,"mcc_mean":0.6805,"loss_alpha3_mean":0.3321},{"sigma_eval_extra":10,"recall_mean":0.77,"fpr_mean":0.2389,"mcc_mean":0.5335,"loss_alpha3_mean":0.4806},{"sigma_eval_extra":15,"recall_mean":0.7062,"fpr_mean":0.3024,"mcc_mean":0.4058,"loss_alpha3_mean":0.6126}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0.5,"tau_start":null,"tau_end":null},"admin":{"models_screened_pct":100,"models_flagged_pct":53.6,"composite_burden_index":3.5}},{"id":"R5a_Hybrid_ScreenOnly_p0","label":"Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)","ex_ante_observable":true,"clean":{"n":56,"tp":16,"fp":0,"tn":26,"fn":14,"recall":0.5333,"fpr":0,"precision":1,"f1":0.6957,"balanced_accuracy":0.7667,"mcc":0.5888,"loss_alpha_1":0.25,"loss_alpha_3":0.75,"loss_alpha_5":1.25,"loss_alpha_10":2.5},"mc_realistic_err":{"recall_mean":0.5406,"recall_ci95":[0.4667,0.6],"fpr_mean":0.0396,"f1_mean":0.686,"balanced_accuracy_mean":0.7505,"mcc_mean":0.5422,"loss_alpha3_mean":0.7567,"loss_alpha3_ci95":[0.6429,0.875],"classification_flip_rate":0.046},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.5406,"fpr_mean":0.0396,"mcc_mean":0.5422,"loss_alpha3_mean":0.7567},{"sigma_eval_extra":6,"recall_mean":0.5243,"fpr_mean":0.05,"mcc_mean":0.5155,"loss_alpha3_mean":0.7877},{"sigma_eval_extra":10,"recall_mean":0.4912,"fpr_mean":0.0657,"mcc_mean":0.4674,"loss_alpha3_mean":0.8483},{"sigma_eval_extra":15,"recall_mean":0.4492,"fpr_mean":0.0777,"mcc_mean":0.4155,"loss_alpha3_mean":0.9213}],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":24.95,"tau_end":23.9},"admin":{"models_screened_pct":35.7,"models_flagged_pct":28.6,"composite_burden_index":1.15}},{"id":"R5b_Hybrid_Realistic_p50","label":"Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)","ex_ante_observable":true,"clean":{"n":56,"tp":24,"fp":0,"tn":26,"fn":6,"recall":0.8,"fpr":0,"precision":1,"f1":0.8889,"balanced_accuracy":0.9,"mcc":0.8062,"loss_alpha_1":0.1071,"loss_alpha_3":0.3214,"loss_alpha_5":0.5357,"loss_alpha_10":1.0714},"mc_realistic_err":{"recall_mean":0.6785,"recall_ci95":[0.5667,0.8],"fpr_mean":0.0468,"f1_mean":0.7881,"balanced_accuracy_mean":0.8158,"mcc_mean":0.6489,"loss_alpha3_mean":0.5384,"loss_alpha3_ci95":[0.3571,0.75],"classification_flip_rate":0.1292},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.6785,"fpr_mean":0.0468,"mcc_mean":0.6489,"loss_alpha3_mean":0.5384},{"sigma_eval_extra":6,"recall_mean":0.6546,"fpr_mean":0.0852,"mcc_mean":0.584,"loss_alpha3_mean":0.5947},{"sigma_eval_extra":10,"recall_mean":0.6145,"fpr_mean":0.1335,"mcc_mean":0.4938,"loss_alpha3_mean":0.6816},{"sigma_eval_extra":15,"recall_mean":0.5692,"fpr_mean":0.1745,"mcc_mean":0.4066,"loss_alpha3_mean":0.7733}],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":24.95,"tau_end":23.9},"admin":{"models_screened_pct":35.7,"models_flagged_pct":42.9,"composite_burden_index":1.36}},{"id":"R5c_Hybrid_HighCap_p85","label":"Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)","ex_ante_observable":true,"clean":{"n":56,"tp":26,"fp":0,"tn":26,"fn":4,"recall":0.8667,"fpr":0,"precision":1,"f1":0.9286,"balanced_accuracy":0.9333,"mcc":0.8667,"loss_alpha_1":0.0714,"loss_alpha_3":0.2143,"loss_alpha_5":0.3571,"loss_alpha_10":0.7143},"mc_realistic_err":{"recall_mean":0.7797,"recall_ci95":[0.6667,0.9],"fpr_mean":0.0535,"f1_mean":0.8531,"balanced_accuracy_mean":0.8631,"mcc_mean":0.731,"loss_alpha3_mean":0.3789,"loss_alpha3_ci95":[0.1964,0.5536],"classification_flip_rate":0.1038},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.7797,"fpr_mean":0.0535,"mcc_mean":0.731,"loss_alpha3_mean":0.3789},{"sigma_eval_extra":6,"recall_mean":0.7505,"fpr_mean":0.1084,"mcc_mean":0.646,"loss_alpha3_mean":0.4513},{"sigma_eval_extra":10,"recall_mean":0.7085,"fpr_mean":0.1778,"mcc_mean":0.5337,"loss_alpha3_mean":0.551},{"sigma_eval_extra":15,"recall_mean":0.6613,"fpr_mean":0.2414,"mcc_mean":0.4227,"loss_alpha3_mean":0.6564}],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":24.95,"tau_end":23.9},"admin":{"models_screened_pct":35.7,"models_flagged_pct":46.4,"composite_burden_index":1.56}}]},"fixed125":{"name":"Fixed_ECI125_Cal2024.5","mode":"fixed","t_cal":2024.5,"target_desc":"ECI >= 125","n_train":42,"n_test":56,"n_test_positive":53,"prevalence_test":0.946,"calibrated_tau0_log10":25.35,"pre_t0_estimated_lambda_dex_yr":1.0572,"regimes":[{"id":"R1a_Static_Statutory_1e25","label":"Static Compute (10^25 FLOP EU AI Act)","ex_ante_observable":true,"clean":{"n":56,"tp":14,"fp":0,"tn":3,"fn":39,"recall":0.2642,"fpr":0,"precision":1,"f1":0.4179,"balanced_accuracy":0.6321,"mcc":0.1374,"loss_alpha_1":0.6964,"loss_alpha_3":2.0893,"loss_alpha_5":3.4821,"loss_alpha_10":6.9643},"mc_realistic_err":{"recall_mean":0.3021,"recall_ci95":[0.2453,0.3774],"fpr_mean":0.1183,"f1_mean":0.4605,"balanced_accuracy_mean":0.5919,"mcc_mean":0.0916,"loss_alpha3_mean":1.9879,"loss_alpha3_ci95":[1.7679,2.1607],"classification_flip_rate":0.0998},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0,"tau_start":25,"tau_end":25},"admin":{"models_screened_pct":25,"models_flagged_pct":25,"composite_burden_index":0.63}},{"id":"R1b_Static_Calibrated","label":"Static Compute (Calibrated 10^25.35)","ex_ante_observable":true,"clean":{"n":56,"tp":8,"fp":0,"tn":3,"fn":45,"recall":0.1509,"fpr":0,"precision":1,"f1":0.2623,"balanced_accuracy":0.5755,"mcc":0.0971,"loss_alpha_1":0.8036,"loss_alpha_3":2.4107,"loss_alpha_5":4.0179,"loss_alpha_10":8.0357},"mc_realistic_err":{"recall_mean":0.1693,"recall_ci95":[0.1132,0.2264],"fpr_mean":0.0133,"f1_mean":0.2887,"balanced_accuracy_mean":0.578,"mcc_mean":0.0956,"loss_alpha3_mean":2.3592,"loss_alpha3_ci95":[2.1964,2.5179],"classification_flip_rate":0.0467},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0,"tau_start":25.35,"tau_end":25.35},"admin":{"models_screened_pct":14.3,"models_flagged_pct":14.3,"composite_burden_index":0.57}},{"id":"R2a_Periodic_12m_Lag6m","label":"Periodic Review (12-mo cycle, 6-mo lag)","ex_ante_observable":true,"clean":{"n":56,"tp":32,"fp":0,"tn":3,"fn":21,"recall":0.6038,"fpr":0,"precision":1,"f1":0.7529,"balanced_accuracy":0.8019,"mcc":0.2747,"loss_alpha_1":0.375,"loss_alpha_3":1.125,"loss_alpha_5":1.875,"loss_alpha_10":3.75},"mc_realistic_err":{"recall_mean":0.5554,"recall_ci95":[0.4906,0.6226],"fpr_mean":0.0092,"f1_mean":0.7133,"balanced_accuracy_mean":0.7731,"mcc_mean":0.2469,"loss_alpha3_mean":1.2628,"loss_alpha3_ci95":[1.0714,1.4464],"classification_flip_rate":0.0792},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0.731,"rule_changes_per_year":1,"tau_start":25.35,"tau_end":23.65},"admin":{"models_screened_pct":57.1,"models_flagged_pct":57.1,"composite_burden_index":1.1}},{"id":"R2b_Periodic_24m_Lag6m","label":"Periodic Review (24-mo cycle, 6-mo lag)","ex_ante_observable":true,"clean":{"n":56,"tp":19,"fp":0,"tn":3,"fn":34,"recall":0.3585,"fpr":0,"precision":1,"f1":0.5278,"balanced_accuracy":0.6792,"mcc":0.1705,"loss_alpha_1":0.6071,"loss_alpha_3":1.8214,"loss_alpha_5":3.0357,"loss_alpha_10":6.0714},"mc_realistic_err":{"recall_mean":0.354,"recall_ci95":[0.3208,0.3962],"fpr_mean":0.0092,"f1_mean":0.5224,"balanced_accuracy_mean":0.6724,"mcc_mean":0.1645,"loss_alpha3_mean":1.8346,"loss_alpha3_ci95":[1.7143,1.9286],"classification_flip_rate":0.0235},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0.731,"rule_changes_per_year":0.5,"tau_start":25.35,"tau_end":23.65},"admin":{"models_screened_pct":33.9,"models_flagged_pct":33.9,"composite_burden_index":0.84}},{"id":"R3a_Indexed_OOS_Lambda","label":"Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)","ex_ante_observable":true,"clean":{"n":56,"tp":39,"fp":0,"tn":3,"fn":14,"recall":0.7358,"fpr":0,"precision":1,"f1":0.8478,"balanced_accuracy":0.8679,"mcc":0.3604,"loss_alpha_1":0.25,"loss_alpha_3":0.75,"loss_alpha_5":1.25,"loss_alpha_10":2.5},"mc_realistic_err":{"recall_mean":0.7394,"recall_ci95":[0.6792,0.8113],"fpr_mean":0.015,"f1_mean":0.8494,"balanced_accuracy_mean":0.8622,"mcc_mean":0.358,"loss_alpha3_mean":0.7406,"loss_alpha3_ci95":[0.5357,0.9107],"classification_flip_rate":0.0752},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":1.031,"rule_changes_per_year":4,"tau_start":25.29,"tau_end":22.89},"admin":{"models_screened_pct":69.6,"models_flagged_pct":69.6,"composite_burden_index":1.36}},{"id":"R3b_Indexed_Literature_045","label":"Efficiency-Indexed (Ho et al. 0.45 dex/yr)","ex_ante_observable":true,"clean":{"n":56,"tp":23,"fp":0,"tn":3,"fn":30,"recall":0.434,"fpr":0,"precision":1,"f1":0.6053,"balanced_accuracy":0.717,"mcc":0.1986,"loss_alpha_1":0.5357,"loss_alpha_3":1.6071,"loss_alpha_5":2.6786,"loss_alpha_10":5.3571},"mc_realistic_err":{"recall_mean":0.4717,"recall_ci95":[0.3962,0.5472],"fpr_mean":0.0108,"f1_mean":0.6398,"balanced_accuracy_mean":0.7304,"mcc_mean":0.2093,"loss_alpha3_mean":1.5004,"loss_alpha3_ci95":[1.2857,1.7143],"classification_flip_rate":0.1021},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0.439,"rule_changes_per_year":4,"tau_start":25.32,"tau_end":24.3},"admin":{"models_screened_pct":41.1,"models_flagged_pct":41.1,"composite_burden_index":1.06}},{"id":"R4_Capability_Based_Trigger","label":"Pure Capability Trigger (Ex-post Eval)","ex_ante_observable":false,"clean":{"n":56,"tp":53,"fp":0,"tn":3,"fn":0,"recall":1,"fpr":0,"precision":1,"f1":1,"balanced_accuracy":1,"mcc":1,"loss_alpha_1":0,"loss_alpha_3":0,"loss_alpha_5":0,"loss_alpha_10":0},"mc_realistic_err":{"recall_mean":0.9726,"recall_ci95":[0.9245,1],"fpr_mean":0.165,"f1_mean":0.9814,"balanced_accuracy_mean":0.9038,"mcc_mean":0.7271,"loss_alpha3_mean":0.0865,"loss_alpha3_ci95":[0,0.2321],"classification_flip_rate":0.0347},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0.5,"tau_start":null,"tau_end":null},"admin":{"models_screened_pct":100,"models_flagged_pct":94.6,"composite_burden_index":3.5}},{"id":"R5a_Hybrid_ScreenOnly_p0","label":"Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)","ex_ante_observable":true,"clean":{"n":56,"tp":36,"fp":1,"tn":2,"fn":17,"recall":0.6792,"fpr":0.3333,"precision":0.973,"f1":0.8,"balanced_accuracy":0.673,"mcc":0.1645,"loss_alpha_1":0.3214,"loss_alpha_3":0.9286,"loss_alpha_5":1.5357,"loss_alpha_10":3.0536},"mc_realistic_err":{"recall_mean":0.695,"recall_ci95":[0.6415,0.7547],"fpr_mean":0.145,"f1_mean":0.8158,"balanced_accuracy_mean":0.775,"mcc_mean":0.2629,"loss_alpha3_mean":0.8736,"loss_alpha3_ci95":[0.6964,1.0179],"classification_flip_rate":0.0692},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":24.85,"tau_end":23.5},"admin":{"models_screened_pct":66.1,"models_flagged_pct":66.1,"composite_burden_index":1.41}},{"id":"R5b_Hybrid_Realistic_p50","label":"Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)","ex_ante_observable":true,"clean":{"n":56,"tp":42,"fp":1,"tn":2,"fn":11,"recall":0.7925,"fpr":0.3333,"precision":0.9767,"f1":0.875,"balanced_accuracy":0.7296,"mcc":0.2449,"loss_alpha_1":0.2143,"loss_alpha_3":0.6071,"loss_alpha_5":1,"loss_alpha_10":1.9821},"mc_realistic_err":{"recall_mean":0.8211,"recall_ci95":[0.7358,0.9057],"fpr_mean":0.1575,"f1_mean":0.8968,"balanced_accuracy_mean":0.8318,"mcc_mean":0.3692,"loss_alpha3_mean":0.5164,"loss_alpha3_ci95":[0.2679,0.7679],"classification_flip_rate":0.1635},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":24.85,"tau_end":23.5},"admin":{"models_screened_pct":66.1,"models_flagged_pct":76.8,"composite_burden_index":1.66}},{"id":"R5c_Hybrid_HighCap_p85","label":"Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)","ex_ante_observable":true,"clean":{"n":56,"tp":48,"fp":1,"tn":2,"fn":5,"recall":0.9057,"fpr":0.3333,"precision":0.9796,"f1":0.9412,"balanced_accuracy":0.7862,"mcc":0.3897,"loss_alpha_1":0.1071,"loss_alpha_3":0.2857,"loss_alpha_5":0.4643,"loss_alpha_10":0.9107},"mc_realistic_err":{"recall_mean":0.9099,"recall_ci95":[0.8302,0.9623],"fpr_mean":0.1558,"f1_mean":0.9481,"balanced_accuracy_mean":0.877,"mcc_mean":0.5146,"loss_alpha3_mean":0.2643,"loss_alpha3_ci95":[0.1071,0.4821],"classification_flip_rate":0.1078},"mc_eval_noise_sweep":[],"stability":{"dex_churn_per_year":0.581,"rule_changes_per_year":1,"tau_start":24.85,"tau_end":23.5},"admin":{"models_screened_pct":66.1,"models_flagged_pct":87.5,"composite_burden_index":1.91}}]},"frontier264":{"name":"Moving_Frontier_All264_10ECI","mode":"frontier_all264","t_cal":2024.5,"target_desc":"Within 10 ECI of All-264 trailing 12-mo frontier","n_train":42,"n_test":56,"n_test_positive":33,"prevalence_test":0.589,"calibrated_tau0_log10":23.65,"pre_t0_estimated_lambda_dex_yr":1.0572,"regimes":[{"id":"R1a_Static_Statutory_1e25","label":"Static Compute (10^25 FLOP EU AI Act)","ex_ante_observable":true,"clean":{"n":56,"tp":11,"fp":3,"tn":20,"fn":22,"recall":0.3333,"fpr":0.1304,"precision":0.7857,"f1":0.4681,"balanced_accuracy":0.6014,"mcc":0.2305,"loss_alpha_1":0.4464,"loss_alpha_3":1.2321,"loss_alpha_5":2.0179,"loss_alpha_10":3.9821},"mc_realistic_err":{"recall_mean":0.3918,"recall_ci95":[0.303,0.4848],"fpr_mean":0.1493,"f1_mean":0.523,"balanced_accuracy_mean":0.6212,"mcc_mean":0.2638,"loss_alpha3_mean":1.1365,"loss_alpha3_ci95":[0.9643,1.2857],"classification_flip_rate":0.0998},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.3918,"fpr_mean":0.1493,"mcc_mean":0.2638,"loss_alpha3_mean":1.1365},{"sigma_eval_extra":6,"recall_mean":0.3918,"fpr_mean":0.1493,"mcc_mean":0.2638,"loss_alpha3_mean":1.1365},{"sigma_eval_extra":10,"recall_mean":0.3918,"fpr_mean":0.1493,"mcc_mean":0.2638,"loss_alpha3_mean":1.1365},{"sigma_eval_extra":15,"recall_mean":0.3918,"fpr_mean":0.1493,"mcc_mean":0.2638,"loss_alpha3_mean":1.1365}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0,"tau_start":25,"tau_end":25},"admin":{"models_screened_pct":25,"models_flagged_pct":25,"composite_burden_index":0.63}},{"id":"R1b_Static_Calibrated","label":"Static Compute (Calibrated 10^23.65)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":22,"tn":1,"fn":0,"recall":1,"fpr":0.9565,"precision":0.6,"f1":0.75,"balanced_accuracy":0.5217,"mcc":0.1615,"loss_alpha_1":0.3929,"loss_alpha_3":0.3929,"loss_alpha_5":0.3929,"loss_alpha_10":0.3929},"mc_realistic_err":{"recall_mean":0.99,"recall_ci95":[0.9697,1],"fpr_mean":0.9164,"f1_mean":0.7532,"balanced_accuracy_mean":0.5368,"mcc_mean":0.1859,"loss_alpha3_mean":0.3941,"loss_alpha3_ci95":[0.3571,0.4464],"classification_flip_rate":0.0224},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.99,"fpr_mean":0.9164,"mcc_mean":0.1859,"loss_alpha3_mean":0.3941},{"sigma_eval_extra":6,"recall_mean":0.99,"fpr_mean":0.9164,"mcc_mean":0.1859,"loss_alpha3_mean":0.3941},{"sigma_eval_extra":10,"recall_mean":0.99,"fpr_mean":0.9164,"mcc_mean":0.1859,"loss_alpha3_mean":0.3941},{"sigma_eval_extra":15,"recall_mean":0.99,"fpr_mean":0.9164,"mcc_mean":0.1859,"loss_alpha3_mean":0.3941}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0,"tau_start":23.65,"tau_end":23.65},"admin":{"models_screened_pct":98.2,"models_flagged_pct":98.2,"composite_burden_index":0.99}},{"id":"R2a_Periodic_12m_Lag6m","label":"Periodic Review (12-mo cycle, 6-mo lag)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":22,"tn":1,"fn":0,"recall":1,"fpr":0.9565,"precision":0.6,"f1":0.75,"balanced_accuracy":0.5217,"mcc":0.1615,"loss_alpha_1":0.3929,"loss_alpha_3":0.3929,"loss_alpha_5":0.3929,"loss_alpha_10":0.3929},"mc_realistic_err":{"recall_mean":0.9895,"recall_ci95":[0.9697,1],"fpr_mean":0.9172,"f1_mean":0.7528,"balanced_accuracy_mean":0.5361,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953,"loss_alpha3_ci95":[0.3567,0.4464],"classification_flip_rate":0.0224},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953},{"sigma_eval_extra":6,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953},{"sigma_eval_extra":10,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953},{"sigma_eval_extra":15,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":1,"tau_start":23.65,"tau_end":23.65},"admin":{"models_screened_pct":98.2,"models_flagged_pct":98.2,"composite_burden_index":1.39}},{"id":"R2b_Periodic_24m_Lag6m","label":"Periodic Review (24-mo cycle, 6-mo lag)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":22,"tn":1,"fn":0,"recall":1,"fpr":0.9565,"precision":0.6,"f1":0.75,"balanced_accuracy":0.5217,"mcc":0.1615,"loss_alpha_1":0.3929,"loss_alpha_3":0.3929,"loss_alpha_5":0.3929,"loss_alpha_10":0.3929},"mc_realistic_err":{"recall_mean":0.9895,"recall_ci95":[0.9697,1],"fpr_mean":0.9172,"f1_mean":0.7528,"balanced_accuracy_mean":0.5361,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953,"loss_alpha3_ci95":[0.3567,0.4464],"classification_flip_rate":0.0224},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953},{"sigma_eval_extra":6,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953},{"sigma_eval_extra":10,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953},{"sigma_eval_extra":15,"recall_mean":0.9895,"fpr_mean":0.9172,"mcc_mean":0.1828,"loss_alpha3_mean":0.3953}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0.5,"tau_start":23.65,"tau_end":23.65},"admin":{"models_screened_pct":98.2,"models_flagged_pct":98.2,"composite_burden_index":1.24}},{"id":"R3a_Indexed_OOS_Lambda","label":"Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":22,"tn":1,"fn":0,"recall":1,"fpr":0.9565,"precision":0.6,"f1":0.75,"balanced_accuracy":0.5217,"mcc":0.1615,"loss_alpha_1":0.3929,"loss_alpha_3":0.3929,"loss_alpha_5":0.3929,"loss_alpha_10":0.3929},"mc_realistic_err":{"recall_mean":1,"recall_ci95":[1,1],"fpr_mean":0.957,"f1_mean":0.7499,"balanced_accuracy_mean":0.5214,"mcc_mean":0.1572,"loss_alpha3_mean":0.3931,"loss_alpha3_ci95":[0.3925,0.4107],"classification_flip_rate":0.0012},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":1,"fpr_mean":0.957,"mcc_mean":0.1572,"loss_alpha3_mean":0.3931},{"sigma_eval_extra":6,"recall_mean":1,"fpr_mean":0.957,"mcc_mean":0.1572,"loss_alpha3_mean":0.3931},{"sigma_eval_extra":10,"recall_mean":1,"fpr_mean":0.957,"mcc_mean":0.1572,"loss_alpha3_mean":0.3931},{"sigma_eval_extra":15,"recall_mean":1,"fpr_mean":0.957,"mcc_mean":0.1572,"loss_alpha3_mean":0.3931}],"stability":{"dex_churn_per_year":0.684,"rule_changes_per_year":4,"tau_start":23.59,"tau_end":22},"admin":{"models_screened_pct":98.2,"models_flagged_pct":98.2,"composite_burden_index":1.59}},{"id":"R3b_Indexed_Literature_045","label":"Efficiency-Indexed (Ho et al. 0.45 dex/yr)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":22,"tn":1,"fn":0,"recall":1,"fpr":0.9565,"precision":0.6,"f1":0.75,"balanced_accuracy":0.5217,"mcc":0.1615,"loss_alpha_1":0.3929,"loss_alpha_3":0.3929,"loss_alpha_5":0.3929,"loss_alpha_10":0.3929},"mc_realistic_err":{"recall_mean":0.9995,"recall_ci95":[1,1],"fpr_mean":0.9543,"f1_mean":0.7502,"balanced_accuracy_mean":0.5226,"mcc_mean":0.1628,"loss_alpha3_mean":0.3928,"loss_alpha3_ci95":[0.375,0.3929],"classification_flip_rate":0.0013},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9995,"fpr_mean":0.9543,"mcc_mean":0.1628,"loss_alpha3_mean":0.3928},{"sigma_eval_extra":6,"recall_mean":0.9995,"fpr_mean":0.9543,"mcc_mean":0.1628,"loss_alpha3_mean":0.3928},{"sigma_eval_extra":10,"recall_mean":0.9995,"fpr_mean":0.9543,"mcc_mean":0.1628,"loss_alpha3_mean":0.3928},{"sigma_eval_extra":15,"recall_mean":0.9995,"fpr_mean":0.9543,"mcc_mean":0.1628,"loss_alpha3_mean":0.3928}],"stability":{"dex_churn_per_year":0.439,"rule_changes_per_year":4,"tau_start":23.62,"tau_end":22.6},"admin":{"models_screened_pct":98.2,"models_flagged_pct":98.2,"composite_burden_index":1.49}},{"id":"R4_Capability_Based_Trigger","label":"Pure Capability Trigger (Ex-post Eval)","ex_ante_observable":false,"clean":{"n":56,"tp":33,"fp":0,"tn":23,"fn":0,"recall":1,"fpr":0,"precision":1,"f1":1,"balanced_accuracy":1,"mcc":1,"loss_alpha_1":0,"loss_alpha_3":0,"loss_alpha_5":0,"loss_alpha_10":0},"mc_realistic_err":{"recall_mean":0.8189,"recall_ci95":[0.697,0.9394],"fpr_mean":0.179,"f1_mean":0.8422,"balanced_accuracy_mean":0.8199,"mcc_mean":0.6364,"loss_alpha3_mean":0.3937,"loss_alpha3_ci95":[0.1964,0.6075],"classification_flip_rate":0.1803},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.8189,"fpr_mean":0.179,"mcc_mean":0.6364,"loss_alpha3_mean":0.3937},{"sigma_eval_extra":6,"recall_mean":0.7189,"fpr_mean":0.2762,"mcc_mean":0.4395,"loss_alpha3_mean":0.6104},{"sigma_eval_extra":10,"recall_mean":0.6463,"fpr_mean":0.3418,"mcc_mean":0.3021,"loss_alpha3_mean":0.7657},{"sigma_eval_extra":15,"recall_mean":0.5994,"fpr_mean":0.3833,"mcc_mean":0.2143,"loss_alpha3_mean":0.8656}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":0.5,"tau_start":null,"tau_end":null},"admin":{"models_screened_pct":100,"models_flagged_pct":58.9,"composite_burden_index":3.5}},{"id":"R5a_Hybrid_ScreenOnly_p0","label":"Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":6,"tn":17,"fn":0,"recall":1,"fpr":0.2609,"precision":0.8462,"f1":0.9167,"balanced_accuracy":0.8696,"mcc":0.7908,"loss_alpha_1":0.1071,"loss_alpha_3":0.1071,"loss_alpha_5":0.1071,"loss_alpha_10":0.1071},"mc_realistic_err":{"recall_mean":0.9227,"recall_ci95":[0.8182,1],"fpr_mean":0.3344,"f1_mean":0.8562,"balanced_accuracy_mean":0.7941,"mcc_mean":0.6233,"loss_alpha3_mean":0.274,"loss_alpha3_ci95":[0.125,0.4643],"classification_flip_rate":0.1515},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9227,"fpr_mean":0.3344,"mcc_mean":0.6233,"loss_alpha3_mean":0.274},{"sigma_eval_extra":6,"recall_mean":0.8158,"fpr_mean":0.387,"mcc_mean":0.442,"loss_alpha3_mean":0.4846},{"sigma_eval_extra":10,"recall_mean":0.7179,"fpr_mean":0.4192,"mcc_mean":0.3015,"loss_alpha3_mean":0.6709},{"sigma_eval_extra":15,"recall_mean":0.6531,"fpr_mean":0.4364,"mcc_mean":0.2166,"loss_alpha3_mean":0.7926}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":1,"tau_start":23.5,"tau_end":23.5},"admin":{"models_screened_pct":98.2,"models_flagged_pct":69.6,"composite_burden_index":1.68}},{"id":"R5b_Hybrid_Realistic_p50","label":"Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":6,"tn":17,"fn":0,"recall":1,"fpr":0.2609,"precision":0.8462,"f1":0.9167,"balanced_accuracy":0.8696,"mcc":0.7908,"loss_alpha_1":0.1071,"loss_alpha_3":0.1071,"loss_alpha_5":0.1071,"loss_alpha_10":0.1071},"mc_realistic_err":{"recall_mean":0.9234,"recall_ci95":[0.8182,1],"fpr_mean":0.3347,"f1_mean":0.8565,"balanced_accuracy_mean":0.7944,"mcc_mean":0.6241,"loss_alpha3_mean":0.2729,"loss_alpha3_ci95":[0.125,0.4643],"classification_flip_rate":0.1512},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9234,"fpr_mean":0.3347,"mcc_mean":0.6241,"loss_alpha3_mean":0.2729},{"sigma_eval_extra":6,"recall_mean":0.8165,"fpr_mean":0.3879,"mcc_mean":0.4419,"loss_alpha3_mean":0.4838},{"sigma_eval_extra":10,"recall_mean":0.7186,"fpr_mean":0.4211,"mcc_mean":0.3005,"loss_alpha3_mean":0.6705},{"sigma_eval_extra":15,"recall_mean":0.6537,"fpr_mean":0.4389,"mcc_mean":0.2149,"loss_alpha3_mean":0.7925}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":1,"tau_start":23.5,"tau_end":23.5},"admin":{"models_screened_pct":98.2,"models_flagged_pct":69.6,"composite_burden_index":1.98}},{"id":"R5c_Hybrid_HighCap_p85","label":"Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)","ex_ante_observable":true,"clean":{"n":56,"tp":33,"fp":6,"tn":17,"fn":0,"recall":1,"fpr":0.2609,"precision":0.8462,"f1":0.9167,"balanced_accuracy":0.8696,"mcc":0.7908,"loss_alpha_1":0.1071,"loss_alpha_3":0.1071,"loss_alpha_5":0.1071,"loss_alpha_10":0.1071},"mc_realistic_err":{"recall_mean":0.9248,"recall_ci95":[0.8485,1],"fpr_mean":0.3343,"f1_mean":0.8573,"balanced_accuracy_mean":0.7952,"mcc_mean":0.6261,"loss_alpha3_mean":0.2703,"loss_alpha3_ci95":[0.125,0.429],"classification_flip_rate":0.1481},"mc_eval_noise_sweep":[{"sigma_eval_extra":3,"recall_mean":0.9248,"fpr_mean":0.3343,"mcc_mean":0.6261,"loss_alpha3_mean":0.2703},{"sigma_eval_extra":6,"recall_mean":0.8133,"fpr_mean":0.381,"mcc_mean":0.4447,"loss_alpha3_mean":0.4866},{"sigma_eval_extra":10,"recall_mean":0.7152,"fpr_mean":0.4161,"mcc_mean":0.3019,"loss_alpha3_mean":0.6745},{"sigma_eval_extra":15,"recall_mean":0.6496,"fpr_mean":0.4363,"mcc_mean":0.2134,"loss_alpha3_mean":0.7988}],"stability":{"dex_churn_per_year":0,"rule_changes_per_year":1,"tau_start":23.5,"tau_end":23.5},"admin":{"models_screened_pct":98.2,"models_flagged_pct":69.6,"composite_burden_index":2.28}}]},"mmlu":{"benchmark":"MMLU","score_target":0.7,"t_cal":2023.5,"n_train":23,"n_test":57,"n_test_pos":25,"calibrated_tau0":23.85,"train_lambda_dex_yr":0.15,"static_1e25":{"n":57,"tp":2,"fp":0,"tn":32,"fn":23,"recall":0.08,"fpr":0,"precision":1,"f1":0.1481,"balanced_accuracy":0.54,"mcc":0.2157,"loss_alpha_1":0.4035,"loss_alpha_3":1.2105,"loss_alpha_5":2.0175,"loss_alpha_10":4.0351},"static_calibrated":{"n":57,"tp":21,"fp":4,"tn":28,"fn":4,"recall":0.84,"fpr":0.125,"precision":0.84,"f1":0.84,"balanced_accuracy":0.8575,"mcc":0.715,"loss_alpha_1":0.1404,"loss_alpha_3":0.2807,"loss_alpha_5":0.4211,"loss_alpha_10":0.7719},"periodic_12m":{"n":57,"tp":21,"fp":5,"tn":27,"fn":4,"recall":0.84,"fpr":0.1563,"precision":0.8077,"f1":0.8235,"balanced_accuracy":0.8419,"mcc":0.6812,"loss_alpha_1":0.1579,"loss_alpha_3":0.2982,"loss_alpha_5":0.4386,"loss_alpha_10":0.7895},"indexed_oos":{"n":57,"tp":21,"fp":5,"tn":27,"fn":4,"recall":0.84,"fpr":0.1563,"precision":0.8077,"f1":0.8235,"balanced_accuracy":0.8419,"mcc":0.6812,"loss_alpha_1":0.1579,"loss_alpha_3":0.2982,"loss_alpha_5":0.4386,"loss_alpha_10":0.7895},"indexed_ho_045":{"n":57,"tp":24,"fp":8,"tn":24,"fn":1,"recall":0.96,"fpr":0.25,"precision":0.75,"f1":0.8421,"balanced_accuracy":0.855,"mcc":0.71,"loss_alpha_1":0.1579,"loss_alpha_3":0.193,"loss_alpha_5":0.2281,"loss_alpha_10":0.3158}},"gpqa":{"benchmark":"GPQA Diamond","score_target":0.5,"t_cal":2024.5,"n_train":18,"n_test":59,"n_test_pos":45,"calibrated_tau0":25.35,"train_lambda_dex_yr":0.915,"static_1e25":{"n":59,"tp":14,"fp":0,"tn":14,"fn":31,"recall":0.3111,"fpr":0,"precision":1,"f1":0.4746,"balanced_accuracy":0.6556,"mcc":0.3111,"loss_alpha_1":0.5254,"loss_alpha_3":1.5763,"loss_alpha_5":2.6271,"loss_alpha_10":5.2542},"static_calibrated":{"n":59,"tp":8,"fp":0,"tn":14,"fn":37,"recall":0.1778,"fpr":0,"precision":1,"f1":0.3019,"balanced_accuracy":0.5889,"mcc":0.2209,"loss_alpha_1":0.6271,"loss_alpha_3":1.8814,"loss_alpha_5":3.1356,"loss_alpha_10":6.2712},"periodic_12m":{"n":59,"tp":28,"fp":0,"tn":14,"fn":17,"recall":0.6222,"fpr":0,"precision":1,"f1":0.7671,"balanced_accuracy":0.8111,"mcc":0.5301,"loss_alpha_1":0.2881,"loss_alpha_3":0.8644,"loss_alpha_5":1.4407,"loss_alpha_10":2.8814},"indexed_oos":{"n":59,"tp":30,"fp":0,"tn":14,"fn":15,"recall":0.6667,"fpr":0,"precision":1,"f1":0.8,"balanced_accuracy":0.8333,"mcc":0.5673,"loss_alpha_1":0.2542,"loss_alpha_3":0.7627,"loss_alpha_5":1.2712,"loss_alpha_10":2.5424},"indexed_ho_045":{"n":59,"tp":22,"fp":0,"tn":14,"fn":23,"recall":0.4889,"fpr":0,"precision":1,"f1":0.6567,"balanced_accuracy":0.7444,"mcc":0.4301,"loss_alpha_1":0.3898,"loss_alpha_3":1.1695,"loss_alpha_5":1.9492,"loss_alpha_10":3.8983}}},"minimaxFixed":[{"regime":"R1_Static_1e25","mean_loss3":1.0924,"max_loss3":1.7709,"max_regret_loss3":1.7469,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.9875,"regret":0.9348},{"scenario":"S2_Controlled_ECI_Pace","loss3":1.0132,"regret":0.9861},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":1.7709,"regret":1.7469},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.6049,"regret":0.5337},{"scenario":"S5_Hardware_Commoditization","loss3":1.0854,"regret":1.0491}]},{"regime":"R2_Periodic_24m","mean_loss3":0.2378,"max_loss3":0.2774,"max_regret_loss3":0.2247,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.2774,"regret":0.2247},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.2025,"regret":0.1754},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.2371,"regret":0.2131},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.2382,"regret":0.167},{"scenario":"S5_Hardware_Commoditization","loss3":0.2338,"regret":0.1975}]},{"regime":"R3_Indexed_Fixed045","mean_loss3":0.2123,"max_loss3":0.4554,"max_regret_loss3":0.4314,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0964,"regret":0.0437},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.2082,"regret":0.1811},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.4554,"regret":0.4314},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.1627,"regret":0.0915},{"scenario":"S5_Hardware_Commoditization","loss3":0.1387,"regret":0.1024}]},{"regime":"R4_Capability_Eval","mean_loss3":0.0468,"max_loss3":0.0871,"max_regret_loss3":0.0159,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0588,"regret":0.0061},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0271,"regret":0},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.024,"regret":0},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0871,"regret":0.0159},{"scenario":"S5_Hardware_Commoditization","loss3":0.0371,"regret":0.0008}]},{"regime":"R5a_Hybrid_p0","mean_loss3":0.0653,"max_loss3":0.0805,"max_regret_loss3":0.054,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0692,"regret":0.0165},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0468,"regret":0.0197},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.078,"regret":0.054},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0805,"regret":0.0093},{"scenario":"S5_Hardware_Commoditization","loss3":0.0519,"regret":0.0156}]},{"regime":"R5b_Hybrid_p50","mean_loss3":0.0533,"max_loss3":0.0748,"max_regret_loss3":0.0296,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.059,"regret":0.0063},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0364,"regret":0.0093},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.0536,"regret":0.0296},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0748,"regret":0.0036},{"scenario":"S5_Hardware_Commoditization","loss3":0.0428,"regret":0.0065}]},{"regime":"R5c_Hybrid_p85","mean_loss3":0.0451,"max_loss3":0.0712,"max_regret_loss3":0.0118,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0527,"regret":0},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0297,"regret":0.0026},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.0358,"regret":0.0118},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0712,"regret":0},{"scenario":"S5_Hardware_Commoditization","loss3":0.0363,"regret":0}]}],"minimaxFrontier":[{"regime":"R1_Static_1e25","mean_loss3":0.3145,"max_loss3":0.3807,"max_regret_loss3":0.2953,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.2886,"regret":0.2102},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.3807,"regret":0.2953},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.316,"regret":0.2089},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.2558,"regret":0.1826},{"scenario":"S5_Hardware_Commoditization","loss3":0.3316,"regret":0.2483}]},{"regime":"R2_Periodic_24m","mean_loss3":0.2149,"max_loss3":0.2946,"max_regret_loss3":0.1875,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.1832,"regret":0.1048},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.2225,"regret":0.1371},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.2946,"regret":0.1875},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.1731,"regret":0.0999},{"scenario":"S5_Hardware_Commoditization","loss3":0.201,"regret":0.1177}]},{"regime":"R3_Indexed_Fixed045","mean_loss3":0.5808,"max_loss3":0.6177,"max_regret_loss3":0.5344,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.5623,"regret":0.4839},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.6102,"regret":0.5248},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.5757,"regret":0.4686},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.538,"regret":0.4648},{"scenario":"S5_Hardware_Commoditization","loss3":0.6177,"regret":0.5344}]},{"regime":"R4_Capability_Eval","mean_loss3":0.0981,"max_loss3":0.1071,"max_regret_loss3":0.0184,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0968,"regret":0.0184},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0969,"regret":0.0115},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.1071,"regret":0},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.091,"regret":0.0178},{"scenario":"S5_Hardware_Commoditization","loss3":0.0988,"regret":0.0155}]},{"regime":"R5a_Hybrid_p0","mean_loss3":0.1031,"max_loss3":0.1716,"max_regret_loss3":0.0645,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0808,"regret":0.0024},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0969,"regret":0.0115},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.1716,"regret":0.0645},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0747,"regret":0.0015},{"scenario":"S5_Hardware_Commoditization","loss3":0.0914,"regret":0.0081}]},{"regime":"R5b_Hybrid_p50","mean_loss3":0.0942,"max_loss3":0.1411,"max_regret_loss3":0.034,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0794,"regret":0.001},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0904,"regret":0.005},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.1411,"regret":0.034},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0738,"regret":0.0006},{"scenario":"S5_Hardware_Commoditization","loss3":0.0864,"regret":0.0031}]},{"regime":"R5c_Hybrid_p85","mean_loss3":0.088,"max_loss3":0.1199,"max_regret_loss3":0.0128,"by_scenario":[{"scenario":"S1_Ho_Pretraining_Baseline","loss3":0.0784,"regret":0},{"scenario":"S2_Controlled_ECI_Pace","loss3":0.0854,"regret":0},{"scenario":"S3_Inference_Distillation_Decoupling","loss3":0.1199,"regret":0.0128},{"scenario":"S4_Algorithmic_Slowdown","loss3":0.0732,"regret":0},{"scenario":"S5_Hardware_Commoditization","loss3":0.0833,"regret":0}]}],"scenarios":[{"id":"S1_Ho_Pretraining_Baseline","label":"S1: Historical Pre-Training Pace (Ho et al. / MMLU)","description":"Algorithmic efficiency halves compute every ~8 mo (0.45 dex/yr); frontier compute grows 4x/yr; modest test-time variance.","objective":"fixed","parameters":{"lambda_dex_yr":[0.45,0.08],"implied_halving_months":8,"frontier_growth_dex_yr":0.6,"non_pretrain_sd_dex":0.2},"iso_compute_trajectory":[{"horizon_years":1,"calendar_year":2027.5,"median_log10C":24.54,"p10_log10C":24.44,"p90_log10C":24.64},{"horizon_years":2,"calendar_year":2028.5,"median_log10C":24.09,"p10_log10C":23.89,"p90_log10C":24.29},{"horizon_years":3,"calendar_year":2029.5,"median_log10C":23.63,"p10_log10C":23.33,"p90_log10C":23.93},{"horizon_years":4,"calendar_year":2030.5,"median_log10C":23.18,"p10_log10C":22.77,"p90_log10C":23.58},{"horizon_years":5,"calendar_year":2031.5,"median_log10C":22.72,"p10_log10C":22.21,"p90_log10C":23.22}],"regimes":{"R1_Static_1e25":{"recall_mean":0.5898,"recall_p10_p90":[0.4977,0.6759],"fpr_mean":0.0028,"f1_mean":0.7394,"loss_alpha3_mean":0.9875,"yr5_recall_mean":0.7001,"yr5_fpr_mean":0,"yr5_screened_models_mean":115.5},"R2_Periodic_24m":{"recall_mean":0.887,"recall_p10_p90":[0.8175,0.9391],"fpr_mean":0.0282,"f1_mean":0.9356,"loss_alpha3_mean":0.2774,"yr5_recall_mean":0.9699,"yr5_fpr_mean":0.0397,"yr5_screened_models_mean":160.1},"R3_Indexed_Fixed045":{"recall_mean":0.9706,"recall_p10_p90":[0.9446,0.9913],"fpr_mean":0.1137,"f1_mean":0.9697,"loss_alpha3_mean":0.0964,"yr5_recall_mean":0.9976,"yr5_fpr_mean":0.2178,"yr5_screened_models_mean":165.1},"R4_Capability_Eval":{"recall_mean":0.981,"recall_p10_p90":[0.9714,0.9898],"fpr_mean":0.0681,"f1_mean":0.9821,"loss_alpha3_mean":0.0588,"yr5_recall_mean":0.9979,"yr5_fpr_mean":0.0844,"yr5_screened_models_mean":166},"R5a_Hybrid_p0":{"recall_mean":0.9775,"recall_p10_p90":[0.9519,0.9935],"fpr_mean":0.0768,"f1_mean":0.979,"loss_alpha3_mean":0.0692,"yr5_recall_mean":0.9952,"yr5_fpr_mean":0.0892,"yr5_screened_models_mean":164.8},"R5b_Hybrid_p50":{"recall_mean":0.9819,"recall_p10_p90":[0.964,0.9937],"fpr_mean":0.0793,"f1_mean":0.981,"loss_alpha3_mean":0.059,"yr5_recall_mean":0.9968,"yr5_fpr_mean":0.0933,"yr5_screened_models_mean":164.8},"R5c_Hybrid_p85":{"recall_mean":0.9847,"recall_p10_p90":[0.9712,0.9939],"fpr_mean":0.081,"f1_mean":0.9822,"loss_alpha3_mean":0.0527,"yr5_recall_mean":0.9978,"yr5_fpr_mean":0.0933,"yr5_screened_models_mean":164.8}}},{"id":"S2_Controlled_ECI_Pace","label":"S2: Controlled 2023-2026 ECI Pace (M2 GPAI)","description":"Efficiency continues at controlled GPAI ECI pace (~4.2 mo halving, 0.85 dex/yr); frontier compute grows 5.3x/yr; moderate reasoning variance.","objective":"fixed","parameters":{"lambda_dex_yr":[0.85,0.14],"implied_halving_months":4.2,"frontier_growth_dex_yr":0.72,"non_pretrain_sd_dex":0.35},"iso_compute_trajectory":[{"horizon_years":1,"calendar_year":2027.5,"median_log10C":24.15,"p10_log10C":23.99,"p90_log10C":24.35},{"horizon_years":2,"calendar_year":2028.5,"median_log10C":23.29,"p10_log10C":22.97,"p90_log10C":23.69},{"horizon_years":3,"calendar_year":2029.5,"median_log10C":22.44,"p10_log10C":21.96,"p90_log10C":23.04},{"horizon_years":4,"calendar_year":2030.5,"median_log10C":21.59,"p10_log10C":20.94,"p90_log10C":22.38},{"horizon_years":5,"calendar_year":2031.5,"median_log10C":20.73,"p10_log10C":19.93,"p90_log10C":21.73}],"regimes":{"R1_Static_1e25":{"recall_mean":0.6313,"recall_p10_p90":[0.5315,0.7199],"fpr_mean":0.0021,"f1_mean":0.7716,"loss_alpha3_mean":1.0132,"yr5_recall_mean":0.7999,"yr5_fpr_mean":0,"yr5_screened_models_mean":182.4},"R2_Periodic_24m":{"recall_mean":0.9271,"recall_p10_p90":[0.8988,0.9499],"fpr_mean":0.0242,"f1_mean":0.9608,"loss_alpha3_mean":0.2025,"yr5_recall_mean":0.9988,"yr5_fpr_mean":0,"yr5_screened_models_mean":227.7},"R3_Indexed_Fixed045":{"recall_mean":0.9255,"recall_p10_p90":[0.8992,0.949],"fpr_mean":0.0294,"f1_mean":0.9596,"loss_alpha3_mean":0.2082,"yr5_recall_mean":0.9978,"yr5_fpr_mean":0.0025,"yr5_screened_models_mean":227.5},"R4_Capability_Eval":{"recall_mean":0.9924,"recall_p10_p90":[0.9877,0.997],"fpr_mean":0.0755,"f1_mean":0.9928,"loss_alpha3_mean":0.0271,"yr5_recall_mean":1,"yr5_fpr_mean":0,"yr5_screened_models_mean":228},"R5a_Hybrid_p0":{"recall_mean":0.985,"recall_p10_p90":[0.9762,0.9926],"fpr_mean":0.0652,"f1_mean":0.9894,"loss_alpha3_mean":0.0468,"yr5_recall_mean":0.9997,"yr5_fpr_mean":0,"yr5_screened_models_mean":227.9},"R5b_Hybrid_p50":{"recall_mean":0.9889,"recall_p10_p90":[0.9824,0.9954],"fpr_mean":0.0691,"f1_mean":0.9912,"loss_alpha3_mean":0.0364,"yr5_recall_mean":0.9998,"yr5_fpr_mean":0,"yr5_screened_models_mean":227.9},"R5c_Hybrid_p85":{"recall_mean":0.9914,"recall_p10_p90":[0.9858,0.9956],"fpr_mean":0.0717,"f1_mean":0.9923,"loss_alpha3_mean":0.0297,"yr5_recall_mean":0.9999,"yr5_fpr_mean":0,"yr5_screened_models_mean":227.9}}},{"id":"S3_Inference_Distillation_Decoupling","label":"S3: Inference-Time & Distillation Decoupling","description":"Heavy test-time compute (Snell et al.) + distillation decouple capability from pre-training FLOPs (1.25 dex/yr, high dispersion).","objective":"fixed","parameters":{"lambda_dex_yr":[1.25,0.2],"implied_halving_months":2.9,"frontier_growth_dex_yr":0.4,"non_pretrain_sd_dex":0.65},"iso_compute_trajectory":[{"horizon_years":1,"calendar_year":2027.5,"median_log10C":23.78,"p10_log10C":23.49,"p90_log10C":24.01},{"horizon_years":2,"calendar_year":2028.5,"median_log10C":22.56,"p10_log10C":21.98,"p90_log10C":23.02},{"horizon_years":3,"calendar_year":2029.5,"median_log10C":21.33,"p10_log10C":20.47,"p90_log10C":22.03},{"horizon_years":4,"calendar_year":2030.5,"median_log10C":20.11,"p10_log10C":18.96,"p90_log10C":21.03},{"horizon_years":5,"calendar_year":2031.5,"median_log10C":18.89,"p10_log10C":17.45,"p90_log10C":20.04}],"regimes":{"R1_Static_1e25":{"recall_mean":0.3713,"recall_p10_p90":[0.267,0.4779],"fpr_mean":0.0034,"f1_mean":0.536,"loss_alpha3_mean":1.7709,"yr5_recall_mean":0.4675,"yr5_fpr_mean":0,"yr5_screened_models_mean":161.7},"R2_Periodic_24m":{"recall_mean":0.9166,"recall_p10_p90":[0.8852,0.9409],"fpr_mean":0.0485,"f1_mean":0.9546,"loss_alpha3_mean":0.2371,"yr5_recall_mean":0.9934,"yr5_fpr_mean":0.0006,"yr5_screened_models_mean":343.6},"R3_Indexed_Fixed045":{"recall_mean":0.8391,"recall_p10_p90":[0.7948,0.8808],"fpr_mean":0.0244,"f1_mean":0.9111,"loss_alpha3_mean":0.4554,"yr5_recall_mean":0.9719,"yr5_fpr_mean":0.0022,"yr5_screened_models_mean":336.2},"R4_Capability_Eval":{"recall_mean":0.9932,"recall_p10_p90":[0.9891,0.9968],"fpr_mean":0.0849,"f1_mean":0.9939,"loss_alpha3_mean":0.024,"yr5_recall_mean":0.9999,"yr5_fpr_mean":0.0005,"yr5_screened_models_mean":346},"R5a_Hybrid_p0":{"recall_mean":0.9738,"recall_p10_p90":[0.9626,0.9832],"fpr_mean":0.0695,"f1_mean":0.9844,"loss_alpha3_mean":0.078,"yr5_recall_mean":0.9945,"yr5_fpr_mean":0.002,"yr5_screened_models_mean":344.1},"R5b_Hybrid_p50":{"recall_mean":0.9825,"recall_p10_p90":[0.9746,0.9892],"fpr_mean":0.074,"f1_mean":0.9887,"loss_alpha3_mean":0.0536,"yr5_recall_mean":0.9974,"yr5_fpr_mean":0.002,"yr5_screened_models_mean":344.1},"R5c_Hybrid_p85":{"recall_mean":0.9889,"recall_p10_p90":[0.9835,0.9936],"fpr_mean":0.0773,"f1_mean":0.9919,"loss_alpha3_mean":0.0358,"yr5_recall_mean":0.9991,"yr5_fpr_mean":0.002,"yr5_screened_models_mean":344.1}}},{"id":"S4_Algorithmic_Slowdown","label":"S4: Algorithmic Slowdown (Stress Test Favoring Static)","description":"Post-2025 reasoning gains prove a one-off shift; algorithmic progress slows to ~18-mo halving (0.20 dex/yr); pre-training compute dominates.","objective":"fixed","parameters":{"lambda_dex_yr":[0.2,0.06],"implied_halving_months":18.1,"frontier_growth_dex_yr":0.55,"non_pretrain_sd_dex":0.15},"iso_compute_trajectory":[{"horizon_years":1,"calendar_year":2027.5,"median_log10C":24.8,"p10_log10C":24.73,"p90_log10C":24.88},{"horizon_years":2,"calendar_year":2028.5,"median_log10C":24.59,"p10_log10C":24.45,"p90_log10C":24.75},{"horizon_years":3,"calendar_year":2029.5,"median_log10C":24.39,"p10_log10C":24.18,"p90_log10C":24.63},{"horizon_years":4,"calendar_year":2030.5,"median_log10C":24.19,"p10_log10C":23.9,"p90_log10C":24.51},{"horizon_years":5,"calendar_year":2031.5,"median_log10C":23.98,"p10_log10C":23.63,"p90_log10C":24.39}],"regimes":{"R1_Static_1e25":{"recall_mean":0.6768,"recall_p10_p90":[0.5717,0.7735],"fpr_mean":0.0084,"f1_mean":0.8019,"loss_alpha3_mean":0.6049,"yr5_recall_mean":0.7095,"yr5_fpr_mean":0.001,"yr5_screened_models_mean":82.8},"R2_Periodic_24m":{"recall_mean":0.8838,"recall_p10_p90":[0.7797,0.9654],"fpr_mean":0.0606,"f1_mean":0.9176,"loss_alpha3_mean":0.2382,"yr5_recall_mean":0.9208,"yr5_fpr_mean":0.1302,"yr5_screened_models_mean":109.3},"R3_Indexed_Fixed045":{"recall_mean":0.9971,"recall_p10_p90":[0.9924,1],"fpr_mean":0.4023,"f1_mean":0.8833,"loss_alpha3_mean":0.1627,"yr5_recall_mean":1,"yr5_fpr_mean":0.8954,"yr5_screened_models_mean":129.8},"R4_Capability_Eval":{"recall_mean":0.9638,"recall_p10_p90":[0.9475,0.979],"fpr_mean":0.0568,"f1_mean":0.964,"loss_alpha3_mean":0.0871,"yr5_recall_mean":0.9817,"yr5_fpr_mean":0.1064,"yr5_screened_models_mean":131},"R5a_Hybrid_p0":{"recall_mean":0.9733,"recall_p10_p90":[0.9469,0.9923],"fpr_mean":0.0828,"f1_mean":0.9609,"loss_alpha3_mean":0.0805,"yr5_recall_mean":0.9832,"yr5_fpr_mean":0.1485,"yr5_screened_models_mean":122.2},"R5b_Hybrid_p50":{"recall_mean":0.9766,"recall_p10_p90":[0.9553,0.9924],"fpr_mean":0.0841,"f1_mean":0.9623,"loss_alpha3_mean":0.0748,"yr5_recall_mean":0.9862,"yr5_fpr_mean":0.1508,"yr5_screened_models_mean":122.2},"R5c_Hybrid_p85":{"recall_mean":0.9788,"recall_p10_p90":[0.9621,0.9931],"fpr_mean":0.0851,"f1_mean":0.9631,"loss_alpha3_mean":0.0712,"yr5_recall_mean":0.9882,"yr5_fpr_mean":0.1528,"yr5_screened_models_mean":122.2}}},{"id":"S5_Hardware_Commoditization","label":"S5: Hardware Commoditization & Proliferation Shock","description":"6-mo algorithmic halving (0.60 dex/yr) + rapid hardware cost declines drive a 1.75x/yr surge in model releases.","objective":"fixed","parameters":{"lambda_dex_yr":[0.6,0.1],"implied_halving_months":6,"frontier_growth_dex_yr":0.65,"non_pretrain_sd_dex":0.3},"iso_compute_trajectory":[{"horizon_years":1,"calendar_year":2027.5,"median_log10C":24.4,"p10_log10C":24.27,"p90_log10C":24.52},{"horizon_years":2,"calendar_year":2028.5,"median_log10C":23.81,"p10_log10C":23.54,"p90_log10C":24.04},{"horizon_years":3,"calendar_year":2029.5,"median_log10C":23.21,"p10_log10C":22.82,"p90_log10C":23.57},{"horizon_years":4,"calendar_year":2030.5,"median_log10C":22.61,"p10_log10C":22.09,"p90_log10C":23.09},{"horizon_years":5,"calendar_year":2031.5,"median_log10C":22.01,"p10_log10C":21.36,"p90_log10C":22.61}],"regimes":{"R1_Static_1e25":{"recall_mean":0.5962,"recall_p10_p90":[0.4954,0.6905],"fpr_mean":0.0023,"f1_mean":0.7438,"loss_alpha3_mean":1.0854,"yr5_recall_mean":0.7343,"yr5_fpr_mean":0,"yr5_screened_models_mean":293.3},"R2_Periodic_24m":{"recall_mean":0.9141,"recall_p10_p90":[0.8676,0.9495],"fpr_mean":0.0352,"f1_mean":0.9526,"loss_alpha3_mean":0.2338,"yr5_recall_mean":0.9882,"yr5_fpr_mean":0.0183,"yr5_screened_models_mean":394.7},"R3_Indexed_Fixed045":{"recall_mean":0.9517,"recall_p10_p90":[0.9294,0.9747],"fpr_mean":0.0688,"f1_mean":0.9706,"loss_alpha3_mean":0.1387,"yr5_recall_mean":0.9966,"yr5_fpr_mean":0.0784,"yr5_screened_models_mean":398.2},"R4_Capability_Eval":{"recall_mean":0.9891,"recall_p10_p90":[0.9835,0.9938],"fpr_mean":0.0773,"f1_mean":0.9901,"loss_alpha3_mean":0.0371,"yr5_recall_mean":0.9996,"yr5_fpr_mean":0.0405,"yr5_screened_models_mean":400},"R5a_Hybrid_p0":{"recall_mean":0.9838,"recall_p10_p90":[0.9705,0.9936],"fpr_mean":0.0827,"f1_mean":0.987,"loss_alpha3_mean":0.0519,"yr5_recall_mean":0.9985,"yr5_fpr_mean":0.0467,"yr5_screened_models_mean":399.1},"R5b_Hybrid_p50":{"recall_mean":0.9873,"recall_p10_p90":[0.9779,0.9945],"fpr_mean":0.0866,"f1_mean":0.9886,"loss_alpha3_mean":0.0428,"yr5_recall_mean":0.9991,"yr5_fpr_mean":0.0488,"yr5_screened_models_mean":399.1},"R5c_Hybrid_p85":{"recall_mean":0.9899,"recall_p10_p90":[0.9831,0.9953],"fpr_mean":0.0891,"f1_mean":0.9898,"loss_alpha3_mean":0.0363,"yr5_recall_mean":0.9994,"yr5_fpr_mean":0.0488,"yr5_screened_models_mean":399.1}}}]};
+
+const YEAR_COLS = { 2023: '#2F5D8C', 2024: '#3A7D6B', 2025: '#B8862B', 2026: '#A8423A' };
+let scatterFilter = 'all';
+let scatterPoints = [];
+let btMode = 'balanced140';
+let simObjective = 'fixed';
+
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function setupCanvas(canvas, cssHeight) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.parentElement.clientWidth || 720;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(cssHeight * dpr);
+  canvas.style.height = cssHeight + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h: cssHeight };
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? 'Light' : 'Dark';
+  redrawActive();
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  setTimeout(redrawActive, 20);
+}
+
+function redrawActive() {
+  const active = document.querySelector('.view.active')?.id;
+  if (active === 'tab-empirical') { drawScatter(); drawForest(); updateEIV(); }
+  if (active === 'tab-mnar') { drawDisclosure(); updateManski(); drawRankDecay(); }
+  if (active === 'tab-backtest') { renderBacktest(); }
+  if (active === 'tab-simulator') { runSim(); renderRegretTable(); }
+}
+
+// ======================= TAB 1: SCATTER & FOREST =======================
+function setScatterFilter(f, btn) {
+  scatterFilter = f;
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  drawScatter();
+}
+
+function drawScatter() {
+  const canvas = document.getElementById('scatterCanvas');
+  const { ctx, w, h } = setupCanvas(canvas, 430);
+  const ml = 58, mr = 24, mt = 24, mb = 48;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const xMin = 21.0, xMax = 27.3, yMin = 48, yMax = 175;
+  const sx = x => ml + ((x - xMin) / (xMax - xMin)) * pw;
+  const sy = y => mt + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar('--surface-alt');
+  ctx.fillRect(ml, mt, pw, ph);
+
+  // Grid
+  ctx.strokeStyle = cssVar('--border');
+  ctx.lineWidth = 1;
+  ctx.font = '11px system-ui, sans-serif';
+  ctx.fillStyle = cssVar('--text-muted');
+  for (let x = 21; x <= 27; x++) {
+    const px = sx(x);
+    ctx.beginPath(); ctx.moveTo(px, mt); ctx.lineTo(px, mt + ph); ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillText('10^' + x, px, mt + ph + 18);
+  }
+  for (let y = 60; y <= 170; y += 20) {
+    const py = sy(y);
+    ctx.beginPath(); ctx.moveTo(ml, py); ctx.lineTo(ml + pw, py); ctx.stroke();
+    ctx.textAlign = 'right';
+    ctx.fillText(String(y), ml - 8, py + 4);
+  }
+
+  // Statutory vertical rule
+  const tau = parseFloat(document.getElementById('statLineSel').value);
+  const pxTau = sx(tau);
+  ctx.save();
+  ctx.strokeStyle = cssVar('--crimson');
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(pxTau, mt); ctx.lineTo(pxTau, mt + ph); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = cssVar('--crimson');
+  ctx.font = 'bold 11px system-ui, sans-serif';
+  ctx.textAlign = tau >= 26 ? 'right' : 'left';
+  ctx.fillText('10^' + tau + ' FLOP', pxTau + (tau >= 26 ? -8 : 8), mt + 16);
+
+  // ECI 140 reference
+  ctx.save();
+  ctx.strokeStyle = cssVar('--text-muted');
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(ml, sy(140)); ctx.lineTo(ml + pw, sy(140)); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = cssVar('--text-muted');
+  ctx.font = '10.5px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('ECI 140', ml + 8, sy(140) - 5);
+
+  // M1 OLS cohort lines
+  const b0 = DATA.m1.coeffs[0].estimate, bC = DATA.m1.coeffs[1].estimate, bT = DATA.m1.coeffs[2].estimate;
+  for (const yr of [2023, 2024, 2025, 2026]) {
+    if (['2023','2024','2025','2026'].includes(scatterFilter) && Number(scatterFilter) !== yr) continue;
+    const dt = yr + 0.5 - 2023;
+    const x1 = yr === 2023 ? 21.3 : yr === 2024 ? 22.2 : 23.0;
+    const x2 = yr <= 2024 ? 25.6 : 27.0;
+    const y1 = Math.max(yMin, Math.min(yMax, b0 + bC * x1 + bT * dt));
+    const y2 = Math.max(yMin, Math.min(yMax, b0 + bC * x2 + bT * dt));
+    ctx.strokeStyle = YEAR_COLS[yr];
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx(x1), sy(y1)); ctx.lineTo(sx(x2), sy(y2)); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // Filter points
+  const pts = DATA.models.filter(m => {
+    if (scatterFilter === 'all') return true;
+    if (['2023','2024','2025','2026'].includes(scatterFilter)) return m.year === Number(scatterFilter);
+    if (scatterFilter === 'open') return m.open === 1;
+    if (scatterFilter === 'closed') return m.open === 0;
+    if (scatterFilter === 'moe') return m.moe === 1;
+    if (scatterFilter === 'reas') return m.reas === 1;
+    return true;
+  });
+
+  const hiCap = pts.filter(m => m.eci >= 140);
+  const captured = hiCap.filter(m => m.logC >= tau).length;
+  document.getElementById('scatterStats').textContent =
+    pts.length + ' models shown; ' + captured + ' of ' + hiCap.length + ' scoring ECI ≥ 140 are above 10^' + tau;
+
+  scatterPoints = [];
+  for (const m of pts) {
+    const px = sx(m.logC), py = sy(m.eci), col = YEAR_COLS[m.year] || '#64748B';
+    scatterPoints.push({ px, py, m, tau });
+    ctx.beginPath();
+    if (m.reas) {
+      ctx.moveTo(px, py - 6.5); ctx.lineTo(px + 6.5, py); ctx.lineTo(px, py + 6.5); ctx.lineTo(px - 6.5, py); ctx.closePath();
+    } else {
+      ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = m.open ? col : cssVar('--surface');
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = col;
+    ctx.stroke();
+  }
+
+  // Axis titles
+  ctx.fillStyle = cssVar('--text');
+  ctx.font = '600 11.5px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Estimated training compute (FLOP, log scale)', ml + pw / 2, h - 10);
+  ctx.save();
+  ctx.translate(16, mt + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Epoch Capabilities Index (ECI)', 0, 0);
+  ctx.restore();
+}
+
+// Hover tooltip on scatter
+document.getElementById('scatterCanvas').addEventListener('mousemove', (e) => {
+  const canvas = e.currentTarget;
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  let best = null, bestD = 15;
+  for (const p of scatterPoints) {
+    const d = Math.hypot(p.px - mx, p.py - my);
+    if (d < bestD) { bestD = d; best = p; }
+  }
+  const tt = document.getElementById('scatterTooltip');
+  if (!best) { tt.style.display = 'none'; return; }
+  const m = best.m;
+  const cap = m.logC >= best.tau;
+  tt.innerHTML =
+    '<div class="tt-title">' + m.model + '</div>' +
+    '<div class="tt-row"><span class="tt-k">Developer</span><span class="tt-v">' + m.org + '</span></div>' +
+    '<div class="tt-row"><span class="tt-k">Released</span><span class="tt-v">' + m.date + '</span></div>' +
+    '<div class="tt-row"><span class="tt-k">Training compute</span><span class="tt-v">10^' + m.logC.toFixed(2) + ' FLOP</span></div>' +
+    '<div class="tt-row"><span class="tt-k">ECI (90% CI)</span><span class="tt-v">' + m.eci.toFixed(1) + (m.lo ? ' [' + m.lo.toFixed(1) + ', ' + m.hi.toFixed(1) + ']' : '') + '</span></div>' +
+    '<div class="tt-row"><span class="tt-k">Architecture</span><span class="tt-v">' + (m.open ? 'Open' : 'Closed') + (m.moe ? ' · MoE' : '') + (m.reas ? ' · Reasoning' : '') + '</span></div>' +
+    '<div class="tt-row"><span class="tt-k">10^' + best.tau + ' threshold</span><span class="tt-v" style="color:' + (cap ? '#3A7D6B' : '#A8423A') + '">' + (cap ? 'Above' : 'Below') + '</span></div>';
+  tt.style.display = 'block';
+  const left = Math.min(rect.width - 245, Math.max(8, best.px + 14));
+  const top = Math.max(8, best.py - 60);
+  tt.style.left = left + 'px';
+  tt.style.top = top + 'px';
+});
+document.getElementById('scatterCanvas').addEventListener('mouseleave', () => {
+  document.getElementById('scatterTooltip').style.display = 'none';
+});
+
+function drawForest() {
+  const canvas = document.getElementById('forestCanvas');
+  const { ctx, w, h } = setupCanvas(canvas, 410);
+  const ml = 195, mr = 64, mt = 24, mb = 36;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const xMax = 16;
+  const sx = x => ml + (Math.min(xMax, Math.max(0, x)) / xMax) * pw;
+
+  const findS = id => DATA.specs.find(s => s.label === id);
+  const findB = id => DATA.benchmarks.find(b => b.benchmark === id);
+  const items = [
+    { lbl: 'M1_GPAI Clean OLS (N=98)', val: findS('M1_GPAI_Clean_OLS').hl, ci: findS('M1_GPAI_Clean_OLS').ci, col: '#2F5D8C' },
+    { lbl: 'M1c Empirical-Bayes FGLS', val: findS('M1c_GPAI_EmpiricalBayes_FGLS').hl, ci: findS('M1c_GPAI_EmpiricalBayes_FGLS').ci, col: '#2F5D8C' },
+    { lbl: 'M2 Full Controls (+MoE/Reas)', val: findS('M2_GPAI_Full_Controls').hl, ci: findS('M2_GPAI_Full_Controls').ci, col: '#3A7D6B' },
+    { lbl: 'M6 Open-Weights Only', val: findS('M6_GPAI_Open_Weights_Only').hl, ci: findS('M6_GPAI_Open_Weights_Only').ci, col: '#2F5D8C' },
+    { lbl: 'M9 IPW Adjusted', val: findS('M9_GPAI_IPW_Adjusted').hl, ci: findS('M9_GPAI_IPW_Adjusted').ci, col: '#6B4E7A' },
+    { lbl: 'MATH Level 5 (2023–25)', val: findB('MATH Level 5').halving_months, ci: findB('MATH Level 5').halving_months_ci95, col: '#A8423A' },
+    { lbl: 'GPQA Diamond (2023–26)', val: findB('GPQA Diamond').halving_months, ci: findB('GPQA Diamond').halving_months_ci95, col: '#A8423A' },
+    { lbl: 'BBH (2023–24)', val: findB('BBH').halving_months, ci: findB('BBH').halving_months_ci95, col: '#B8862B' },
+    { lbl: 'GSM8K (2019–24)', val: findB('GSM8K').halving_months, ci: findB('GSM8K').halving_months_ci95, col: '#3A7D6B' },
+    { lbl: 'MMLU (2021–24)', val: findB('MMLU').halving_months, ci: findB('MMLU').halving_months_ci95, col: '#3A7D6B' },
+    { lbl: 'ARC-Challenge (2019–24)', val: findB('ARC-Challenge').halving_months, ci: findB('ARC-Challenge').halving_months_ci95, col: '#3A7D6B' },
+  ];
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar('--surface-alt');
+  ctx.fillRect(ml, mt, pw, ph);
+
+  // Ho et al. band [5, 14]
+  ctx.fillStyle = 'rgba(13, 148, 136, 0.12)';
+  ctx.fillRect(sx(5), mt, sx(14) - sx(5), ph);
+  ctx.save(); ctx.strokeStyle = '#3A7D6B'; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(sx(8), mt); ctx.lineTo(sx(8), mt + ph); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#3A7D6B'; ctx.font = 'bold 10px system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Ho et al. (8 mo)', sx(8) + 4, mt + 13);
+
+  ctx.strokeStyle = cssVar('--border'); ctx.lineWidth = 1;
+  ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = cssVar('--text-muted');
+  for (let x = 0; x <= 16; x += 2) {
+    ctx.beginPath(); ctx.moveTo(sx(x), mt); ctx.lineTo(sx(x), mt + ph); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillText(x + (x === 16 ? '+' : ''), sx(x), mt + ph + 16);
+  }
+
+  const rh = ph / items.length;
+  items.forEach((it, i) => {
+    const cy = mt + (i + 0.5) * rh;
+    ctx.fillStyle = cssVar('--text'); ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(it.lbl, ml - 8, cy + 4);
+    if (it.ci && it.ci[0] !== null) {
+      const hi = it.ci[1] === null ? xMax : Math.min(xMax, it.ci[1]);
+      ctx.strokeStyle = it.col; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(sx(it.ci[0]), cy); ctx.lineTo(sx(hi), cy); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(sx(it.val), cy, 4.6, 0, Math.PI * 2);
+    ctx.fillStyle = it.col; ctx.fill();
+    ctx.fillStyle = it.col; ctx.font = 'bold 10.5px ui-monospace, monospace'; ctx.textAlign = 'left';
+    ctx.fillText(it.val.toFixed(2) + 'm', ml + pw + 8, cy + 4);
+  });
+  ctx.fillStyle = cssVar('--text-muted'); ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Iso-Capability Compute Halving Time (Months)', ml + pw / 2, h - 4);
+}
+
+function updateEIV() {
+  const idx = Number(document.getElementById('eivSlider').value);
+  const row = DATA.eiv[idx];
+  document.getElementById('eivLabel').textContent = row.assumed_sigma_log10C.toFixed(2) + ' dex (' + row.implied_factor_error_1sigma + '×)';
+  document.getElementById('eivKappa').textContent = row.reliability_kappa.toFixed(3);
+  document.getElementById('eivHL').textContent = row.deattenuated_halving_months.toFixed(2) + ' mo';
+  document.getElementById('eivBC').textContent = row.deattenuated_beta_C.toFixed(2);
+  document.getElementById('eivBT').textContent = row.deattenuated_beta_t.toFixed(2);
+}
+
+// ======================= TAB 2: DISCLOSURE & MANSKI =======================
+function drawDisclosure() {
+  const canvas = document.getElementById('discCanvas');
+  const { ctx, w, h } = setupCanvas(canvas, 310);
+  const ml = 46, mr = 20, mt = 28, mb = 44;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const sy = v => mt + ph - (v / 100) * ph;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar('--surface-alt'); ctx.fillRect(ml, mt, pw, ph);
+  ctx.strokeStyle = cssVar('--border'); ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = cssVar('--text-muted');
+  for (let p = 0; p <= 100; p += 20) {
+    ctx.beginPath(); ctx.moveTo(ml, sy(p)); ctx.lineTo(ml + pw, sy(p)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(p + '%', ml - 6, sy(p) + 4);
+  }
+  const yrs = ['2023', '2024', '2025', '2026'];
+  const gw = pw / yrs.length, bw = Math.min(34, gw * 0.30);
+  yrs.forEach((yr, i) => {
+    const d = DATA.disclosure[yr];
+    const op = 100 * d.open_disclosed / d.open_total;
+    const cl = 100 * d.closed_disclosed / d.closed_total;
+    const cx = ml + (i + 0.5) * gw;
+    ctx.fillStyle = '#3A7D6B';
+    ctx.fillRect(cx - bw - 3, sy(op), bw, sy(0) - sy(op));
+    ctx.fillStyle = '#A8423A';
+    ctx.fillRect(cx + 3, sy(cl), bw, Math.max(3, sy(0) - sy(cl)));
+    ctx.font = 'bold 10px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#3A7D6B'; ctx.fillText(op.toFixed(0) + '%', cx - bw / 2 - 3, sy(op) - 5);
+    ctx.fillStyle = '#A8423A'; ctx.fillText(cl.toFixed(1) + '%', cx + bw / 2 + 3, sy(cl) - 5);
+    ctx.fillStyle = cssVar('--text'); ctx.font = '600 11.5px system-ui, sans-serif';
+    ctx.fillText(yr, cx, mt + ph + 18);
+    ctx.fillStyle = cssVar('--text-muted'); ctx.font = '9.5px system-ui, sans-serif';
+    ctx.fillText(d.disclosed + '/' + d.total + ' total', cx, mt + ph + 32);
+  });
+  ctx.fillStyle = '#3A7D6B'; ctx.fillRect(ml + 12, mt + 8, 10, 10);
+  ctx.fillStyle = cssVar('--text'); ctx.font = '10.5px system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Open-Weight', ml + 26, mt + 17);
+  ctx.fillStyle = '#A8423A'; ctx.fillRect(ml + 115, mt + 8, 10, 10);
+  ctx.fillStyle = cssVar('--text'); ctx.fillText('Closed-Weight', ml + 129, mt + 17);
+}
+
+function updateManski() {
+  const q = Number(document.getElementById('qClosedSlider').value) / 100;
+  document.getElementById('qClosedVal').textContent = Math.round(q * 100) + '%';
+  const calc = (obj) => {
+    const openRate = obj.disclosed_only_recall; // close approximation; exact interpolation between 0% & 100% sweep:
+    const s0 = obj.scenario_sweep[0].implied_population_recall;
+    const s1 = obj.scenario_sweep[4].implied_population_recall;
+    return s0 + q * (s1 - s0);
+  };
+  const r130 = calc(DATA.mnar.ECI_ge_130);
+  const r140 = calc(DATA.mnar.ECI_ge_140);
+  document.getElementById('mRec130').textContent = (100 * r130).toFixed(1) + '%';
+  document.getElementById('mMiss130').textContent = (100 * (1 - r130)).toFixed(1) + '% missed (' + Math.round((1 - r130) * DATA.mnar.ECI_ge_130.n_total_qualifying_2024_2026) + '/165 models)';
+  document.getElementById('mRec140').textContent = (100 * r140).toFixed(1) + '%';
+  document.getElementById('mMiss140').textContent = (100 * (1 - r140)).toFixed(1) + '% missed (' + Math.round((1 - r140) * DATA.mnar.ECI_ge_140.n_total_qualifying_2024_2026) + '/133 models)';
+}
+
+function drawRankDecay() {
+  const canvas = document.getElementById('rankCanvas');
+  const { ctx, w, h } = setupCanvas(canvas, 290);
+  const ml = 50, mr = 24, mt = 32, mb = 38;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const sy = v => mt + ph - v * ph;
+  const sx = i => ml + 50 + (i / 3) * (pw - 100);
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar('--surface-alt'); ctx.fillRect(ml, mt, pw, ph);
+  ctx.strokeStyle = cssVar('--border'); ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = cssVar('--text-muted');
+  for (let v = 0; v <= 1.01; v += 0.2) {
+    ctx.beginPath(); ctx.moveTo(ml, sy(v)); ctx.lineTo(ml + pw, sy(v)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(v.toFixed(1), ml - 8, sy(v) + 4);
+  }
+  const drawSeries = (vals, col, dash, label, lx) => {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2.6; if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    let started = false;
+    vals.forEach((v, i) => {
+      if (v === null) return;
+      if (!started) { ctx.moveTo(sx(i), sy(v)); started = true; } else ctx.lineTo(sx(i), sy(v));
+    });
+    ctx.stroke(); ctx.restore();
+    vals.forEach((v, i) => {
+      if (v === null) return;
+      ctx.beginPath(); ctx.arc(sx(i), sy(v), 5, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+      ctx.fillStyle = col; ctx.font = 'bold 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(v.toFixed(2), sx(i), sy(v) - 10);
+    });
+    ctx.fillStyle = col; ctx.fillRect(lx, 10, 14, 4);
+    ctx.fillStyle = cssVar('--text'); ctx.font = '600 10.5px system-ui, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label, lx + 20, 16);
+  };
+
+  drawSeries(DATA.cohorts.map(c => c.within_year_spearman_rho), cssVar('--text'), null, 'Full GPAI Spearman ρ', ml);
+  drawSeries(DATA.cohorts.map(c => c.common_support_spearman_rho), '#2F5D8C', [6, 3], 'Common-Support (Top-25 ECI) ρ', ml + 175);
+  drawSeries(DATA.cohorts.map(c => c.coverage_eci130_at_1e25.recall), '#A8423A', null, 'Disclosed 10²⁵ Recall (ECI ≥ 130)', ml + 410);
+
+  DATA.cohorts.forEach((c, i) => {
+    ctx.fillStyle = cssVar('--text'); ctx.font = '600 11.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(String(c.year) + ' (n=' + c.n_disclosed_gpai + ')', sx(i), mt + ph + 20);
+  });
+}
+
+// ======================= TAB 3: HISTORICAL BACKTESTS =======================
+function setBacktestMode(mode, btn) {
+  btMode = mode;
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderBacktest();
+}
+
+const RULE_NAMES = {
+  R1a_Static_Statutory_1e25: 'Static 10²⁵ FLOP (AI Act)',
+  R1b_Static_Calibrated: 'Static, calibrated on pre-2024 data',
+  R2a_Periodic_12m_Lag6m: 'Reviewed every 12 months',
+  R2b_Periodic_24m_Lag6m: 'Reviewed every 24 months',
+  R3a_Indexed_OOS_Lambda: 'Indexed to past efficiency trend',
+  R3b_Indexed_Literature_045: 'Indexed at 0.45 dex/yr (Ho et al.)',
+  R4_Capability_Based_Trigger: 'Capability evaluation only',
+  R5a_Hybrid_ScreenOnly_p0: 'Two-tier, no monitoring',
+  R5b_Hybrid_Realistic_p50: 'Two-tier, monitoring p = 0.5',
+  R5c_Hybrid_HighCap_p85: 'Two-tier, monitoring p = 0.85',
+};
+const ruleName = r => RULE_NAMES[r.id] || r.label;
+
+function renderNoiseSweep() {
+  const b = DATA.backtests[btMode];
+  const card = document.getElementById('noiseCard');
+  const rows = b.regimes.filter(r => r.mc_eval_noise_sweep && r.mc_eval_noise_sweep.length);
+  if (!rows.length) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  document.getElementById('noiseTbody').innerHTML = rows.map(r =>
+    '<tr><td>' + ruleName(r) + '</td>' + r.mc_eval_noise_sweep.map(x => '<td>' + x.mcc_mean.toFixed(2) + '</td>').join('') + '</tr>'
+  ).join('');
+}
+
+function renderBacktest() {
+  renderNoiseSweep();
+  const b = DATA.backtests[btMode];
+  document.getElementById('btTableTitle').textContent = b.target_desc.replace('>=', '≥').replace('All-264 trailing 12-mo frontier', 'the best model of the previous 12 months') + ' (' + b.n_test + ' models)';
+  document.getElementById('btPrevBadge').textContent = (100 * b.prevalence_test).toFixed(0) + '% of test models qualify; best row shaded';
+  const bestLoss = Math.min(...b.regimes.map(r => r.mc_realistic_err.loss_alpha3_mean));
+
+  document.getElementById('btTbody').innerHTML = b.regimes.map(r => {
+    const m = r.mc_realistic_err;
+    const isBest = Math.abs(m.loss_alpha3_mean - bestLoss) < 1e-6;
+    const fprCls = m.fpr_mean > 0.30 ? 'b-bad' : m.fpr_mean > 0.15 ? 'b-warn' : 'b-good';
+    return '<tr class="' + (isBest ? 'highlight' : '') + '">' +
+      '<td>' + ruleName(r) + '</td>' +
+      '<td>' + (r.ex_ante_observable ? 'Yes' : 'No') + '</td>' +
+      '<td>' + (100 * m.recall_mean).toFixed(1) + '%</td>' +
+      '<td>' + (100 * m.fpr_mean).toFixed(1) + '%</td>' +
+      '<td>' + (100 * m.balanced_accuracy_mean).toFixed(1) + '%</td>' +
+      '<td>' + m.mcc_mean.toFixed(3) + '</td>' +
+      '<td>' + m.loss_alpha3_mean.toFixed(3) + '</td>' +
+      '<td>' + r.admin.composite_burden_index.toFixed(2) + '</td></tr>';
+  }).join('');
+
+  // Pareto canvas: MCC vs Admin Burden
+  const canvas = document.getElementById('paretoCanvas');
+  const { ctx, w, h } = setupCanvas(canvas, 350);
+  const ml = 46, mr = 24, mt = 24, mb = 40;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const sx = v => ml + ((v - 0.3) / 3.5) * pw;
+  const sy = v => mt + ph - Math.max(0, v) * ph;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar('--surface-alt'); ctx.fillRect(ml, mt, pw, ph);
+  ctx.strokeStyle = cssVar('--border'); ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = cssVar('--text-muted');
+  for (let x = 0.5; x <= 3.5; x += 0.5) {
+    ctx.beginPath(); ctx.moveTo(sx(x), mt); ctx.lineTo(sx(x), mt + ph); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillText(x.toFixed(1), sx(x), mt + ph + 16);
+  }
+  for (let y = 0; y <= 1.01; y += 0.2) {
+    ctx.beginPath(); ctx.moveTo(ml, sy(y)); ctx.lineTo(ml + pw, sy(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(y.toFixed(1), ml - 6, sy(y) + 4);
+  }
+  const rCol = id => id.startsWith('R1') ? '#A8423A' : id.startsWith('R2') ? '#B8862B' : id.startsWith('R3') ? '#2F5D8C' : id.startsWith('R4') ? '#6B4E7A' : '#3A7D6B';
+  for (const r of b.regimes) {
+    const px = sx(r.admin.composite_burden_index), py = sy(r.mc_realistic_err.mcc_mean), col = rCol(r.id);
+    ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = col; ctx.font = 'bold 10px system-ui, sans-serif';
+    ctx.textAlign = px > ml + pw - 50 ? 'right' : 'left';
+    ctx.fillText(r.id.split('_')[0], px + (px > ml + pw - 50 ? -9 : 9), py + 4);
+  }
+  ctx.fillStyle = cssVar('--text'); ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Composite Administrative Burden Index →', ml + pw / 2, h - 6);
+}
+
+// ======================= TAB 4: FORWARD SCENARIO LAB =======================
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function randn(rng) { let u = 0; while (u <= 1e-12) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); }
+
+const PRESETS = {
+  s1: { lam: 0.45, sigEff: 0.20, gC: 0.60, sigC: 0.25, per: 24, pdet: 50, alpha: 3 },
+  s2: { lam: 0.85, sigEff: 0.35, gC: 0.72, sigC: 0.25, per: 24, pdet: 50, alpha: 3 },
+  s3: { lam: 1.25, sigEff: 0.65, gC: 0.40, sigC: 0.30, per: 24, pdet: 50, alpha: 3 },
+  s4: { lam: 0.20, sigEff: 0.15, gC: 0.55, sigC: 0.25, per: 24, pdet: 50, alpha: 3 },
+  s5: { lam: 0.60, sigEff: 0.30, gC: 0.65, sigC: 0.25, per: 18, pdet: 50, alpha: 3 },
+};
+function applyPreset(k) {
+  const p = PRESETS[k];
+  for (const [id, val] of Object.entries(p)) document.getElementById(id).value = val;
+  runSim();
+}
+function setSimObjective(obj) {
+  simObjective = obj;
+  document.getElementById('objFixed').classList.toggle('active', obj === 'fixed');
+  document.getElementById('objFront').classList.toggle('active', obj === 'frontier');
+  document.getElementById('simObjTag').textContent = obj === 'fixed' ? 'Fixed Hazard Floor' : 'Moving Top-25% Frontier';
+  runSim();
+}
+
+function runSim() {
+  const lam = parseFloat(document.getElementById('lam').value);
+  const sigEff = parseFloat(document.getElementById('sigEff').value);
+  const gC = parseFloat(document.getElementById('gC').value);
+  const sigC = parseFloat(document.getElementById('sigC').value);
+  const pdet = parseFloat(document.getElementById('pdet').value) / 100;
+  const perMo = parseFloat(document.getElementById('per').value);
+  const alpha = parseFloat(document.getElementById('alpha').value);
+
+  document.getElementById('v_lam').textContent = lam.toFixed(2) + ' dex/yr';
+  document.getElementById('v_hl').textContent = ((Math.log10(2) / lam) * 12).toFixed(1) + ' mo';
+  document.getElementById('v_sigEff').textContent = sigEff.toFixed(2) + ' dex';
+  document.getElementById('v_gC').textContent = gC.toFixed(2) + ' dex/yr';
+  document.getElementById('v_sigC').textContent = sigC.toFixed(2) + ' dex';
+  document.getElementById('v_pdet').textContent = Math.round(pdet * 100) + '%';
+  document.getElementById('v_per').textContent = perMo + ' mo';
+  document.getElementById('v_alpha').textContent = alpha.toFixed(1) + '×';
+
+  const rng = mulberry32(20261205);
+  const defs = [
+    { id: 'R1', name: 'Static 10²⁵ FLOP', ex: 'Yes', col: '#A8423A' },
+    { id: 'R2', name: 'Reviewed every ' + perMo + ' months', ex: 'Yes', col: '#B8862B' },
+    { id: 'R3', name: 'Indexed at 0.45 dex/yr', ex: 'Yes', col: '#2F5D8C' },
+    { id: 'R4', name: 'Capability evaluation only', ex: 'No', col: '#6B4E7A' },
+    { id: 'R5', name: 'Two-tier (monitoring ' + Math.round(pdet * 100) + '%)', ex: 'Yes', col: '#3A7D6B' },
+  ];
+  const agg = Object.fromEntries(defs.map(r => [r.id, { tp:0, fp:0, tn:0, fn:0, yrRec:[0,0,0,0,0] }]));
+  const M = 160, N = 45, perYr = perMo / 12;
+
+  for (let m = 0; m < M; m++) {
+    const lamD = Math.max(0.05, lam + randn(rng) * 0.08);
+    const estLam = Math.max(0.08, lamD + randn(rng) * 0.10);
+    for (let y = 1; y <= 5; y++) {
+      const meanC = 23.6 + 0.65 * gC * y, sdC = 1.05;
+      const sdTot = Math.sqrt(sdC * sdC + sigEff * sigEff);
+      const targetEff = simObjective === 'fixed' ? 25.0 : (meanC + lamD * y + 0.67 * sdTot);
+      const idealRaw = targetEff - lamD * y;
+      const lastRev = Math.floor(y / perYr) * perYr;
+      const tauR2 = simObjective === 'fixed'
+        ? (lastRev === 0 ? 25.0 : Math.max(22.0, 25.0 - estLam * Math.max(0, lastRev - 0.5)))
+        : (lastRev === 0 ? 25.0 : (23.6 + 0.65 * gC * Math.max(0, lastRev - 0.5) + 0.67 * sdTot));
+      const tauR3 = Math.max(22.0, 25.0 - 0.45 * y);
+      const tauR5 = simObjective === 'fixed' ? Math.max(22.0, 25.0 - estLam * Math.max(0, y - 0.5) - 0.45) : (idealRaw - 0.45);
+      const yc = { R1:[0,0], R2:[0,0], R3:[0,0], R4:[0,0], R5:[0,0] };
+      for (let i = 0; i < N; i++) {
+        const cTrue = meanC + randn(rng) * sdC;
+        const cObs = cTrue + randn(rng) * sigC;
+        const effC = cTrue + lamD * y + randn(rng) * sigEff;
+        const yRelT = 13.5 * (effC - targetEff);
+        const yRelO = yRelT + randn(rng) * 3.0;
+        const pos = yRelT >= 0;
+        const flags = {
+          R1: cObs >= 25.0,
+          R2: cObs >= tauR2,
+          R3: cObs >= tauR3,
+          R4: yRelO >= 0,
+          R5: (cObs >= tauR5) ? (yRelO >= -2.0) : (pdet > 0 && yRelO >= 3.0 && rng() < pdet),
+        };
+        for (const k of Object.keys(flags)) {
+          const f = flags[k];
+          if (pos && f) { agg[k].tp++; yc[k][0]++; }
+          else if (!pos && f) agg[k].fp++;
+          else if (!pos && !f) agg[k].tn++;
+          else { agg[k].fn++; yc[k][1]++; }
+        }
+      }
+      for (const k of Object.keys(yc)) agg[k].yrRec[y - 1] += (yc[k][0] + yc[k][1]) > 0 ? yc[k][0] / (yc[k][0] + yc[k][1]) : 1;
+    }
+  }
+
+  const rows = defs.map(r => {
+    const a = agg[r.id], n = a.tp + a.fp + a.tn + a.fn;
+    const rec = a.tp / Math.max(1, a.tp + a.fn);
+    const fpr = a.fp / Math.max(1, a.fp + a.tn);
+    const prec = a.tp / Math.max(1, a.tp + a.fp);
+    return { ...r, rec, fpr, f1: prec + rec > 0 ? 2 * prec * rec / (prec + rec) : 0, loss: (alpha * a.fn + a.fp) / n, yrRec: a.yrRec.map(v => v / M) };
+  });
+  const best = Math.min(...rows.map(r => r.loss));
+  const win = rows.find(r => r.loss === best);
+
+  document.getElementById('k_iso').textContent = '10^' + (25 - 5 * lam).toFixed(1);
+  document.getElementById('k_stat').textContent = (100 * rows[0].rec).toFixed(1) + '%';
+  document.getElementById('k_hyb').textContent = (100 * rows[4].rec).toFixed(1) + '% / ' + (100 * rows[4].fpr).toFixed(1) + '%';
+  document.getElementById('k_win').textContent = win.id + ' (' + win.loss.toFixed(3) + ')';
+
+  document.getElementById('simTbody').innerHTML = rows.map(r => {
+    const fCls = r.fpr > 0.25 ? 'b-bad' : r.fpr > 0.12 ? 'b-warn' : 'b-good';
+    return '<tr class="' + (r.loss === best ? 'highlight' : '') + '">' +
+      '<td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + r.col + ';margin-right:7px;"></span>' + r.name + '</td>' +
+      '<td>' + r.ex + '</td>' +
+      '<td>' + (100 * r.rec).toFixed(1) + '%</td>' +
+      '<td>' + (100 * r.yrRec[4]).toFixed(1) + '%</td>' +
+      '<td><span class="badge ' + fCls + '">' + (100 * r.fpr).toFixed(1) + '%</span></td>' +
+      '<td>' + r.f1.toFixed(3) + '</td>' +
+      '<td><strong>' + r.loss.toFixed(3) + '</strong></td></tr>';
+  }).join('');
+
+  const canvas = document.getElementById('simCanvas');
+  const { ctx, w, h } = setupCanvas(canvas, 270);
+  const ml = 48, mr = 20, mt = 18, mb = 32;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar('--surface-alt'); ctx.fillRect(ml, mt, pw, ph);
+  ctx.strokeStyle = cssVar('--border'); ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = cssVar('--text-muted');
+  for (let i = 0; i <= 5; i++) {
+    const y = mt + ph - (i / 5) * ph;
+    ctx.beginPath(); ctx.moveTo(ml, y); ctx.lineTo(ml + pw, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText((i * 20) + '%', ml - 6, y + 4);
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = ml + (i / 4) * pw;
+    ctx.textAlign = 'center'; ctx.fillStyle = cssVar('--text');
+    ctx.fillText('Yr ' + (i + 1) + ' (' + (2027 + i) + ')', x, mt + ph + 18);
+  }
+  for (const r of rows) {
+    ctx.strokeStyle = r.col; ctx.lineWidth = r.id === 'R5' ? 3.2 : 2.2;
+    ctx.beginPath();
+    r.yrRec.forEach((v, i) => {
+      const x = ml + (i / 4) * pw, y = mt + ph - v * ph;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    r.yrRec.forEach((v, i) => {
+      const x = ml + (i / 4) * pw, y = mt + ph - v * ph;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = r.col; ctx.fill();
+    });
+  }
+}
+
+function renderRegretTable() {
+  const fMap = Object.fromEntries(DATA.minimaxFrontier.map(r => [r.regime, r]));
+  const names = {
+    R1_Static_1e25: 'R1: Static 10²⁵ FLOP',
+    R2_Periodic_24m: 'R2: Periodic (24-mo)',
+    R3_Indexed_Fixed045: 'R3: Fixed Indexed (0.45/yr)',
+    R4_Capability_Eval: 'R4: Pure Capability Eval',
+    R5a_Hybrid_p0: 'R5a: Hybrid (Screen Only, p=0)',
+    R5b_Hybrid_p50: 'R5b: Hybrid (Moderate, p=50%)',
+    R5c_Hybrid_p85: 'R5c: Hybrid (High-Cap, p=85%)',
+  };
+  document.getElementById('regretTbody').innerHTML = DATA.minimaxFixed.map(r => {
+    const fr = fMap[r.regime];
+    const isHyb = r.regime.startsWith('R5');
+    return '<tr class="' + (r.regime === 'R5c_Hybrid_p85' ? 'highlight' : '') + '">' +
+      '<td>' + names[r.regime] + '</td>' +
+      r.by_scenario.map(s => '<td>' + s.loss3.toFixed(3) + '</td>').join('') +
+      '<td><span class="badge ' + (isHyb ? 'b-good' : r.max_regret_loss3 > 0.4 ? 'b-bad' : 'b-warn') + '">' + r.max_regret_loss3.toFixed(3) + '</span></td>' +
+      '<td><span class="badge ' + (isHyb ? 'b-good' : fr.max_regret_loss3 > 0.25 ? 'b-bad' : 'b-warn') + '">' + fr.max_regret_loss3.toFixed(3) + '</span></td></tr>';
+  }).join('');
+}
+
+function copyBib() {
+  const txt = document.getElementById('bibBlock').textContent;
+  navigator.clipboard?.writeText(txt);
+  const b = document.getElementById('copyBibBtn');
+  b.textContent = 'Copied';
+  setTimeout(() => b.textContent = 'Copy', 1500);
+}
+
+window.addEventListener('resize', () => redrawActive());
+redrawActive();
+</script>
+</body>
+</html>

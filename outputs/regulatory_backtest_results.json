@@ -1,0 +1,3012 @@
+{
+  "version": "3.0",
+  "generated_at_utc": "2026-12-05T13:53:47.026Z",
+  "primary_fixed_eci125": {
+    "name": "Fixed_ECI125_Cal2024.5",
+    "mode": "fixed",
+    "t_cal": 2024.5,
+    "target_desc": "ECI >= 125",
+    "n_train": 42,
+    "n_test": 56,
+    "n_test_positive": 53,
+    "prevalence_test": 0.946,
+    "calibrated_tau0_log10": 25.35,
+    "pre_t0_estimated_lambda_dex_yr": 1.0572,
+    "regimes": [
+      {
+        "id": "R1a_Static_Statutory_1e25",
+        "label": "Static Compute (10^25 FLOP EU AI Act)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 14,
+          "fp": 0,
+          "tn": 3,
+          "fn": 39,
+          "recall": 0.2642,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.4179,
+          "balanced_accuracy": 0.6321,
+          "mcc": 0.1374,
+          "loss_alpha_1": 0.6964,
+          "loss_alpha_3": 2.0893,
+          "loss_alpha_5": 3.4821,
+          "loss_alpha_10": 6.9643
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.3021,
+          "recall_ci95": [
+            0.2453,
+            0.3774
+          ],
+          "fpr_mean": 0.1183,
+          "f1_mean": 0.4605,
+          "balanced_accuracy_mean": 0.5919,
+          "mcc_mean": 0.0916,
+          "loss_alpha3_mean": 1.9879,
+          "loss_alpha3_ci95": [
+            1.7679,
+            2.1607
+          ],
+          "classification_flip_rate": 0.0998
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25,
+          "tau_end": 25
+        },
+        "admin": {
+          "models_screened_pct": 25,
+          "models_flagged_pct": 25,
+          "composite_burden_index": 0.63
+        }
+      },
+      {
+        "id": "R1b_Static_Calibrated",
+        "label": "Static Compute (Calibrated 10^25.35)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 8,
+          "fp": 0,
+          "tn": 3,
+          "fn": 45,
+          "recall": 0.1509,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.2623,
+          "balanced_accuracy": 0.5755,
+          "mcc": 0.0971,
+          "loss_alpha_1": 0.8036,
+          "loss_alpha_3": 2.4107,
+          "loss_alpha_5": 4.0179,
+          "loss_alpha_10": 8.0357
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.1693,
+          "recall_ci95": [
+            0.1132,
+            0.2264
+          ],
+          "fpr_mean": 0.0133,
+          "f1_mean": 0.2887,
+          "balanced_accuracy_mean": 0.578,
+          "mcc_mean": 0.0956,
+          "loss_alpha3_mean": 2.3592,
+          "loss_alpha3_ci95": [
+            2.1964,
+            2.5179
+          ],
+          "classification_flip_rate": 0.0467
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25.35,
+          "tau_end": 25.35
+        },
+        "admin": {
+          "models_screened_pct": 14.3,
+          "models_flagged_pct": 14.3,
+          "composite_burden_index": 0.57
+        }
+      },
+      {
+        "id": "R2a_Periodic_12m_Lag6m",
+        "label": "Periodic Review (12-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 32,
+          "fp": 0,
+          "tn": 3,
+          "fn": 21,
+          "recall": 0.6038,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.7529,
+          "balanced_accuracy": 0.8019,
+          "mcc": 0.2747,
+          "loss_alpha_1": 0.375,
+          "loss_alpha_3": 1.125,
+          "loss_alpha_5": 1.875,
+          "loss_alpha_10": 3.75
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.5554,
+          "recall_ci95": [
+            0.4906,
+            0.6226
+          ],
+          "fpr_mean": 0.0092,
+          "f1_mean": 0.7133,
+          "balanced_accuracy_mean": 0.7731,
+          "mcc_mean": 0.2469,
+          "loss_alpha3_mean": 1.2628,
+          "loss_alpha3_ci95": [
+            1.0714,
+            1.4464
+          ],
+          "classification_flip_rate": 0.0792
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.731,
+          "rule_changes_per_year": 1,
+          "tau_start": 25.35,
+          "tau_end": 23.65
+        },
+        "admin": {
+          "models_screened_pct": 57.1,
+          "models_flagged_pct": 57.1,
+          "composite_burden_index": 1.1
+        }
+      },
+      {
+        "id": "R2b_Periodic_24m_Lag6m",
+        "label": "Periodic Review (24-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 19,
+          "fp": 0,
+          "tn": 3,
+          "fn": 34,
+          "recall": 0.3585,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.5278,
+          "balanced_accuracy": 0.6792,
+          "mcc": 0.1705,
+          "loss_alpha_1": 0.6071,
+          "loss_alpha_3": 1.8214,
+          "loss_alpha_5": 3.0357,
+          "loss_alpha_10": 6.0714
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.354,
+          "recall_ci95": [
+            0.3208,
+            0.3962
+          ],
+          "fpr_mean": 0.0092,
+          "f1_mean": 0.5224,
+          "balanced_accuracy_mean": 0.6724,
+          "mcc_mean": 0.1645,
+          "loss_alpha3_mean": 1.8346,
+          "loss_alpha3_ci95": [
+            1.7143,
+            1.9286
+          ],
+          "classification_flip_rate": 0.0235
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.731,
+          "rule_changes_per_year": 0.5,
+          "tau_start": 25.35,
+          "tau_end": 23.65
+        },
+        "admin": {
+          "models_screened_pct": 33.9,
+          "models_flagged_pct": 33.9,
+          "composite_burden_index": 0.84
+        }
+      },
+      {
+        "id": "R3a_Indexed_OOS_Lambda",
+        "label": "Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 39,
+          "fp": 0,
+          "tn": 3,
+          "fn": 14,
+          "recall": 0.7358,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.8478,
+          "balanced_accuracy": 0.8679,
+          "mcc": 0.3604,
+          "loss_alpha_1": 0.25,
+          "loss_alpha_3": 0.75,
+          "loss_alpha_5": 1.25,
+          "loss_alpha_10": 2.5
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.7394,
+          "recall_ci95": [
+            0.6792,
+            0.8113
+          ],
+          "fpr_mean": 0.015,
+          "f1_mean": 0.8494,
+          "balanced_accuracy_mean": 0.8622,
+          "mcc_mean": 0.358,
+          "loss_alpha3_mean": 0.7406,
+          "loss_alpha3_ci95": [
+            0.5357,
+            0.9107
+          ],
+          "classification_flip_rate": 0.0752
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 1.031,
+          "rule_changes_per_year": 4,
+          "tau_start": 25.29,
+          "tau_end": 22.89
+        },
+        "admin": {
+          "models_screened_pct": 69.6,
+          "models_flagged_pct": 69.6,
+          "composite_burden_index": 1.36
+        }
+      },
+      {
+        "id": "R3b_Indexed_Literature_045",
+        "label": "Efficiency-Indexed (Ho et al. 0.45 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 23,
+          "fp": 0,
+          "tn": 3,
+          "fn": 30,
+          "recall": 0.434,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.6053,
+          "balanced_accuracy": 0.717,
+          "mcc": 0.1986,
+          "loss_alpha_1": 0.5357,
+          "loss_alpha_3": 1.6071,
+          "loss_alpha_5": 2.6786,
+          "loss_alpha_10": 5.3571
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.4717,
+          "recall_ci95": [
+            0.3962,
+            0.5472
+          ],
+          "fpr_mean": 0.0108,
+          "f1_mean": 0.6398,
+          "balanced_accuracy_mean": 0.7304,
+          "mcc_mean": 0.2093,
+          "loss_alpha3_mean": 1.5004,
+          "loss_alpha3_ci95": [
+            1.2857,
+            1.7143
+          ],
+          "classification_flip_rate": 0.1021
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.439,
+          "rule_changes_per_year": 4,
+          "tau_start": 25.32,
+          "tau_end": 24.3
+        },
+        "admin": {
+          "models_screened_pct": 41.1,
+          "models_flagged_pct": 41.1,
+          "composite_burden_index": 1.06
+        }
+      },
+      {
+        "id": "R4_Capability_Based_Trigger",
+        "label": "Pure Capability Trigger (Ex-post Eval)",
+        "ex_ante_observable": false,
+        "clean": {
+          "n": 56,
+          "tp": 53,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 1,
+          "balanced_accuracy": 1,
+          "mcc": 1,
+          "loss_alpha_1": 0,
+          "loss_alpha_3": 0,
+          "loss_alpha_5": 0,
+          "loss_alpha_10": 0
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9726,
+          "recall_ci95": [
+            0.9245,
+            1
+          ],
+          "fpr_mean": 0.165,
+          "f1_mean": 0.9814,
+          "balanced_accuracy_mean": 0.9038,
+          "mcc_mean": 0.7271,
+          "loss_alpha3_mean": 0.0865,
+          "loss_alpha3_ci95": [
+            0,
+            0.2321
+          ],
+          "classification_flip_rate": 0.0347
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0.5,
+          "tau_start": null,
+          "tau_end": null
+        },
+        "admin": {
+          "models_screened_pct": 100,
+          "models_flagged_pct": 94.6,
+          "composite_burden_index": 3.5
+        }
+      },
+      {
+        "id": "R5a_Hybrid_ScreenOnly_p0",
+        "label": "Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 36,
+          "fp": 1,
+          "tn": 2,
+          "fn": 17,
+          "recall": 0.6792,
+          "fpr": 0.3333,
+          "precision": 0.973,
+          "f1": 0.8,
+          "balanced_accuracy": 0.673,
+          "mcc": 0.1645,
+          "loss_alpha_1": 0.3214,
+          "loss_alpha_3": 0.9286,
+          "loss_alpha_5": 1.5357,
+          "loss_alpha_10": 3.0536
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.695,
+          "recall_ci95": [
+            0.6415,
+            0.7547
+          ],
+          "fpr_mean": 0.145,
+          "f1_mean": 0.8158,
+          "balanced_accuracy_mean": 0.775,
+          "mcc_mean": 0.2629,
+          "loss_alpha3_mean": 0.8736,
+          "loss_alpha3_ci95": [
+            0.6964,
+            1.0179
+          ],
+          "classification_flip_rate": 0.0692
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.85,
+          "tau_end": 23.5
+        },
+        "admin": {
+          "models_screened_pct": 66.1,
+          "models_flagged_pct": 66.1,
+          "composite_burden_index": 1.41
+        }
+      },
+      {
+        "id": "R5b_Hybrid_Realistic_p50",
+        "label": "Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 42,
+          "fp": 1,
+          "tn": 2,
+          "fn": 11,
+          "recall": 0.7925,
+          "fpr": 0.3333,
+          "precision": 0.9767,
+          "f1": 0.875,
+          "balanced_accuracy": 0.7296,
+          "mcc": 0.2449,
+          "loss_alpha_1": 0.2143,
+          "loss_alpha_3": 0.6071,
+          "loss_alpha_5": 1,
+          "loss_alpha_10": 1.9821
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.8211,
+          "recall_ci95": [
+            0.7358,
+            0.9057
+          ],
+          "fpr_mean": 0.1575,
+          "f1_mean": 0.8968,
+          "balanced_accuracy_mean": 0.8318,
+          "mcc_mean": 0.3692,
+          "loss_alpha3_mean": 0.5164,
+          "loss_alpha3_ci95": [
+            0.2679,
+            0.7679
+          ],
+          "classification_flip_rate": 0.1635
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.85,
+          "tau_end": 23.5
+        },
+        "admin": {
+          "models_screened_pct": 66.1,
+          "models_flagged_pct": 76.8,
+          "composite_burden_index": 1.66
+        }
+      },
+      {
+        "id": "R5c_Hybrid_HighCap_p85",
+        "label": "Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 48,
+          "fp": 1,
+          "tn": 2,
+          "fn": 5,
+          "recall": 0.9057,
+          "fpr": 0.3333,
+          "precision": 0.9796,
+          "f1": 0.9412,
+          "balanced_accuracy": 0.7862,
+          "mcc": 0.3897,
+          "loss_alpha_1": 0.1071,
+          "loss_alpha_3": 0.2857,
+          "loss_alpha_5": 0.4643,
+          "loss_alpha_10": 0.9107
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9099,
+          "recall_ci95": [
+            0.8302,
+            0.9623
+          ],
+          "fpr_mean": 0.1558,
+          "f1_mean": 0.9481,
+          "balanced_accuracy_mean": 0.877,
+          "mcc_mean": 0.5146,
+          "loss_alpha3_mean": 0.2643,
+          "loss_alpha3_ci95": [
+            0.1071,
+            0.4821
+          ],
+          "classification_flip_rate": 0.1078
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.85,
+          "tau_end": 23.5
+        },
+        "admin": {
+          "models_screened_pct": 66.1,
+          "models_flagged_pct": 87.5,
+          "composite_burden_index": 1.91
+        }
+      }
+    ]
+  },
+  "balanced_fixed_eci140": {
+    "name": "Balanced_ECI140_Cal2024.5",
+    "mode": "fixed",
+    "t_cal": 2024.5,
+    "target_desc": "ECI >= 140",
+    "n_train": 42,
+    "n_test": 56,
+    "n_test_positive": 30,
+    "prevalence_test": 0.536,
+    "calibrated_tau0_log10": 25.45,
+    "pre_t0_estimated_lambda_dex_yr": 1.0572,
+    "regimes": [
+      {
+        "id": "R1a_Static_Statutory_1e25",
+        "label": "Static Compute (10^25 FLOP EU AI Act)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 10,
+          "fp": 4,
+          "tn": 22,
+          "fn": 20,
+          "recall": 0.3333,
+          "fpr": 0.1538,
+          "precision": 0.7143,
+          "f1": 0.4545,
+          "balanced_accuracy": 0.5897,
+          "mcc": 0.2067,
+          "loss_alpha_1": 0.4286,
+          "loss_alpha_3": 1.1429,
+          "loss_alpha_5": 1.8571,
+          "loss_alpha_10": 3.6429
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.3587,
+          "recall_ci95": [
+            0.2667,
+            0.4667
+          ],
+          "fpr_mean": 0.2156,
+          "f1_mean": 0.4626,
+          "balanced_accuracy_mean": 0.5715,
+          "mcc_mean": 0.1568,
+          "loss_alpha3_mean": 1.1308,
+          "loss_alpha3_ci95": [
+            0.9643,
+            1.304
+          ],
+          "classification_flip_rate": 0.0998
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.3587,
+            "fpr_mean": 0.2156,
+            "mcc_mean": 0.1568,
+            "loss_alpha3_mean": 1.1308
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.3587,
+            "fpr_mean": 0.2156,
+            "mcc_mean": 0.1568,
+            "loss_alpha3_mean": 1.1308
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.3587,
+            "fpr_mean": 0.2156,
+            "mcc_mean": 0.1568,
+            "loss_alpha3_mean": 1.1308
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.3587,
+            "fpr_mean": 0.2156,
+            "mcc_mean": 0.1568,
+            "loss_alpha3_mean": 1.1308
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25,
+          "tau_end": 25
+        },
+        "admin": {
+          "models_screened_pct": 25,
+          "models_flagged_pct": 25,
+          "composite_burden_index": 0.63
+        }
+      },
+      {
+        "id": "R1b_Static_Calibrated",
+        "label": "Static Compute (Calibrated 10^25.45)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 4,
+          "fp": 4,
+          "tn": 22,
+          "fn": 26,
+          "recall": 0.1333,
+          "fpr": 0.1538,
+          "precision": 0.5,
+          "f1": 0.2105,
+          "balanced_accuracy": 0.4897,
+          "mcc": -0.0292,
+          "loss_alpha_1": 0.5357,
+          "loss_alpha_3": 1.4643,
+          "loss_alpha_5": 2.3929,
+          "loss_alpha_10": 4.7143
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.1499,
+          "recall_ci95": [
+            0.1,
+            0.2
+          ],
+          "fpr_mean": 0.1257,
+          "f1_mean": 0.2369,
+          "balanced_accuracy_mean": 0.5121,
+          "mcc_mean": 0.0339,
+          "loss_alpha3_mean": 1.4246,
+          "loss_alpha3_ci95": [
+            1.3214,
+            1.5179
+          ],
+          "classification_flip_rate": 0.0412
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.1499,
+            "fpr_mean": 0.1257,
+            "mcc_mean": 0.0339,
+            "loss_alpha3_mean": 1.4246
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.1499,
+            "fpr_mean": 0.1257,
+            "mcc_mean": 0.0339,
+            "loss_alpha3_mean": 1.4246
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.1499,
+            "fpr_mean": 0.1257,
+            "mcc_mean": 0.0339,
+            "loss_alpha3_mean": 1.4246
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.1499,
+            "fpr_mean": 0.1257,
+            "mcc_mean": 0.0339,
+            "loss_alpha3_mean": 1.4246
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25.45,
+          "tau_end": 25.45
+        },
+        "admin": {
+          "models_screened_pct": 14.3,
+          "models_flagged_pct": 14.3,
+          "composite_burden_index": 0.57
+        }
+      },
+      {
+        "id": "R2a_Periodic_12m_Lag6m",
+        "label": "Periodic Review (12-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 14,
+          "fp": 4,
+          "tn": 22,
+          "fn": 16,
+          "recall": 0.4667,
+          "fpr": 0.1538,
+          "precision": 0.7778,
+          "f1": 0.5833,
+          "balanced_accuracy": 0.6564,
+          "mcc": 0.3341,
+          "loss_alpha_1": 0.3571,
+          "loss_alpha_3": 0.9286,
+          "loss_alpha_5": 1.5,
+          "loss_alpha_10": 2.9286
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.4322,
+          "recall_ci95": [
+            0.3667,
+            0.5
+          ],
+          "fpr_mean": 0.1271,
+          "f1_mean": 0.5596,
+          "balanced_accuracy_mean": 0.6525,
+          "mcc_mean": 0.3354,
+          "loss_alpha3_mean": 0.9716,
+          "loss_alpha3_ci95": [
+            0.8571,
+            1.1071
+          ],
+          "classification_flip_rate": 0.0504
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.4322,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3354,
+            "loss_alpha3_mean": 0.9716
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.4322,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3354,
+            "loss_alpha3_mean": 0.9716
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.4322,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3354,
+            "loss_alpha3_mean": 0.9716
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.4322,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3354,
+            "loss_alpha3_mean": 0.9716
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 25.45,
+          "tau_end": 24.4
+        },
+        "admin": {
+          "models_screened_pct": 32.1,
+          "models_flagged_pct": 32.1,
+          "composite_burden_index": 0.92
+        }
+      },
+      {
+        "id": "R2b_Periodic_24m_Lag6m",
+        "label": "Periodic Review (24-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 14,
+          "fp": 4,
+          "tn": 22,
+          "fn": 16,
+          "recall": 0.4667,
+          "fpr": 0.1538,
+          "precision": 0.7778,
+          "f1": 0.5833,
+          "balanced_accuracy": 0.6564,
+          "mcc": 0.3341,
+          "loss_alpha_1": 0.3571,
+          "loss_alpha_3": 0.9286,
+          "loss_alpha_5": 1.5,
+          "loss_alpha_10": 2.9286
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.4407,
+          "recall_ci95": [
+            0.3667,
+            0.5
+          ],
+          "fpr_mean": 0.1271,
+          "f1_mean": 0.5676,
+          "balanced_accuracy_mean": 0.6568,
+          "mcc_mean": 0.3432,
+          "loss_alpha3_mean": 0.9578,
+          "loss_alpha3_ci95": [
+            0.8393,
+            1.0893
+          ],
+          "classification_flip_rate": 0.0508
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.4407,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3432,
+            "loss_alpha3_mean": 0.9578
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.4407,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3432,
+            "loss_alpha3_mean": 0.9578
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.4407,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3432,
+            "loss_alpha3_mean": 0.9578
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.4407,
+            "fpr_mean": 0.1271,
+            "mcc_mean": 0.3432,
+            "loss_alpha3_mean": 0.9578
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.452,
+          "rule_changes_per_year": 0.5,
+          "tau_start": 25.45,
+          "tau_end": 24.4
+        },
+        "admin": {
+          "models_screened_pct": 32.1,
+          "models_flagged_pct": 32.1,
+          "composite_burden_index": 0.83
+        }
+      },
+      {
+        "id": "R3a_Indexed_OOS_Lambda",
+        "label": "Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 30,
+          "fp": 7,
+          "tn": 19,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.2692,
+          "precision": 0.8108,
+          "f1": 0.8955,
+          "balanced_accuracy": 0.8654,
+          "mcc": 0.7698,
+          "loss_alpha_1": 0.125,
+          "loss_alpha_3": 0.125,
+          "loss_alpha_5": 0.125,
+          "loss_alpha_10": 0.125
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9649,
+          "recall_ci95": [
+            0.9,
+            1
+          ],
+          "fpr_mean": 0.3185,
+          "f1_mean": 0.8614,
+          "balanced_accuracy_mean": 0.8232,
+          "mcc_mean": 0.684,
+          "loss_alpha3_mean": 0.2042,
+          "loss_alpha3_ci95": [
+            0.1246,
+            0.3214
+          ],
+          "classification_flip_rate": 0.0699
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9649,
+            "fpr_mean": 0.3185,
+            "mcc_mean": 0.684,
+            "loss_alpha3_mean": 0.2042
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.9649,
+            "fpr_mean": 0.3185,
+            "mcc_mean": 0.684,
+            "loss_alpha3_mean": 0.2042
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.9649,
+            "fpr_mean": 0.3185,
+            "mcc_mean": 0.684,
+            "loss_alpha3_mean": 0.2042
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.9649,
+            "fpr_mean": 0.3185,
+            "mcc_mean": 0.684,
+            "loss_alpha3_mean": 0.2042
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 1.031,
+          "rule_changes_per_year": 4,
+          "tau_start": 25.39,
+          "tau_end": 22.99
+        },
+        "admin": {
+          "models_screened_pct": 66.1,
+          "models_flagged_pct": 66.1,
+          "composite_burden_index": 1.33
+        }
+      },
+      {
+        "id": "R3b_Indexed_Literature_045",
+        "label": "Efficiency-Indexed (Ho et al. 0.45 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 19,
+          "fp": 4,
+          "tn": 22,
+          "fn": 11,
+          "recall": 0.6333,
+          "fpr": 0.1538,
+          "precision": 0.8261,
+          "f1": 0.717,
+          "balanced_accuracy": 0.7397,
+          "mcc": 0.4861,
+          "loss_alpha_1": 0.2679,
+          "loss_alpha_3": 0.6607,
+          "loss_alpha_5": 1.0536,
+          "loss_alpha_10": 2.0357
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.6012,
+          "recall_ci95": [
+            0.5,
+            0.7333
+          ],
+          "fpr_mean": 0.1551,
+          "f1_mean": 0.6914,
+          "balanced_accuracy_mean": 0.723,
+          "mcc_mean": 0.4561,
+          "loss_alpha3_mean": 0.713,
+          "loss_alpha3_ci95": [
+            0.5,
+            0.875
+          ],
+          "classification_flip_rate": 0.0932
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.6012,
+            "fpr_mean": 0.1551,
+            "mcc_mean": 0.4561,
+            "loss_alpha3_mean": 0.713
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.6012,
+            "fpr_mean": 0.1551,
+            "mcc_mean": 0.4561,
+            "loss_alpha3_mean": 0.713
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.6012,
+            "fpr_mean": 0.1551,
+            "mcc_mean": 0.4561,
+            "loss_alpha3_mean": 0.713
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.6012,
+            "fpr_mean": 0.1551,
+            "mcc_mean": 0.4561,
+            "loss_alpha3_mean": 0.713
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.439,
+          "rule_changes_per_year": 4,
+          "tau_start": 25.42,
+          "tau_end": 24.4
+        },
+        "admin": {
+          "models_screened_pct": 41.1,
+          "models_flagged_pct": 41.1,
+          "composite_burden_index": 1.06
+        }
+      },
+      {
+        "id": "R4_Capability_Based_Trigger",
+        "label": "Pure Capability Trigger (Ex-post Eval)",
+        "ex_ante_observable": false,
+        "clean": {
+          "n": 56,
+          "tp": 30,
+          "fp": 0,
+          "tn": 26,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 1,
+          "balanced_accuracy": 1,
+          "mcc": 1,
+          "loss_alpha_1": 0,
+          "loss_alpha_3": 0,
+          "loss_alpha_5": 0,
+          "loss_alpha_10": 0
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9053,
+          "recall_ci95": [
+            0.8,
+            1
+          ],
+          "fpr_mean": 0.0852,
+          "f1_mean": 0.9147,
+          "balanced_accuracy_mean": 0.9101,
+          "mcc_mean": 0.821,
+          "loss_alpha3_mean": 0.1917,
+          "loss_alpha3_ci95": [
+            0.0357,
+            0.3393
+          ],
+          "classification_flip_rate": 0.0903
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9053,
+            "fpr_mean": 0.0852,
+            "mcc_mean": 0.821,
+            "loss_alpha3_mean": 0.1917
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.84,
+            "fpr_mean": 0.1615,
+            "mcc_mean": 0.6805,
+            "loss_alpha3_mean": 0.3321
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.77,
+            "fpr_mean": 0.2389,
+            "mcc_mean": 0.5335,
+            "loss_alpha3_mean": 0.4806
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.7062,
+            "fpr_mean": 0.3024,
+            "mcc_mean": 0.4058,
+            "loss_alpha3_mean": 0.6126
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0.5,
+          "tau_start": null,
+          "tau_end": null
+        },
+        "admin": {
+          "models_screened_pct": 100,
+          "models_flagged_pct": 53.6,
+          "composite_burden_index": 3.5
+        }
+      },
+      {
+        "id": "R5a_Hybrid_ScreenOnly_p0",
+        "label": "Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 16,
+          "fp": 0,
+          "tn": 26,
+          "fn": 14,
+          "recall": 0.5333,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.6957,
+          "balanced_accuracy": 0.7667,
+          "mcc": 0.5888,
+          "loss_alpha_1": 0.25,
+          "loss_alpha_3": 0.75,
+          "loss_alpha_5": 1.25,
+          "loss_alpha_10": 2.5
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.5406,
+          "recall_ci95": [
+            0.4667,
+            0.6
+          ],
+          "fpr_mean": 0.0396,
+          "f1_mean": 0.686,
+          "balanced_accuracy_mean": 0.7505,
+          "mcc_mean": 0.5422,
+          "loss_alpha3_mean": 0.7567,
+          "loss_alpha3_ci95": [
+            0.6429,
+            0.875
+          ],
+          "classification_flip_rate": 0.046
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.5406,
+            "fpr_mean": 0.0396,
+            "mcc_mean": 0.5422,
+            "loss_alpha3_mean": 0.7567
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.5243,
+            "fpr_mean": 0.05,
+            "mcc_mean": 0.5155,
+            "loss_alpha3_mean": 0.7877
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.4912,
+            "fpr_mean": 0.0657,
+            "mcc_mean": 0.4674,
+            "loss_alpha3_mean": 0.8483
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.4492,
+            "fpr_mean": 0.0777,
+            "mcc_mean": 0.4155,
+            "loss_alpha3_mean": 0.9213
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.95,
+          "tau_end": 23.9
+        },
+        "admin": {
+          "models_screened_pct": 35.7,
+          "models_flagged_pct": 28.6,
+          "composite_burden_index": 1.15
+        }
+      },
+      {
+        "id": "R5b_Hybrid_Realistic_p50",
+        "label": "Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 24,
+          "fp": 0,
+          "tn": 26,
+          "fn": 6,
+          "recall": 0.8,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.8889,
+          "balanced_accuracy": 0.9,
+          "mcc": 0.8062,
+          "loss_alpha_1": 0.1071,
+          "loss_alpha_3": 0.3214,
+          "loss_alpha_5": 0.5357,
+          "loss_alpha_10": 1.0714
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.6785,
+          "recall_ci95": [
+            0.5667,
+            0.8
+          ],
+          "fpr_mean": 0.0468,
+          "f1_mean": 0.7881,
+          "balanced_accuracy_mean": 0.8158,
+          "mcc_mean": 0.6489,
+          "loss_alpha3_mean": 0.5384,
+          "loss_alpha3_ci95": [
+            0.3571,
+            0.75
+          ],
+          "classification_flip_rate": 0.1292
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.6785,
+            "fpr_mean": 0.0468,
+            "mcc_mean": 0.6489,
+            "loss_alpha3_mean": 0.5384
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.6546,
+            "fpr_mean": 0.0852,
+            "mcc_mean": 0.584,
+            "loss_alpha3_mean": 0.5947
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.6145,
+            "fpr_mean": 0.1335,
+            "mcc_mean": 0.4938,
+            "loss_alpha3_mean": 0.6816
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.5692,
+            "fpr_mean": 0.1745,
+            "mcc_mean": 0.4066,
+            "loss_alpha3_mean": 0.7733
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.95,
+          "tau_end": 23.9
+        },
+        "admin": {
+          "models_screened_pct": 35.7,
+          "models_flagged_pct": 42.9,
+          "composite_burden_index": 1.36
+        }
+      },
+      {
+        "id": "R5c_Hybrid_HighCap_p85",
+        "label": "Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 26,
+          "fp": 0,
+          "tn": 26,
+          "fn": 4,
+          "recall": 0.8667,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.9286,
+          "balanced_accuracy": 0.9333,
+          "mcc": 0.8667,
+          "loss_alpha_1": 0.0714,
+          "loss_alpha_3": 0.2143,
+          "loss_alpha_5": 0.3571,
+          "loss_alpha_10": 0.7143
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.7797,
+          "recall_ci95": [
+            0.6667,
+            0.9
+          ],
+          "fpr_mean": 0.0535,
+          "f1_mean": 0.8531,
+          "balanced_accuracy_mean": 0.8631,
+          "mcc_mean": 0.731,
+          "loss_alpha3_mean": 0.3789,
+          "loss_alpha3_ci95": [
+            0.1964,
+            0.5536
+          ],
+          "classification_flip_rate": 0.1038
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.7797,
+            "fpr_mean": 0.0535,
+            "mcc_mean": 0.731,
+            "loss_alpha3_mean": 0.3789
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.7505,
+            "fpr_mean": 0.1084,
+            "mcc_mean": 0.646,
+            "loss_alpha3_mean": 0.4513
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.7085,
+            "fpr_mean": 0.1778,
+            "mcc_mean": 0.5337,
+            "loss_alpha3_mean": 0.551
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.6613,
+            "fpr_mean": 0.2414,
+            "mcc_mean": 0.4227,
+            "loss_alpha3_mean": 0.6564
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.95,
+          "tau_end": 23.9
+        },
+        "admin": {
+          "models_screened_pct": 35.7,
+          "models_flagged_pct": 46.4,
+          "composite_burden_index": 1.56
+        }
+      }
+    ]
+  },
+  "fixed_eci135": {
+    "name": "Fixed_ECI135_Cal2024.5",
+    "mode": "fixed",
+    "t_cal": 2024.5,
+    "target_desc": "ECI >= 135",
+    "n_train": 42,
+    "n_test": 56,
+    "n_test_positive": 40,
+    "prevalence_test": 0.714,
+    "calibrated_tau0_log10": 25.45,
+    "pre_t0_estimated_lambda_dex_yr": 1.0572,
+    "regimes": [
+      {
+        "id": "R1a_Static_Statutory_1e25",
+        "label": "Static Compute (10^25 FLOP EU AI Act)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 12,
+          "fp": 2,
+          "tn": 14,
+          "fn": 28,
+          "recall": 0.3,
+          "fpr": 0.125,
+          "precision": 0.8571,
+          "f1": 0.4444,
+          "balanced_accuracy": 0.5875,
+          "mcc": 0.1826,
+          "loss_alpha_1": 0.5357,
+          "loss_alpha_3": 1.5357,
+          "loss_alpha_5": 2.5357,
+          "loss_alpha_10": 5.0357
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.3337,
+          "recall_ci95": [
+            0.25,
+            0.425
+          ],
+          "fpr_mean": 0.1884,
+          "f1_mean": 0.4723,
+          "balanced_accuracy_mean": 0.5727,
+          "mcc_mean": 0.1445,
+          "loss_alpha3_mean": 1.4815,
+          "loss_alpha3_ci95": [
+            1.2857,
+            1.6607
+          ],
+          "classification_flip_rate": 0.0998
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25,
+          "tau_end": 25
+        },
+        "admin": {
+          "models_screened_pct": 25,
+          "models_flagged_pct": 25,
+          "composite_burden_index": 0.63
+        }
+      },
+      {
+        "id": "R1b_Static_Calibrated",
+        "label": "Static Compute (Calibrated 10^25.45)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 6,
+          "fp": 2,
+          "tn": 14,
+          "fn": 34,
+          "recall": 0.15,
+          "fpr": 0.125,
+          "precision": 0.75,
+          "f1": 0.25,
+          "balanced_accuracy": 0.5125,
+          "mcc": 0.0323,
+          "loss_alpha_1": 0.6429,
+          "loss_alpha_3": 1.8571,
+          "loss_alpha_5": 3.0714,
+          "loss_alpha_10": 6.1071
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.1627,
+          "recall_ci95": [
+            0.125,
+            0.2
+          ],
+          "fpr_mean": 0.0786,
+          "f1_mean": 0.2717,
+          "balanced_accuracy_mean": 0.542,
+          "mcc_mean": 0.1113,
+          "loss_alpha3_mean": 1.8167,
+          "loss_alpha3_ci95": [
+            1.7143,
+            1.9107
+          ],
+          "classification_flip_rate": 0.0412
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25.45,
+          "tau_end": 25.45
+        },
+        "admin": {
+          "models_screened_pct": 14.3,
+          "models_flagged_pct": 14.3,
+          "composite_burden_index": 0.57
+        }
+      },
+      {
+        "id": "R2a_Periodic_12m_Lag6m",
+        "label": "Periodic Review (12-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 16,
+          "fp": 2,
+          "tn": 14,
+          "fn": 24,
+          "recall": 0.4,
+          "fpr": 0.125,
+          "precision": 0.8889,
+          "f1": 0.5517,
+          "balanced_accuracy": 0.6375,
+          "mcc": 0.266,
+          "loss_alpha_1": 0.4643,
+          "loss_alpha_3": 1.3214,
+          "loss_alpha_5": 2.1786,
+          "loss_alpha_10": 4.3214
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.3744,
+          "recall_ci95": [
+            0.325,
+            0.425
+          ],
+          "fpr_mean": 0.0808,
+          "f1_mean": 0.5318,
+          "balanced_accuracy_mean": 0.6468,
+          "mcc_mean": 0.2928,
+          "loss_alpha3_mean": 1.3636,
+          "loss_alpha3_ci95": [
+            1.25,
+            1.5
+          ],
+          "classification_flip_rate": 0.0504
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 25.45,
+          "tau_end": 24.4
+        },
+        "admin": {
+          "models_screened_pct": 32.1,
+          "models_flagged_pct": 32.1,
+          "composite_burden_index": 0.92
+        }
+      },
+      {
+        "id": "R2b_Periodic_24m_Lag6m",
+        "label": "Periodic Review (24-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 16,
+          "fp": 2,
+          "tn": 14,
+          "fn": 24,
+          "recall": 0.4,
+          "fpr": 0.125,
+          "precision": 0.8889,
+          "f1": 0.5517,
+          "balanced_accuracy": 0.6375,
+          "mcc": 0.266,
+          "loss_alpha_1": 0.4643,
+          "loss_alpha_3": 1.3214,
+          "loss_alpha_5": 2.1786,
+          "loss_alpha_10": 4.3214
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.3809,
+          "recall_ci95": [
+            0.325,
+            0.425
+          ],
+          "fpr_mean": 0.0808,
+          "f1_mean": 0.5385,
+          "balanced_accuracy_mean": 0.6501,
+          "mcc_mean": 0.2979,
+          "loss_alpha3_mean": 1.3498,
+          "loss_alpha3_ci95": [
+            1.2321,
+            1.4821
+          ],
+          "classification_flip_rate": 0.0508
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.452,
+          "rule_changes_per_year": 0.5,
+          "tau_start": 25.45,
+          "tau_end": 24.4
+        },
+        "admin": {
+          "models_screened_pct": 32.1,
+          "models_flagged_pct": 32.1,
+          "composite_burden_index": 0.83
+        }
+      },
+      {
+        "id": "R3a_Indexed_OOS_Lambda",
+        "label": "Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 35,
+          "fp": 2,
+          "tn": 14,
+          "fn": 5,
+          "recall": 0.875,
+          "fpr": 0.125,
+          "precision": 0.9459,
+          "f1": 0.9091,
+          "balanced_accuracy": 0.875,
+          "mcc": 0.7156,
+          "loss_alpha_1": 0.125,
+          "loss_alpha_3": 0.3036,
+          "loss_alpha_5": 0.4821,
+          "loss_alpha_10": 0.9286
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.8564,
+          "recall_ci95": [
+            0.8,
+            0.925
+          ],
+          "fpr_mean": 0.1858,
+          "f1_mean": 0.887,
+          "balanced_accuracy_mean": 0.8353,
+          "mcc_mean": 0.6431,
+          "loss_alpha3_mean": 0.3608,
+          "loss_alpha3_ci95": [
+            0.2321,
+            0.5179
+          ],
+          "classification_flip_rate": 0.0699
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 1.031,
+          "rule_changes_per_year": 4,
+          "tau_start": 25.39,
+          "tau_end": 22.99
+        },
+        "admin": {
+          "models_screened_pct": 66.1,
+          "models_flagged_pct": 66.1,
+          "composite_burden_index": 1.33
+        }
+      },
+      {
+        "id": "R3b_Indexed_Literature_045",
+        "label": "Efficiency-Indexed (Ho et al. 0.45 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 21,
+          "fp": 2,
+          "tn": 14,
+          "fn": 19,
+          "recall": 0.525,
+          "fpr": 0.125,
+          "precision": 0.913,
+          "f1": 0.6667,
+          "balanced_accuracy": 0.7,
+          "mcc": 0.3673,
+          "loss_alpha_1": 0.375,
+          "loss_alpha_3": 1.0536,
+          "loss_alpha_5": 1.7321,
+          "loss_alpha_10": 3.4286
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.5104,
+          "recall_ci95": [
+            0.425,
+            0.6
+          ],
+          "fpr_mean": 0.1031,
+          "f1_mean": 0.6568,
+          "balanced_accuracy_mean": 0.7037,
+          "mcc_mean": 0.3773,
+          "loss_alpha3_mean": 1.0785,
+          "loss_alpha3_ci95": [
+            0.875,
+            1.2679
+          ],
+          "classification_flip_rate": 0.0932
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.439,
+          "rule_changes_per_year": 4,
+          "tau_start": 25.42,
+          "tau_end": 24.4
+        },
+        "admin": {
+          "models_screened_pct": 41.1,
+          "models_flagged_pct": 41.1,
+          "composite_burden_index": 1.06
+        }
+      },
+      {
+        "id": "R4_Capability_Based_Trigger",
+        "label": "Pure Capability Trigger (Ex-post Eval)",
+        "ex_ante_observable": false,
+        "clean": {
+          "n": 56,
+          "tp": 40,
+          "fp": 0,
+          "tn": 16,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 1,
+          "balanced_accuracy": 1,
+          "mcc": 1,
+          "loss_alpha_1": 0,
+          "loss_alpha_3": 0,
+          "loss_alpha_5": 0,
+          "loss_alpha_10": 0
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9305,
+          "recall_ci95": [
+            0.85,
+            1
+          ],
+          "fpr_mean": 0.1331,
+          "f1_mean": 0.938,
+          "balanced_accuracy_mean": 0.8987,
+          "mcc_mean": 0.7905,
+          "loss_alpha3_mean": 0.187,
+          "loss_alpha3_ci95": [
+            0.0536,
+            0.3571
+          ],
+          "classification_flip_rate": 0.0877
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0.5,
+          "tau_start": null,
+          "tau_end": null
+        },
+        "admin": {
+          "models_screened_pct": 100,
+          "models_flagged_pct": 71.4,
+          "composite_burden_index": 3.5
+        }
+      },
+      {
+        "id": "R5a_Hybrid_ScreenOnly_p0",
+        "label": "Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 18,
+          "fp": 0,
+          "tn": 16,
+          "fn": 22,
+          "recall": 0.45,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.6207,
+          "balanced_accuracy": 0.725,
+          "mcc": 0.4353,
+          "loss_alpha_1": 0.3929,
+          "loss_alpha_3": 1.1786,
+          "loss_alpha_5": 1.9643,
+          "loss_alpha_10": 3.9286
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.4714,
+          "recall_ci95": [
+            0.4,
+            0.55
+          ],
+          "fpr_mean": 0.0163,
+          "f1_mean": 0.6373,
+          "balanced_accuracy_mean": 0.7276,
+          "mcc_mean": 0.4341,
+          "loss_alpha3_mean": 1.1373,
+          "loss_alpha3_ci95": [
+            0.9643,
+            1.2857
+          ],
+          "classification_flip_rate": 0.0443
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.95,
+          "tau_end": 23.9
+        },
+        "admin": {
+          "models_screened_pct": 35.7,
+          "models_flagged_pct": 32.1,
+          "composite_burden_index": 1.15
+        }
+      },
+      {
+        "id": "R5b_Hybrid_Realistic_p50",
+        "label": "Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 31,
+          "fp": 0,
+          "tn": 16,
+          "fn": 9,
+          "recall": 0.775,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.8732,
+          "balanced_accuracy": 0.8875,
+          "mcc": 0.7043,
+          "loss_alpha_1": 0.1607,
+          "loss_alpha_3": 0.4821,
+          "loss_alpha_5": 0.8036,
+          "loss_alpha_10": 1.6071
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.6636,
+          "recall_ci95": [
+            0.55,
+            0.775
+          ],
+          "fpr_mean": 0.0384,
+          "f1_mean": 0.7892,
+          "balanced_accuracy_mean": 0.8126,
+          "mcc_mean": 0.5671,
+          "loss_alpha3_mean": 0.7318,
+          "loss_alpha3_ci95": [
+            0.5,
+            0.9647
+          ],
+          "classification_flip_rate": 0.1924
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.95,
+          "tau_end": 23.9
+        },
+        "admin": {
+          "models_screened_pct": 35.7,
+          "models_flagged_pct": 55.4,
+          "composite_burden_index": 1.36
+        }
+      },
+      {
+        "id": "R5c_Hybrid_HighCap_p85",
+        "label": "Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 35,
+          "fp": 0,
+          "tn": 16,
+          "fn": 5,
+          "recall": 0.875,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.9333,
+          "balanced_accuracy": 0.9375,
+          "mcc": 0.8165,
+          "loss_alpha_1": 0.0893,
+          "loss_alpha_3": 0.2679,
+          "loss_alpha_5": 0.4464,
+          "loss_alpha_10": 0.8929
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.8048,
+          "recall_ci95": [
+            0.7,
+            0.9
+          ],
+          "fpr_mean": 0.0541,
+          "f1_mean": 0.8804,
+          "balanced_accuracy_mean": 0.8754,
+          "mcc_mean": 0.6925,
+          "loss_alpha3_mean": 0.4338,
+          "loss_alpha3_ci95": [
+            0.2321,
+            0.6607
+          ],
+          "classification_flip_rate": 0.1287
+        },
+        "mc_eval_noise_sweep": [],
+        "stability": {
+          "dex_churn_per_year": 0.581,
+          "rule_changes_per_year": 1,
+          "tau_start": 24.95,
+          "tau_end": 23.9
+        },
+        "admin": {
+          "models_screened_pct": 35.7,
+          "models_flagged_pct": 62.5,
+          "composite_burden_index": 1.56
+        }
+      }
+    ]
+  },
+  "counter_hypothesis_moving_frontier_all264": {
+    "name": "Moving_Frontier_All264_10ECI",
+    "mode": "frontier_all264",
+    "t_cal": 2024.5,
+    "target_desc": "Within 10 ECI of All-264 trailing 12-mo frontier",
+    "n_train": 42,
+    "n_test": 56,
+    "n_test_positive": 33,
+    "prevalence_test": 0.589,
+    "calibrated_tau0_log10": 23.65,
+    "pre_t0_estimated_lambda_dex_yr": 1.0572,
+    "regimes": [
+      {
+        "id": "R1a_Static_Statutory_1e25",
+        "label": "Static Compute (10^25 FLOP EU AI Act)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 11,
+          "fp": 3,
+          "tn": 20,
+          "fn": 22,
+          "recall": 0.3333,
+          "fpr": 0.1304,
+          "precision": 0.7857,
+          "f1": 0.4681,
+          "balanced_accuracy": 0.6014,
+          "mcc": 0.2305,
+          "loss_alpha_1": 0.4464,
+          "loss_alpha_3": 1.2321,
+          "loss_alpha_5": 2.0179,
+          "loss_alpha_10": 3.9821
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.3918,
+          "recall_ci95": [
+            0.303,
+            0.4848
+          ],
+          "fpr_mean": 0.1493,
+          "f1_mean": 0.523,
+          "balanced_accuracy_mean": 0.6212,
+          "mcc_mean": 0.2638,
+          "loss_alpha3_mean": 1.1365,
+          "loss_alpha3_ci95": [
+            0.9643,
+            1.2857
+          ],
+          "classification_flip_rate": 0.0998
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.3918,
+            "fpr_mean": 0.1493,
+            "mcc_mean": 0.2638,
+            "loss_alpha3_mean": 1.1365
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.3918,
+            "fpr_mean": 0.1493,
+            "mcc_mean": 0.2638,
+            "loss_alpha3_mean": 1.1365
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.3918,
+            "fpr_mean": 0.1493,
+            "mcc_mean": 0.2638,
+            "loss_alpha3_mean": 1.1365
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.3918,
+            "fpr_mean": 0.1493,
+            "mcc_mean": 0.2638,
+            "loss_alpha3_mean": 1.1365
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 25,
+          "tau_end": 25
+        },
+        "admin": {
+          "models_screened_pct": 25,
+          "models_flagged_pct": 25,
+          "composite_burden_index": 0.63
+        }
+      },
+      {
+        "id": "R1b_Static_Calibrated",
+        "label": "Static Compute (Calibrated 10^23.65)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 22,
+          "tn": 1,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.9565,
+          "precision": 0.6,
+          "f1": 0.75,
+          "balanced_accuracy": 0.5217,
+          "mcc": 0.1615,
+          "loss_alpha_1": 0.3929,
+          "loss_alpha_3": 0.3929,
+          "loss_alpha_5": 0.3929,
+          "loss_alpha_10": 0.3929
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.99,
+          "recall_ci95": [
+            0.9697,
+            1
+          ],
+          "fpr_mean": 0.9164,
+          "f1_mean": 0.7532,
+          "balanced_accuracy_mean": 0.5368,
+          "mcc_mean": 0.1859,
+          "loss_alpha3_mean": 0.3941,
+          "loss_alpha3_ci95": [
+            0.3571,
+            0.4464
+          ],
+          "classification_flip_rate": 0.0224
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.99,
+            "fpr_mean": 0.9164,
+            "mcc_mean": 0.1859,
+            "loss_alpha3_mean": 0.3941
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.99,
+            "fpr_mean": 0.9164,
+            "mcc_mean": 0.1859,
+            "loss_alpha3_mean": 0.3941
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.99,
+            "fpr_mean": 0.9164,
+            "mcc_mean": 0.1859,
+            "loss_alpha3_mean": 0.3941
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.99,
+            "fpr_mean": 0.9164,
+            "mcc_mean": 0.1859,
+            "loss_alpha3_mean": 0.3941
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0,
+          "tau_start": 23.65,
+          "tau_end": 23.65
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 98.2,
+          "composite_burden_index": 0.99
+        }
+      },
+      {
+        "id": "R2a_Periodic_12m_Lag6m",
+        "label": "Periodic Review (12-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 22,
+          "tn": 1,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.9565,
+          "precision": 0.6,
+          "f1": 0.75,
+          "balanced_accuracy": 0.5217,
+          "mcc": 0.1615,
+          "loss_alpha_1": 0.3929,
+          "loss_alpha_3": 0.3929,
+          "loss_alpha_5": 0.3929,
+          "loss_alpha_10": 0.3929
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9895,
+          "recall_ci95": [
+            0.9697,
+            1
+          ],
+          "fpr_mean": 0.9172,
+          "f1_mean": 0.7528,
+          "balanced_accuracy_mean": 0.5361,
+          "mcc_mean": 0.1828,
+          "loss_alpha3_mean": 0.3953,
+          "loss_alpha3_ci95": [
+            0.3567,
+            0.4464
+          ],
+          "classification_flip_rate": 0.0224
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 1,
+          "tau_start": 23.65,
+          "tau_end": 23.65
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 98.2,
+          "composite_burden_index": 1.39
+        }
+      },
+      {
+        "id": "R2b_Periodic_24m_Lag6m",
+        "label": "Periodic Review (24-mo cycle, 6-mo lag)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 22,
+          "tn": 1,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.9565,
+          "precision": 0.6,
+          "f1": 0.75,
+          "balanced_accuracy": 0.5217,
+          "mcc": 0.1615,
+          "loss_alpha_1": 0.3929,
+          "loss_alpha_3": 0.3929,
+          "loss_alpha_5": 0.3929,
+          "loss_alpha_10": 0.3929
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9895,
+          "recall_ci95": [
+            0.9697,
+            1
+          ],
+          "fpr_mean": 0.9172,
+          "f1_mean": 0.7528,
+          "balanced_accuracy_mean": 0.5361,
+          "mcc_mean": 0.1828,
+          "loss_alpha3_mean": 0.3953,
+          "loss_alpha3_ci95": [
+            0.3567,
+            0.4464
+          ],
+          "classification_flip_rate": 0.0224
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.9895,
+            "fpr_mean": 0.9172,
+            "mcc_mean": 0.1828,
+            "loss_alpha3_mean": 0.3953
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0.5,
+          "tau_start": 23.65,
+          "tau_end": 23.65
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 98.2,
+          "composite_burden_index": 1.24
+        }
+      },
+      {
+        "id": "R3a_Indexed_OOS_Lambda",
+        "label": "Efficiency-Indexed (Pre-t0 lambda=1.06 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 22,
+          "tn": 1,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.9565,
+          "precision": 0.6,
+          "f1": 0.75,
+          "balanced_accuracy": 0.5217,
+          "mcc": 0.1615,
+          "loss_alpha_1": 0.3929,
+          "loss_alpha_3": 0.3929,
+          "loss_alpha_5": 0.3929,
+          "loss_alpha_10": 0.3929
+        },
+        "mc_realistic_err": {
+          "recall_mean": 1,
+          "recall_ci95": [
+            1,
+            1
+          ],
+          "fpr_mean": 0.957,
+          "f1_mean": 0.7499,
+          "balanced_accuracy_mean": 0.5214,
+          "mcc_mean": 0.1572,
+          "loss_alpha3_mean": 0.3931,
+          "loss_alpha3_ci95": [
+            0.3925,
+            0.4107
+          ],
+          "classification_flip_rate": 0.0012
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 1,
+            "fpr_mean": 0.957,
+            "mcc_mean": 0.1572,
+            "loss_alpha3_mean": 0.3931
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 1,
+            "fpr_mean": 0.957,
+            "mcc_mean": 0.1572,
+            "loss_alpha3_mean": 0.3931
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 1,
+            "fpr_mean": 0.957,
+            "mcc_mean": 0.1572,
+            "loss_alpha3_mean": 0.3931
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 1,
+            "fpr_mean": 0.957,
+            "mcc_mean": 0.1572,
+            "loss_alpha3_mean": 0.3931
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.684,
+          "rule_changes_per_year": 4,
+          "tau_start": 23.59,
+          "tau_end": 22
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 98.2,
+          "composite_burden_index": 1.59
+        }
+      },
+      {
+        "id": "R3b_Indexed_Literature_045",
+        "label": "Efficiency-Indexed (Ho et al. 0.45 dex/yr)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 22,
+          "tn": 1,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.9565,
+          "precision": 0.6,
+          "f1": 0.75,
+          "balanced_accuracy": 0.5217,
+          "mcc": 0.1615,
+          "loss_alpha_1": 0.3929,
+          "loss_alpha_3": 0.3929,
+          "loss_alpha_5": 0.3929,
+          "loss_alpha_10": 0.3929
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9995,
+          "recall_ci95": [
+            1,
+            1
+          ],
+          "fpr_mean": 0.9543,
+          "f1_mean": 0.7502,
+          "balanced_accuracy_mean": 0.5226,
+          "mcc_mean": 0.1628,
+          "loss_alpha3_mean": 0.3928,
+          "loss_alpha3_ci95": [
+            0.375,
+            0.3929
+          ],
+          "classification_flip_rate": 0.0013
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9995,
+            "fpr_mean": 0.9543,
+            "mcc_mean": 0.1628,
+            "loss_alpha3_mean": 0.3928
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.9995,
+            "fpr_mean": 0.9543,
+            "mcc_mean": 0.1628,
+            "loss_alpha3_mean": 0.3928
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.9995,
+            "fpr_mean": 0.9543,
+            "mcc_mean": 0.1628,
+            "loss_alpha3_mean": 0.3928
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.9995,
+            "fpr_mean": 0.9543,
+            "mcc_mean": 0.1628,
+            "loss_alpha3_mean": 0.3928
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0.439,
+          "rule_changes_per_year": 4,
+          "tau_start": 23.62,
+          "tau_end": 22.6
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 98.2,
+          "composite_burden_index": 1.49
+        }
+      },
+      {
+        "id": "R4_Capability_Based_Trigger",
+        "label": "Pure Capability Trigger (Ex-post Eval)",
+        "ex_ante_observable": false,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 0,
+          "tn": 23,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 1,
+          "balanced_accuracy": 1,
+          "mcc": 1,
+          "loss_alpha_1": 0,
+          "loss_alpha_3": 0,
+          "loss_alpha_5": 0,
+          "loss_alpha_10": 0
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.8189,
+          "recall_ci95": [
+            0.697,
+            0.9394
+          ],
+          "fpr_mean": 0.179,
+          "f1_mean": 0.8422,
+          "balanced_accuracy_mean": 0.8199,
+          "mcc_mean": 0.6364,
+          "loss_alpha3_mean": 0.3937,
+          "loss_alpha3_ci95": [
+            0.1964,
+            0.6075
+          ],
+          "classification_flip_rate": 0.1803
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.8189,
+            "fpr_mean": 0.179,
+            "mcc_mean": 0.6364,
+            "loss_alpha3_mean": 0.3937
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.7189,
+            "fpr_mean": 0.2762,
+            "mcc_mean": 0.4395,
+            "loss_alpha3_mean": 0.6104
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.6463,
+            "fpr_mean": 0.3418,
+            "mcc_mean": 0.3021,
+            "loss_alpha3_mean": 0.7657
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.5994,
+            "fpr_mean": 0.3833,
+            "mcc_mean": 0.2143,
+            "loss_alpha3_mean": 0.8656
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 0.5,
+          "tau_start": null,
+          "tau_end": null
+        },
+        "admin": {
+          "models_screened_pct": 100,
+          "models_flagged_pct": 58.9,
+          "composite_burden_index": 3.5
+        }
+      },
+      {
+        "id": "R5a_Hybrid_ScreenOnly_p0",
+        "label": "Hybrid (Compute Screen + Rebuttal Only, p_det=0.0)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 6,
+          "tn": 17,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.2609,
+          "precision": 0.8462,
+          "f1": 0.9167,
+          "balanced_accuracy": 0.8696,
+          "mcc": 0.7908,
+          "loss_alpha_1": 0.1071,
+          "loss_alpha_3": 0.1071,
+          "loss_alpha_5": 0.1071,
+          "loss_alpha_10": 0.1071
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9227,
+          "recall_ci95": [
+            0.8182,
+            1
+          ],
+          "fpr_mean": 0.3344,
+          "f1_mean": 0.8562,
+          "balanced_accuracy_mean": 0.7941,
+          "mcc_mean": 0.6233,
+          "loss_alpha3_mean": 0.274,
+          "loss_alpha3_ci95": [
+            0.125,
+            0.4643
+          ],
+          "classification_flip_rate": 0.1515
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9227,
+            "fpr_mean": 0.3344,
+            "mcc_mean": 0.6233,
+            "loss_alpha3_mean": 0.274
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.8158,
+            "fpr_mean": 0.387,
+            "mcc_mean": 0.442,
+            "loss_alpha3_mean": 0.4846
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.7179,
+            "fpr_mean": 0.4192,
+            "mcc_mean": 0.3015,
+            "loss_alpha3_mean": 0.6709
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.6531,
+            "fpr_mean": 0.4364,
+            "mcc_mean": 0.2166,
+            "loss_alpha3_mean": 0.7926
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 1,
+          "tau_start": 23.5,
+          "tau_end": 23.5
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 69.6,
+          "composite_burden_index": 1.68
+        }
+      },
+      {
+        "id": "R5b_Hybrid_Realistic_p50",
+        "label": "Hybrid (+ Moderate Ex-Officio Catch, p_det=0.50)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 6,
+          "tn": 17,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.2609,
+          "precision": 0.8462,
+          "f1": 0.9167,
+          "balanced_accuracy": 0.8696,
+          "mcc": 0.7908,
+          "loss_alpha_1": 0.1071,
+          "loss_alpha_3": 0.1071,
+          "loss_alpha_5": 0.1071,
+          "loss_alpha_10": 0.1071
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9234,
+          "recall_ci95": [
+            0.8182,
+            1
+          ],
+          "fpr_mean": 0.3347,
+          "f1_mean": 0.8565,
+          "balanced_accuracy_mean": 0.7944,
+          "mcc_mean": 0.6241,
+          "loss_alpha3_mean": 0.2729,
+          "loss_alpha3_ci95": [
+            0.125,
+            0.4643
+          ],
+          "classification_flip_rate": 0.1512
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9234,
+            "fpr_mean": 0.3347,
+            "mcc_mean": 0.6241,
+            "loss_alpha3_mean": 0.2729
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.8165,
+            "fpr_mean": 0.3879,
+            "mcc_mean": 0.4419,
+            "loss_alpha3_mean": 0.4838
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.7186,
+            "fpr_mean": 0.4211,
+            "mcc_mean": 0.3005,
+            "loss_alpha3_mean": 0.6705
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.6537,
+            "fpr_mean": 0.4389,
+            "mcc_mean": 0.2149,
+            "loss_alpha3_mean": 0.7925
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 1,
+          "tau_start": 23.5,
+          "tau_end": 23.5
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 69.6,
+          "composite_burden_index": 1.98
+        }
+      },
+      {
+        "id": "R5c_Hybrid_HighCap_p85",
+        "label": "Hybrid (+ High-Capacity Ex-Officio Catch, p_det=0.85)",
+        "ex_ante_observable": true,
+        "clean": {
+          "n": 56,
+          "tp": 33,
+          "fp": 6,
+          "tn": 17,
+          "fn": 0,
+          "recall": 1,
+          "fpr": 0.2609,
+          "precision": 0.8462,
+          "f1": 0.9167,
+          "balanced_accuracy": 0.8696,
+          "mcc": 0.7908,
+          "loss_alpha_1": 0.1071,
+          "loss_alpha_3": 0.1071,
+          "loss_alpha_5": 0.1071,
+          "loss_alpha_10": 0.1071
+        },
+        "mc_realistic_err": {
+          "recall_mean": 0.9248,
+          "recall_ci95": [
+            0.8485,
+            1
+          ],
+          "fpr_mean": 0.3343,
+          "f1_mean": 0.8573,
+          "balanced_accuracy_mean": 0.7952,
+          "mcc_mean": 0.6261,
+          "loss_alpha3_mean": 0.2703,
+          "loss_alpha3_ci95": [
+            0.125,
+            0.429
+          ],
+          "classification_flip_rate": 0.1481
+        },
+        "mc_eval_noise_sweep": [
+          {
+            "sigma_eval_extra": 3,
+            "recall_mean": 0.9248,
+            "fpr_mean": 0.3343,
+            "mcc_mean": 0.6261,
+            "loss_alpha3_mean": 0.2703
+          },
+          {
+            "sigma_eval_extra": 6,
+            "recall_mean": 0.8133,
+            "fpr_mean": 0.381,
+            "mcc_mean": 0.4447,
+            "loss_alpha3_mean": 0.4866
+          },
+          {
+            "sigma_eval_extra": 10,
+            "recall_mean": 0.7152,
+            "fpr_mean": 0.4161,
+            "mcc_mean": 0.3019,
+            "loss_alpha3_mean": 0.6745
+          },
+          {
+            "sigma_eval_extra": 15,
+            "recall_mean": 0.6496,
+            "fpr_mean": 0.4363,
+            "mcc_mean": 0.2134,
+            "loss_alpha3_mean": 0.7988
+          }
+        ],
+        "stability": {
+          "dex_churn_per_year": 0,
+          "rule_changes_per_year": 1,
+          "tau_start": 23.5,
+          "tau_end": 23.5
+        },
+        "admin": {
+          "models_screened_pct": 98.2,
+          "models_flagged_pct": 69.6,
+          "composite_burden_index": 2.28
+        }
+      }
+    ]
+  },
+  "cross_benchmark_backtests": {
+    "mmlu": {
+      "benchmark": "MMLU",
+      "score_target": 0.7,
+      "t_cal": 2023.5,
+      "n_train": 23,
+      "n_test": 57,
+      "n_test_pos": 25,
+      "calibrated_tau0": 23.85,
+      "train_lambda_dex_yr": 0.15,
+      "static_1e25": {
+        "n": 57,
+        "tp": 2,
+        "fp": 0,
+        "tn": 32,
+        "fn": 23,
+        "recall": 0.08,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.1481,
+        "balanced_accuracy": 0.54,
+        "mcc": 0.2157,
+        "loss_alpha_1": 0.4035,
+        "loss_alpha_3": 1.2105,
+        "loss_alpha_5": 2.0175,
+        "loss_alpha_10": 4.0351
+      },
+      "static_calibrated": {
+        "n": 57,
+        "tp": 21,
+        "fp": 4,
+        "tn": 28,
+        "fn": 4,
+        "recall": 0.84,
+        "fpr": 0.125,
+        "precision": 0.84,
+        "f1": 0.84,
+        "balanced_accuracy": 0.8575,
+        "mcc": 0.715,
+        "loss_alpha_1": 0.1404,
+        "loss_alpha_3": 0.2807,
+        "loss_alpha_5": 0.4211,
+        "loss_alpha_10": 0.7719
+      },
+      "periodic_12m": {
+        "n": 57,
+        "tp": 21,
+        "fp": 5,
+        "tn": 27,
+        "fn": 4,
+        "recall": 0.84,
+        "fpr": 0.1563,
+        "precision": 0.8077,
+        "f1": 0.8235,
+        "balanced_accuracy": 0.8419,
+        "mcc": 0.6812,
+        "loss_alpha_1": 0.1579,
+        "loss_alpha_3": 0.2982,
+        "loss_alpha_5": 0.4386,
+        "loss_alpha_10": 0.7895
+      },
+      "indexed_oos": {
+        "n": 57,
+        "tp": 21,
+        "fp": 5,
+        "tn": 27,
+        "fn": 4,
+        "recall": 0.84,
+        "fpr": 0.1563,
+        "precision": 0.8077,
+        "f1": 0.8235,
+        "balanced_accuracy": 0.8419,
+        "mcc": 0.6812,
+        "loss_alpha_1": 0.1579,
+        "loss_alpha_3": 0.2982,
+        "loss_alpha_5": 0.4386,
+        "loss_alpha_10": 0.7895
+      },
+      "indexed_ho_045": {
+        "n": 57,
+        "tp": 24,
+        "fp": 8,
+        "tn": 24,
+        "fn": 1,
+        "recall": 0.96,
+        "fpr": 0.25,
+        "precision": 0.75,
+        "f1": 0.8421,
+        "balanced_accuracy": 0.855,
+        "mcc": 0.71,
+        "loss_alpha_1": 0.1579,
+        "loss_alpha_3": 0.193,
+        "loss_alpha_5": 0.2281,
+        "loss_alpha_10": 0.3158
+      }
+    },
+    "gpqa": {
+      "benchmark": "GPQA Diamond",
+      "score_target": 0.5,
+      "t_cal": 2024.5,
+      "n_train": 18,
+      "n_test": 59,
+      "n_test_pos": 45,
+      "calibrated_tau0": 25.35,
+      "train_lambda_dex_yr": 0.915,
+      "static_1e25": {
+        "n": 59,
+        "tp": 14,
+        "fp": 0,
+        "tn": 14,
+        "fn": 31,
+        "recall": 0.3111,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.4746,
+        "balanced_accuracy": 0.6556,
+        "mcc": 0.3111,
+        "loss_alpha_1": 0.5254,
+        "loss_alpha_3": 1.5763,
+        "loss_alpha_5": 2.6271,
+        "loss_alpha_10": 5.2542
+      },
+      "static_calibrated": {
+        "n": 59,
+        "tp": 8,
+        "fp": 0,
+        "tn": 14,
+        "fn": 37,
+        "recall": 0.1778,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.3019,
+        "balanced_accuracy": 0.5889,
+        "mcc": 0.2209,
+        "loss_alpha_1": 0.6271,
+        "loss_alpha_3": 1.8814,
+        "loss_alpha_5": 3.1356,
+        "loss_alpha_10": 6.2712
+      },
+      "periodic_12m": {
+        "n": 59,
+        "tp": 28,
+        "fp": 0,
+        "tn": 14,
+        "fn": 17,
+        "recall": 0.6222,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.7671,
+        "balanced_accuracy": 0.8111,
+        "mcc": 0.5301,
+        "loss_alpha_1": 0.2881,
+        "loss_alpha_3": 0.8644,
+        "loss_alpha_5": 1.4407,
+        "loss_alpha_10": 2.8814
+      },
+      "indexed_oos": {
+        "n": 59,
+        "tp": 30,
+        "fp": 0,
+        "tn": 14,
+        "fn": 15,
+        "recall": 0.6667,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.8,
+        "balanced_accuracy": 0.8333,
+        "mcc": 0.5673,
+        "loss_alpha_1": 0.2542,
+        "loss_alpha_3": 0.7627,
+        "loss_alpha_5": 1.2712,
+        "loss_alpha_10": 2.5424
+      },
+      "indexed_ho_045": {
+        "n": 59,
+        "tp": 22,
+        "fp": 0,
+        "tn": 14,
+        "fn": 23,
+        "recall": 0.4889,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.6567,
+        "balanced_accuracy": 0.7444,
+        "mcc": 0.4301,
+        "loss_alpha_1": 0.3898,
+        "loss_alpha_3": 1.1695,
+        "loss_alpha_5": 1.9492,
+        "loss_alpha_10": 3.8983
+      }
+    }
+  },
+  "coverage_decay_half_year": [
+    {
+      "window": "2023 H2",
+      "n_models": 14,
+      "eci125_at_1e24": {
+        "n_pos": 0,
+        "recall": null
+      },
+      "eci125_at_1e25": {
+        "n_pos": 0,
+        "recall": null
+      },
+      "eci130_at_1e25": {
+        "n_pos": 0,
+        "recall": null
+      },
+      "eci140_at_1e25": {
+        "n_pos": 0,
+        "recall": null
+      }
+    },
+    {
+      "window": "2024 H1",
+      "n_models": 15,
+      "eci125_at_1e24": {
+        "n_pos": 1,
+        "n_hit": 1,
+        "recall": 1
+      },
+      "eci125_at_1e25": {
+        "n_pos": 1,
+        "n_hit": 1,
+        "recall": 1
+      },
+      "eci130_at_1e25": {
+        "n_pos": 1,
+        "n_hit": 1,
+        "recall": 1
+      },
+      "eci140_at_1e25": {
+        "n_pos": 0,
+        "recall": null
+      }
+    },
+    {
+      "window": "2024 H2",
+      "n_models": 9,
+      "eci125_at_1e24": {
+        "n_pos": 6,
+        "n_hit": 5,
+        "recall": 0.833
+      },
+      "eci125_at_1e25": {
+        "n_pos": 6,
+        "n_hit": 2,
+        "recall": 0.333
+      },
+      "eci130_at_1e25": {
+        "n_pos": 1,
+        "n_hit": 0,
+        "recall": 0
+      },
+      "eci140_at_1e25": {
+        "n_pos": 0,
+        "recall": null
+      }
+    },
+    {
+      "window": "2025 H1",
+      "n_models": 15,
+      "eci125_at_1e24": {
+        "n_pos": 15,
+        "n_hit": 14,
+        "recall": 0.933
+      },
+      "eci125_at_1e25": {
+        "n_pos": 15,
+        "n_hit": 3,
+        "recall": 0.2
+      },
+      "eci130_at_1e25": {
+        "n_pos": 13,
+        "n_hit": 3,
+        "recall": 0.231
+      },
+      "eci140_at_1e25": {
+        "n_pos": 2,
+        "n_hit": 1,
+        "recall": 0.5
+      }
+    },
+    {
+      "window": "2025 H2",
+      "n_models": 15,
+      "eci125_at_1e24": {
+        "n_pos": 15,
+        "n_hit": 12,
+        "recall": 0.8
+      },
+      "eci125_at_1e25": {
+        "n_pos": 15,
+        "n_hit": 3,
+        "recall": 0.2
+      },
+      "eci130_at_1e25": {
+        "n_pos": 15,
+        "n_hit": 3,
+        "recall": 0.2
+      },
+      "eci140_at_1e25": {
+        "n_pos": 11,
+        "n_hit": 3,
+        "recall": 0.273
+      }
+    },
+    {
+      "window": "2026 H1-H2",
+      "n_models": 17,
+      "eci125_at_1e24": {
+        "n_pos": 17,
+        "n_hit": 17,
+        "recall": 1
+      },
+      "eci125_at_1e25": {
+        "n_pos": 17,
+        "n_hit": 6,
+        "recall": 0.353
+      },
+      "eci130_at_1e25": {
+        "n_pos": 17,
+        "n_hit": 6,
+        "recall": 0.353
+      },
+      "eci140_at_1e25": {
+        "n_pos": 17,
+        "n_hit": 6,
+        "recall": 0.353
+      }
+    }
+  ]
+}

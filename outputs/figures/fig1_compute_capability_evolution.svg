@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="920" height="560" fill="#FFFFFF"/>
+  <text x="28" y="30" font-size="16" font-weight="700" fill="#1A202C">Figure 1. Training Compute vs. Latent AI Capability (ECI) Across GPAI Cohorts (2023–2026)</text>
+  <text x="28" y="49" font-size="11.5" fill="#4A5568">Clean GPAI panel (N = 98; 8 code-only models excluded per peer review). Statutory thresholds shown as vertical dashed lines.</text>
+  <rect x="72" y="76" width="658" height="416" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="72" y1="76" x2="72" y2="492" stroke="#E2E8F0"/>
+  <text x="72" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">21</tspan></text>
+  <line x1="176.44444444444446" y1="76" x2="176.44444444444446" y2="492" stroke="#E2E8F0"/>
+  <text x="176.44444444444446" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">22</tspan></text>
+  <line x1="280.8888888888889" y1="76" x2="280.8888888888889" y2="492" stroke="#E2E8F0"/>
+  <text x="280.8888888888889" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">23</tspan></text>
+  <line x1="385.3333333333333" y1="76" x2="385.3333333333333" y2="492" stroke="#E2E8F0"/>
+  <text x="385.3333333333333" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">24</tspan></text>
+  <line x1="489.77777777777777" y1="76" x2="489.77777777777777" y2="492" stroke="#E2E8F0"/>
+  <text x="489.77777777777777" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">25</tspan></text>
+  <line x1="594.2222222222222" y1="76" x2="594.2222222222222" y2="492" stroke="#E2E8F0"/>
+  <text x="594.2222222222222" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">26</tspan></text>
+  <line x1="698.6666666666666" y1="76" x2="698.6666666666666" y2="492" stroke="#E2E8F0"/>
+  <text x="698.6666666666666" y="512" text-anchor="middle" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">27</tspan></text>
+  <line x1="72" y1="476" x2="730" y2="476" stroke="#E2E8F0"/>
+  <text x="62" y="480" text-anchor="end" font-size="11" fill="#1A202C">50</text>
+  <line x1="72" y1="412" x2="730" y2="412" stroke="#E2E8F0"/>
+  <text x="62" y="416" text-anchor="end" font-size="11" fill="#1A202C">70</text>
+  <line x1="72" y1="348" x2="730" y2="348" stroke="#E2E8F0"/>
+  <text x="62" y="352" text-anchor="end" font-size="11" fill="#1A202C">90</text>
+  <line x1="72" y1="284" x2="730" y2="284" stroke="#E2E8F0"/>
+  <text x="62" y="288" text-anchor="end" font-size="11" fill="#1A202C">110</text>
+  <line x1="72" y1="220" x2="730" y2="220" stroke="#E2E8F0"/>
+  <text x="62" y="224" text-anchor="end" font-size="11" fill="#1A202C">130</text>
+  <line x1="72" y1="156" x2="730" y2="156" stroke="#E2E8F0"/>
+  <text x="62" y="160" text-anchor="end" font-size="11" fill="#1A202C">150</text>
+  <line x1="72" y1="92" x2="730" y2="92" stroke="#E2E8F0"/>
+  <text x="62" y="96" text-anchor="end" font-size="11" fill="#1A202C">170</text>
+  <line x1="489.77777777777777" y1="76" x2="489.77777777777777" y2="492" stroke="#C53030" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="484.77777777777777" y="91" text-anchor="end" font-size="10" font-weight="600" fill="#C53030">EU AI Act Art. 51(2)</text>
+  <text x="484.77777777777777" y="103" text-anchor="end" font-size="9.5" fill="#C53030">10²⁵ FLOPs</text>
+  <line x1="594.2222222222222" y1="76" x2="594.2222222222222" y2="492" stroke="#6B46C1" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="599.2222222222222" y="91" text-anchor="start" font-size="10" font-weight="600" fill="#6B46C1">CA SB 53 /</text>
+  <text x="599.2222222222222" y="103" text-anchor="start" font-size="9.5" fill="#6B46C1">ex-EO 14110 (10²⁶)</text>
+  <line x1="72" y1="188" x2="730" y2="188" stroke="#4A5568" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="78" y="183" font-size="9.5" fill="#4A5568">ECI = 140 (Balanced backtest target; 53.6% post-mid-2024 prevalence)</text>
+  <line x1="92.88888888888881" y1="416.3179200000001" x2="542" y2="266.67792" stroke="#2B6CB0" stroke-width="1.8" opacity="0.55"/>
+  <line x1="176.44444444444446" y1="340.1416" x2="573.3333333333334" y2="207.90160000000003" stroke="#0D9488" stroke-width="1.8" opacity="0.55"/>
+  <line x1="260.00000000000006" y1="263.96527999999995" x2="698.6666666666666" y2="117.80527999999993" stroke="#D97706" stroke-width="1.8" opacity="0.55"/>
+  <line x1="260.00000000000006" y1="215.6289599999999" x2="698.6666666666666" y2="76" stroke="#C53030" stroke-width="1.8" opacity="0.55"/>
+  <circle cx="358.21955555555564" cy="309.91999999999996" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="326.4475555555555" cy="325.536" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="269.6193333333332" cy="360.704" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="239.33044444444445" cy="385.91999999999996" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="523.4297777777776" cy="246.784" r="4.3" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="214.2219999999999" cy="474.592" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="259.9268888888887" cy="398.88" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="240.44799999999998" cy="447.36" r="4.3" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="241.53422222222227" cy="397.79200000000003" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="320.59866666666653" cy="343.808" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="523.4297777777776" cy="252.256" r="4.3" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="309.7677777777776" cy="360.8" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="270.883111111111" cy="407.648" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="446.67355555555537" cy="260.576" r="4.3" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="375.77666666666664" cy="296.96000000000004" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="302.206" cy="325.856" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="344.6731111111112" cy="333.664" r="4.3" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="272.9824444444443" cy="367.424" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="445.4097777777776" cy="292.79999999999995" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="313.00555555555565" cy="340.384" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="79.1231111111112" cy="413.88800000000003" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="284.8786666666666" cy="366.27199999999993" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="322.4473333333333" cy="309.024" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="281.3380000000001" cy="348.99199999999996" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="291.3751111111111" cy="332.608" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="373.70866666666666" cy="273.28" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="213.62666666666684" cy="326.688" r="4.3" fill="#2B6CB0" stroke="#2B6CB0" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="331.76377777777793" cy="304.79999999999995" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="244.78244444444434" cy="390.88" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="372.28822222222215" cy="317.184" r="4.3" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="423.8942222222221" cy="255.87199999999999" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="478.86333333333306" cy="247.51999999999998" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="370.4291111111109" cy="286.336" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="315.20933333333346" cy="263.58400000000006" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="344.1299999999999" cy="270.368" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="267.9795555555555" cy="281.6" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="386.23155555555564" cy="249.44" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="338.99133333333333" cy="316.864" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="435.4666666666667" cy="244.28799999999998" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="534.835111111111" cy="220" r="4.3" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="419.12111111111096" cy="256.06399999999996" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="347.2633333333333" cy="275.96799999999996" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="550.3346666666664" cy="226.656" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="479.24977777777775" cy="236.896" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="394.5035555555557" cy="280.896" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="478.50822222222206" cy="228.89600000000002" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="257.7231111111109" cy="366.88" r="4.3" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="472.7115555555556" cy="232.15999999999997" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="539.0024444444443" cy="220.83199999999994" r="4.3" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="382.13733333333334" cy="222.27200000000005" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="439.4877777777777" cy="214.75200000000007" r="4.3" fill="#0D9488" stroke="#0D9488" stroke-width="1.6" opacity="0.88"/>
+  <polygon points="439.4877777777777,187.37600000000003 444.6877777777777,192.57600000000002 439.4877777777777,197.776 434.2877777777777,192.57600000000002" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="544.6111111111109" cy="184.832" r="4.3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="654.779111111111" cy="199.51999999999998" r="4.3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <polygon points="442.286888888889,193.93599999999998 447.486888888889,199.13599999999997 442.286888888889,204.33599999999996 437.086888888889,199.13599999999997" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="422.4737777777777" cy="227.64800000000002" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="439.4877777777777" cy="203.13599999999997" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="449.11755555555567" cy="227.32800000000003" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="421.99333333333317" cy="212.96000000000004" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="651.0504444444443" cy="195.93599999999998" r="4.3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="456.0317777777777" cy="193.18399999999997" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="411.2668888888889" cy="212.96000000000004" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="474.1424444444445" cy="198.01599999999996" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="438.0464444444444" cy="200.38400000000001" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="365.65599999999984" cy="206.36800000000005" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <polygon points="439.4877777777777,180.62399999999997 444.6877777777777,185.82399999999996 439.4877777777777,191.02399999999994 434.2877777777777,185.82399999999996" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="667.228888888889" cy="165.95200000000006" r="4.3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="434.7982222222223" cy="184.16000000000003" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <polygon points="456.0317777777777,172.33599999999996 461.23177777777767,177.53599999999994 456.0317777777777,182.73599999999993 450.8317777777777,177.53599999999994" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="456.0317777777777" cy="194.52799999999996" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="365.65599999999984" cy="204.35200000000003" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <polygon points="365.65599999999984,188.01600000000002 370.8559999999998,193.216 365.65599999999984,198.416 360.45599999999985,193.216" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="457.7864444444444" cy="187.168" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="358.1359999999999" cy="204.096" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="575.3700000000001" cy="156" r="4.3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="443.3626666666665" cy="185.34399999999994" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="508.53600000000006" cy="180.096" r="4.3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="450.21422222222236" cy="173.91999999999996" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <polygon points="450.4231111111111,165.392 455.6231111111111,170.59199999999998 450.4231111111111,175.79199999999997 445.2231111111111,170.59199999999998" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="450.4231111111111" cy="168.128" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="452.7417777777776" cy="177.21599999999995" r="4.3" fill="#D97706" stroke="#D97706" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="465.0662222222223" cy="159.93599999999998" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="472.5548888888889" cy="167.36" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="488.40955555555536" cy="155.51999999999998" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="426.8186666666668" cy="166.01600000000002" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="470.92555555555566" cy="165.69600000000003" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="494.10177777777767" cy="161.28000000000003" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="521.2260000000001" cy="129.216" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="426.8186666666668" cy="142.11200000000002" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="488.40955555555536" cy="137.28000000000003" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="438.6522222222222" cy="144.54399999999998" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="695.857111111111" cy="95.61599999999999" r="4.3" fill="#FFFFFF" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="451.7077777777778" cy="134.04799999999994" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="439.2788888888889" cy="153.44" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="499.53288888888875" cy="147.296" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="451.7077777777778" cy="126.464" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="521.2260000000001" cy="121.05600000000004" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <circle cx="499.53288888888875" cy="141.66400000000004" r="4.3" fill="#C53030" stroke="#C53030" stroke-width="1.6" opacity="0.88"/>
+  <rect x="82" y="86" width="228" height="44" rx="4" fill="#FFF5F5" stroke="#FEB2B2"/>
+  <text x="90" y="103" font-size="10.5" font-weight="700" fill="#C53030">Under-Inclusion Zone (ECI ≥ 140)</text>
+  <text x="90" y="119" font-size="10" fill="#1A202C">20/30 (67%) disclosed lie below 10²⁵ FLOPs</text>
+  <text x="748" y="90" font-size="11.5" font-weight="700" fill="#1A202C">Release Cohort</text>
+  <circle cx="755" cy="107" r="4.5" fill="#2B6CB0"/>
+  <line x1="764" y1="107" x2="782" y2="107" stroke="#2B6CB0" stroke-width="2" opacity="0.65"/>
+  <text x="788" y="110" font-size="11" fill="#1A202C">2023 (n=27)</text>
+  <circle cx="755" cy="129" r="4.5" fill="#0D9488"/>
+  <line x1="764" y1="129" x2="782" y2="129" stroke="#0D9488" stroke-width="2" opacity="0.65"/>
+  <text x="788" y="132" font-size="11" fill="#1A202C">2024 (n=24)</text>
+  <circle cx="755" cy="151" r="4.5" fill="#D97706"/>
+  <line x1="764" y1="151" x2="782" y2="151" stroke="#D97706" stroke-width="2" opacity="0.65"/>
+  <text x="788" y="154" font-size="11" fill="#1A202C">2025 (n=30)</text>
+  <circle cx="755" cy="173" r="4.5" fill="#C53030"/>
+  <line x1="764" y1="173" x2="782" y2="173" stroke="#C53030" stroke-width="2" opacity="0.65"/>
+  <text x="788" y="176" font-size="11" fill="#1A202C">2026 (n=17)</text>
+  <text x="748" y="212" font-size="11.5" font-weight="700" fill="#1A202C">Model Type</text>
+  <circle cx="755" cy="230" r="4.3" fill="#4A5568" stroke="#4A5568"/>
+  <text x="766" y="234" font-size="10.5" fill="#1A202C">Open weights (filled)</text>
+  <circle cx="755" cy="252" r="4.3" fill="#FFF" stroke="#4A5568" stroke-width="1.6"/>
+  <text x="766" y="256" font-size="10.5" fill="#1A202C">Closed weights (hollow)</text>
+  <polygon points="755,269 760,274 755,279 750,274" fill="#4A5568"/>
+  <text x="766" y="278" font-size="10.5" fill="#1A202C">Reasoning / Thinking</text>
+  <rect x="748" y="300" width="158" height="106" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="756" y="318" font-size="10.5" font-weight="700" fill="#1B365D">GPAI fits</text>
+  <text x="756" y="334" font-size="9.8" fill="#1A202C">M1: β_C=10.88, β_t=15.11</text>
+  <text x="756" y="349" font-size="9.8" fill="#1A202C">M1 R²=0.911, T₁/₂=2.6m</text>
+  <text x="756" y="368" font-size="9.8" fill="#2B6CB0">M2 (+MoE/Reas/Open):</text>
+  <text x="756" y="383" font-size="9.8" font-weight="700" fill="#2B6CB0">R²=0.933, T₁/₂=4.23m</text>
+  <text x="401" y="538" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">Estimated Pre-Training Compute (FLOPs, log₁₀ scale)</text>
+  <text x="20" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C" transform="rotate(-90 20 284)">Epoch Capabilities Index (ECI)</text>
+  <text x="28" y="555" font-size="9.5" fill="#4A5568">Source: Epoch AI Models &amp; Benchmarking Hub (Dec 2026). Notable 2025 dense giants (GPT-4.5, Grok 3 at ~10²⁶·⁵ FLOP) score below smaller reasoning models.</text>
+</svg>

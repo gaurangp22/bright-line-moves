@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="920" height="500" fill="#FFFFFF"/>
+  <text x="28" y="30" font-size="16" font-weight="700" fill="#1A202C">Figure 5. Forward Scenario Projections (2027–2031): Iso-Capability Pre-Training Compute Trajectories</text>
+  <text x="28" y="49" font-size="11.5" fill="#4A5568">Projected FLOPs required to match a 2026.5 10²⁵-FLOP baseline capability (median &amp; P10–P90 Monte Carlo bands; strictly distinguished from observed data).</text>
+  <rect x="74" y="76" width="611" height="360" fill="#FFFDF7" stroke="#E2E8F0"/>
+  <text x="677" y="92" text-anchor="end" font-size="10" font-style="italic" fill="#4A5568">MODEL PROJECTION ZONE (NOT OBSERVED DATA)</text>
+  <line x1="74" y1="76" x2="74" y2="436" stroke="#E2E8F0"/>
+  <text x="74" y="454" text-anchor="middle" font-size="11" fill="#1A202C">2026.5</text>
+  <line x1="196.2" y1="76" x2="196.2" y2="436" stroke="#E2E8F0"/>
+  <text x="196.2" y="454" text-anchor="middle" font-size="11" fill="#1A202C">2027.5</text>
+  <line x1="318.4" y1="76" x2="318.4" y2="436" stroke="#E2E8F0"/>
+  <text x="318.4" y="454" text-anchor="middle" font-size="11" fill="#1A202C">2028.5</text>
+  <line x1="440.59999999999997" y1="76" x2="440.59999999999997" y2="436" stroke="#E2E8F0"/>
+  <text x="440.59999999999997" y="454" text-anchor="middle" font-size="11" fill="#1A202C">2029.5</text>
+  <line x1="562.8" y1="76" x2="562.8" y2="436" stroke="#E2E8F0"/>
+  <text x="562.8" y="454" text-anchor="middle" font-size="11" fill="#1A202C">2030.5</text>
+  <line x1="685" y1="76" x2="685" y2="436" stroke="#E2E8F0"/>
+  <text x="685" y="454" text-anchor="middle" font-size="11" fill="#1A202C">2031.5</text>
+  <line x1="74" y1="416" x2="685" y2="416" stroke="#E2E8F0"/>
+  <text x="64" y="420" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">18</tspan></text>
+  <line x1="74" y1="376" x2="685" y2="376" stroke="#E2E8F0"/>
+  <text x="64" y="380" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">19</tspan></text>
+  <line x1="74" y1="336" x2="685" y2="336" stroke="#E2E8F0"/>
+  <text x="64" y="340" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">20</tspan></text>
+  <line x1="74" y1="296" x2="685" y2="296" stroke="#E2E8F0"/>
+  <text x="64" y="300" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">21</tspan></text>
+  <line x1="74" y1="256" x2="685" y2="256" stroke="#E2E8F0"/>
+  <text x="64" y="260" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">22</tspan></text>
+  <line x1="74" y1="215.99999999999997" x2="685" y2="215.99999999999997" stroke="#E2E8F0"/>
+  <text x="64" y="219.99999999999997" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">23</tspan></text>
+  <line x1="74" y1="176" x2="685" y2="176" stroke="#E2E8F0"/>
+  <text x="64" y="180" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">24</tspan></text>
+  <line x1="74" y1="136" x2="685" y2="136" stroke="#E2E8F0"/>
+  <text x="64" y="140" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">25</tspan></text>
+  <line x1="74" y1="96" x2="685" y2="96" stroke="#E2E8F0"/>
+  <text x="64" y="100" text-anchor="end" font-size="11" fill="#1A202C">10<tspan dy="-4" font-size="8.5">26</tspan></text>
+  <line x1="74" y1="136" x2="685" y2="136" stroke="#C53030" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="80" y="131" font-size="10" font-weight="700" fill="#C53030">Static EU AI Act Threshold (10²⁵ FLOPs)</text>
+  <line x1="74" y1="96" x2="685" y2="96" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="80" y="91" font-size="9.5" fill="#6B46C1">Static CA SB 53 / ex-EO 14110 (10²⁶ FLOPs)</text>
+  <polygon points="74,136 196.2,150.39999999999998 318.4,164.40000000000003 440.59999999999997,178.8 562.8,192.80000000000007 685,207.20000000000005 685,247.59999999999997 562.8,225.20000000000002 440.59999999999997,202.80000000000007 318.4,180.39999999999998 196.2,158.39999999999992 74,136" fill="#2B6CB0" opacity="0.14"/>
+  <polyline points="74,136 196.2,154.40000000000003 318.4,172.39999999999998 440.59999999999997,190.80000000000004 562.8,208.8 685,227.20000000000005" fill="none" stroke="#2B6CB0" stroke-width="2.4"/>
+  <line x1="701" y1="120" x2="721" y2="120" stroke="#2B6CB0" stroke-width="2.6"/>
+  <text x="727" y="124" font-size="10.5" font-weight="700" fill="#2B6CB0">S1: Historical Pre-Training Pa</text>
+  <text x="727" y="138" font-size="9.5" fill="#4A5568">λ=0.45 dex/yr (T₁/₂≈8m)</text>
+  <text x="727" y="151" font-size="9.5" fill="#1A202C">Yr-5: 10^22.7 FLOPs</text>
+  <polygon points="74,136 196.2,161.99999999999994 318.4,188.39999999999995 440.59999999999997,214.40000000000006 562.8,240.8 685,266.79999999999995 685,338.8 562.8,298.4 440.59999999999997,257.59999999999997 318.4,217.20000000000005 196.2,176.4000000000001 74,136" fill="#D97706" opacity="0.14"/>
+  <polyline points="74,136 196.2,170.00000000000006 318.4,204.40000000000003 440.59999999999997,238.39999999999998 562.8,272.4 685,306.79999999999995" fill="none" stroke="#D97706" stroke-width="2.4"/>
+  <line x1="701" y1="174" x2="721" y2="174" stroke="#D97706" stroke-width="2.6"/>
+  <text x="727" y="178" font-size="10.5" font-weight="700" fill="#D97706">S2: Controlled 2023-2026 ECI P</text>
+  <text x="727" y="192" font-size="9.5" fill="#4A5568">λ=0.85 dex/yr (T₁/₂≈4.2m)</text>
+  <text x="727" y="205" font-size="9.5" fill="#1A202C">Yr-5: 10^20.7 FLOPs</text>
+  <polygon points="74,136 196.2,175.59999999999997 318.4,215.20000000000002 440.59999999999997,254.79999999999998 562.8,294.79999999999995 685,334.40000000000003 685,436 562.8,377.59999999999997 440.59999999999997,317.20000000000005 318.4,256.79999999999995 196.2,196.40000000000006 74,136" fill="#C53030" opacity="0.14"/>
+  <polyline points="74,136 196.2,184.79999999999995 318.4,233.60000000000005 440.59999999999997,282.80000000000007 562.8,331.6 685,380.4" fill="none" stroke="#C53030" stroke-width="2.4"/>
+  <line x1="701" y1="228" x2="721" y2="228" stroke="#C53030" stroke-width="2.6"/>
+  <text x="727" y="232" font-size="10.5" font-weight="700" fill="#C53030">S3: Inference-Time &amp; Distillat</text>
+  <text x="727" y="246" font-size="9.5" fill="#4A5568">λ=1.25 dex/yr (T₁/₂≈2.9m)</text>
+  <text x="727" y="259" font-size="9.5" fill="#1A202C">Yr-5: 10^18.9 FLOPs</text>
+  <polygon points="74,136 196.2,140.80000000000007 318.4,146 440.59999999999997,150.8 562.8,155.5999999999999 685,160.39999999999998 685,190.80000000000004 562.8,180.00000000000006 440.59999999999997,168.8 318.4,158 196.2,146.8 74,136" fill="#0D9488" opacity="0.14"/>
+  <polyline points="74,136 196.2,143.99999999999994 318.4,152.39999999999998 440.59999999999997,160.39999999999998 562.8,168.39999999999992 685,176.79999999999995" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+  <line x1="701" y1="282" x2="721" y2="282" stroke="#0D9488" stroke-width="2.6"/>
+  <text x="727" y="286" font-size="10.5" font-weight="700" fill="#0D9488">S4: Algorithmic Slowdown (Stre</text>
+  <text x="727" y="300" font-size="9.5" fill="#4A5568">λ=0.2 dex/yr (T₁/₂≈18.1m)</text>
+  <text x="727" y="313" font-size="9.5" fill="#1A202C">Yr-5: 10^24.0 FLOPs</text>
+  <polygon points="74,136 196.2,155.20000000000005 318.4,174.40000000000003 440.59999999999997,193.2 562.8,212.4 685,231.60000000000002 685,281.6 562.8,252.4 440.59999999999997,223.2 318.4,194.40000000000003 196.2,165.20000000000005 74,136" fill="#6B46C1" opacity="0.14"/>
+  <polyline points="74,136 196.2,160.00000000000006 318.4,183.60000000000002 440.59999999999997,207.59999999999994 562.8,231.60000000000002 685,255.59999999999994" fill="none" stroke="#6B46C1" stroke-width="2.4"/>
+  <line x1="701" y1="336" x2="721" y2="336" stroke="#6B46C1" stroke-width="2.6"/>
+  <text x="727" y="340" font-size="10.5" font-weight="700" fill="#6B46C1">S5: Hardware Commoditization &amp;</text>
+  <text x="727" y="354" font-size="9.5" fill="#4A5568">λ=0.6 dex/yr (T₁/₂≈6m)</text>
+  <text x="727" y="367" font-size="9.5" fill="#1A202C">Yr-5: 10^22.0 FLOPs</text>
+  <text x="379.5" y="480" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">Projection Year (Anchored at Mid-2026 Statutory Baseline)</text>
+  <text x="20" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C" transform="rotate(-90 20 256)">Iso-Capability Training Compute (FLOPs)</text>
+  <text x="28" y="495" font-size="9.5" fill="#4A5568">Source: Monte Carlo scenario simulations (M = 400 draws/scenario). Shaded ribbons show P10–P90 parameter uncertainty.</text>
+</svg>

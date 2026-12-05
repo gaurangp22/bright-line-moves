@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="940" height="480" fill="#FFFFFF"/>
+  <text x="28" y="30" font-size="16" font-weight="700" fill="#1A202C">Figure 6. Cross-Scenario Robustness Matrix: Fixed-Floor Loss &amp; Dual-Objective Minimax Regret (2027–2031)</text>
+  <text x="28" y="49" font-size="11.5" fill="#4A5568">Cells show 5-year Fixed-Floor asymmetric loss L(α=3). Right columns compare worst-case regret under BOTH Fixed Hazard Floor and Moving Top-25% Frontier.</text>
+  <text x="283.5" y="78" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1B365D">S1: Ho Pace</text>
+  <text x="390.5" y="78" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1B365D">S2: ECI M2</text>
+  <text x="497.5" y="78" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1B365D">S3: Decouple</text>
+  <text x="604.5" y="78" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1B365D">S4: Slowdown</text>
+  <text x="711.5" y="78" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1B365D">S5: Proliferate</text>
+  <text x="811" y="78" text-anchor="middle" font-size="9.8" font-weight="700" fill="#C53030">Fixed Regret</text>
+  <text x="891" y="78" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6B46C1">Frontier Regret</text>
+  <text x="220" y="117.57142857142857" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R1: Static 10²⁵ FLOP</text>
+  <rect x="232" y="92" width="103" height="43.142857142857146" rx="4" fill="#FECACA" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="117.57142857142857" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.988</text>
+  <rect x="339" y="92" width="103" height="43.142857142857146" rx="4" fill="#FECACA" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="117.57142857142857" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">1.013</text>
+  <rect x="446" y="92" width="103" height="43.142857142857146" rx="4" fill="#FECACA" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="117.57142857142857" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">1.771</text>
+  <rect x="553" y="92" width="103" height="43.142857142857146" rx="4" fill="#FED7AA" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="117.57142857142857" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.605</text>
+  <rect x="660" y="92" width="103" height="43.142857142857146" rx="4" fill="#FECACA" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="117.57142857142857" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">1.085</text>
+  <rect x="775" y="96" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="811" y="117.57142857142857" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">1.747</text>
+  <rect x="855" y="96" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="891" y="117.57142857142857" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.295</text>
+  <text x="220" y="164.71428571428572" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R2: Periodic (24-mo)</text>
+  <rect x="232" y="139.14285714285714" width="103" height="43.142857142857146" rx="4" fill="#FEF3C7" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="164.71428571428572" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.277</text>
+  <rect x="339" y="139.14285714285714" width="103" height="43.142857142857146" rx="4" fill="#FEF3C7" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="164.71428571428572" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.203</text>
+  <rect x="446" y="139.14285714285714" width="103" height="43.142857142857146" rx="4" fill="#FEF3C7" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="164.71428571428572" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.237</text>
+  <rect x="553" y="139.14285714285714" width="103" height="43.142857142857146" rx="4" fill="#FEF3C7" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="164.71428571428572" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.238</text>
+  <rect x="660" y="139.14285714285714" width="103" height="43.142857142857146" rx="4" fill="#FEF3C7" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="164.71428571428572" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.234</text>
+  <rect x="775" y="143.14285714285714" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="811" y="164.71428571428572" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.225</text>
+  <rect x="855" y="143.14285714285714" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="891" y="164.71428571428572" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.188</text>
+  <text x="220" y="211.85714285714286" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R3: Indexed (0.45 dex/yr)</text>
+  <rect x="232" y="186.28571428571428" width="103" height="43.142857142857146" rx="4" fill="#E0F2FE" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="211.85714285714286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.096</text>
+  <rect x="339" y="186.28571428571428" width="103" height="43.142857142857146" rx="4" fill="#FEF3C7" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="211.85714285714286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.208</text>
+  <rect x="446" y="186.28571428571428" width="103" height="43.142857142857146" rx="4" fill="#FED7AA" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="211.85714285714286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.455</text>
+  <rect x="553" y="186.28571428571428" width="103" height="43.142857142857146" rx="4" fill="#E0F2FE" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="211.85714285714286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.163</text>
+  <rect x="660" y="186.28571428571428" width="103" height="43.142857142857146" rx="4" fill="#E0F2FE" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="211.85714285714286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.139</text>
+  <rect x="775" y="190.28571428571428" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="811" y="211.85714285714286" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.431</text>
+  <rect x="855" y="190.28571428571428" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="891" y="211.85714285714286" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.534</text>
+  <text x="220" y="259" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R4: Pure Capability Eval</text>
+  <rect x="232" y="233.42857142857144" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.059</text>
+  <rect x="339" y="233.42857142857144" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.027</text>
+  <rect x="446" y="233.42857142857144" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.024</text>
+  <rect x="553" y="233.42857142857144" width="103" height="43.142857142857146" rx="4" fill="#E0F2FE" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.087</text>
+  <rect x="660" y="233.42857142857144" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.037</text>
+  <rect x="775" y="237.42857142857144" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="811" y="259" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.016</text>
+  <rect x="855" y="237.42857142857144" width="72" height="35.142857142857146" rx="4" fill="#EDF2F7"/>
+  <text x="891" y="259" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.018</text>
+  <text x="220" y="306.1428571428571" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R5a: Hybrid (Screen Only, p=0)</text>
+  <rect x="232" y="280.57142857142856" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="306.1428571428571" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.069</text>
+  <rect x="339" y="280.57142857142856" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="306.1428571428571" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.047</text>
+  <rect x="446" y="280.57142857142856" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="306.1428571428571" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.078</text>
+  <rect x="553" y="280.57142857142856" width="103" height="43.142857142857146" rx="4" fill="#E0F2FE" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="306.1428571428571" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.081</text>
+  <rect x="660" y="280.57142857142856" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="306.1428571428571" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.052</text>
+  <rect x="775" y="284.57142857142856" width="72" height="35.142857142857146" rx="4" fill="#E6FFFA"/>
+  <text x="811" y="306.1428571428571" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.054</text>
+  <rect x="855" y="284.57142857142856" width="72" height="35.142857142857146" rx="4" fill="#FAF5FF"/>
+  <text x="891" y="306.1428571428571" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.065</text>
+  <text x="220" y="353.2857142857143" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R5b: Hybrid (Moderate, p=0.50)</text>
+  <rect x="232" y="327.7142857142857" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="353.2857142857143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.059</text>
+  <rect x="339" y="327.7142857142857" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="353.2857142857143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.036</text>
+  <rect x="446" y="327.7142857142857" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="353.2857142857143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.054</text>
+  <rect x="553" y="327.7142857142857" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="353.2857142857143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.075</text>
+  <rect x="660" y="327.7142857142857" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="353.2857142857143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.043</text>
+  <rect x="775" y="331.7142857142857" width="72" height="35.142857142857146" rx="4" fill="#E6FFFA"/>
+  <text x="811" y="353.2857142857143" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.030</text>
+  <rect x="855" y="331.7142857142857" width="72" height="35.142857142857146" rx="4" fill="#FAF5FF"/>
+  <text x="891" y="353.2857142857143" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1A202C">0.034</text>
+  <text x="220" y="400.42857142857144" text-anchor="end" font-size="10.6" font-weight="600" fill="#1A202C">R5c: Hybrid (High-Cap, p=0.85)</text>
+  <rect x="232" y="374.8571428571429" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="283.5" y="400.42857142857144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.053</text>
+  <rect x="339" y="374.8571428571429" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="390.5" y="400.42857142857144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.030</text>
+  <rect x="446" y="374.8571428571429" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="497.5" y="400.42857142857144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.036</text>
+  <rect x="553" y="374.8571428571429" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="604.5" y="400.42857142857144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.071</text>
+  <rect x="660" y="374.8571428571429" width="103" height="43.142857142857146" rx="4" fill="#CCFBF1" stroke="#FFF" stroke-width="2"/>
+  <text x="711.5" y="400.42857142857144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A202C">0.036</text>
+  <rect x="775" y="378.8571428571429" width="72" height="35.142857142857146" rx="4" fill="#0D9488"/>
+  <text x="811" y="400.42857142857144" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFF">0.012</text>
+  <rect x="855" y="378.8571428571429" width="72" height="35.142857142857146" rx="4" fill="#6B46C1"/>
+  <text x="891" y="400.42857142857144" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFF">0.013</text>
+  <text x="28" y="468" font-size="9.5" fill="#4A5568">Note: Even with zero ex-officio detection (R5a, p=0), Hybrid slashes max regret by 97% (Fixed) &amp; 78% (Frontier) vs Static; R3 fails badly under Frontier targets.</text>
+</svg>

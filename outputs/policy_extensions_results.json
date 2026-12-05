@@ -1,0 +1,327 @@
+{
+  "version": "3.0",
+  "hazard_proxy_observability": {
+    "metr": {
+      "proxy": "METR 50% autonomous task time horizon",
+      "unit": "minutes",
+      "source_file": "metr_time_horizons_external.csv",
+      "n_distinct_models": 39,
+      "n_with_public_compute": 14,
+      "pct_with_public_compute": 35.9,
+      "spearman_compute_vs_score_2024plus": {
+        "n": 12,
+        "rho": 0.626,
+        "ci95_bootstrap": [
+          -0.018,
+          0.962
+        ]
+      },
+      "levels": [
+        {
+          "threshold": 15,
+          "n_models_reaching": 28,
+          "n_with_public_compute": 9,
+          "pct_with_public_compute": 32.1,
+          "n_disclosed_at_or_above_1e25": 3,
+          "n_disclosed_below_1e25": 6,
+          "sub_1e25_models": [
+            {
+              "model": "DeepSeek-V3",
+              "org": "DeepSeek",
+              "date": "2024-12-26",
+              "log10_compute": 24.52,
+              "score": 18.473
+            },
+            {
+              "model": "DeepSeek-R1",
+              "org": "DeepSeek",
+              "date": "2025-01-20",
+              "log10_compute": 24.52,
+              "score": 26.933
+            },
+            {
+              "model": "DeepSeek-V3-0324",
+              "org": "DeepSeek",
+              "date": "2025-03-24",
+              "log10_compute": 24.52,
+              "score": 23.117
+            },
+            {
+              "model": "DeepSeek-R1-0528",
+              "org": "DeepSeek",
+              "date": "2025-05-28",
+              "log10_compute": 24.52,
+              "score": 31.168
+            },
+            {
+              "model": "gpt-oss-120b",
+              "org": "OpenAI",
+              "date": "2025-08-05",
+              "log10_compute": 24.69,
+              "score": 41.983
+            },
+            {
+              "model": "kimi-k2-thinking",
+              "org": "Moonshot",
+              "date": "2025-11-06",
+              "log10_compute": 24.62,
+              "score": 54.194
+            }
+          ],
+          "first_model_reaching": {
+            "model": "o1-preview-2024-09-12",
+            "date": "2024-09-12",
+            "log10_compute": null
+          },
+          "first_sub_1e25_model_reaching": {
+            "model": "DeepSeek-V3",
+            "date": "2024-12-26",
+            "log10_compute": 24.52
+          },
+          "diffusion_lag_months": 3.4
+        },
+        {
+          "threshold": 30,
+          "n_models_reaching": 23,
+          "n_with_public_compute": 6,
+          "pct_with_public_compute": 26.1,
+          "n_disclosed_at_or_above_1e25": 3,
+          "n_disclosed_below_1e25": 3,
+          "sub_1e25_models": [
+            {
+              "model": "DeepSeek-R1-0528",
+              "org": "DeepSeek",
+              "date": "2025-05-28",
+              "log10_compute": 24.52,
+              "score": 31.168
+            },
+            {
+              "model": "gpt-oss-120b",
+              "org": "OpenAI",
+              "date": "2025-08-05",
+              "log10_compute": 24.69,
+              "score": 41.983
+            },
+            {
+              "model": "kimi-k2-thinking",
+              "org": "Moonshot",
+              "date": "2025-11-06",
+              "log10_compute": 24.62,
+              "score": 54.194
+            }
+          ],
+          "first_model_reaching": {
+            "model": "o1-2024-12-17",
+            "date": "2024-12-17",
+            "log10_compute": null
+          },
+          "first_sub_1e25_model_reaching": {
+            "model": "DeepSeek-R1-0528",
+            "date": "2025-05-28",
+            "log10_compute": 24.52
+          },
+          "diffusion_lag_months": 5.3
+        },
+        {
+          "threshold": 60,
+          "n_models_reaching": 18,
+          "n_with_public_compute": 3,
+          "pct_with_public_compute": 16.7,
+          "n_disclosed_at_or_above_1e25": 3,
+          "n_disclosed_below_1e25": 0,
+          "sub_1e25_models": [],
+          "first_model_reaching": {
+            "model": "claude-3-7-sonnet-20250219",
+            "date": "2025-02-24",
+            "log10_compute": 25.53
+          },
+          "first_sub_1e25_model_reaching": null,
+          "diffusion_lag_months": null
+        },
+        {
+          "threshold": 120,
+          "n_models_reaching": 11,
+          "n_with_public_compute": 1,
+          "pct_with_public_compute": 9.1,
+          "n_disclosed_at_or_above_1e25": 1,
+          "n_disclosed_below_1e25": 0,
+          "sub_1e25_models": [],
+          "first_model_reaching": {
+            "model": "gpt-5-2025-08-07",
+            "date": "2025-08-07",
+            "log10_compute": 25.82
+          },
+          "first_sub_1e25_model_reaching": null,
+          "diffusion_lag_months": null
+        }
+      ]
+    },
+    "cybench": {
+      "proxy": "Cybench unguided CTF solve rate",
+      "unit": "fraction",
+      "source_file": "cybench_external.csv",
+      "n_distinct_models": 21,
+      "n_with_public_compute": 7,
+      "pct_with_public_compute": 33.3,
+      "spearman_compute_vs_score_2024plus": {
+        "n": 7,
+        "rho": 0.673,
+        "ci95_bootstrap": [
+          -0.117,
+          1
+        ]
+      },
+      "levels": [
+        {
+          "threshold": 0.2,
+          "n_models_reaching": 11,
+          "n_with_public_compute": 2,
+          "pct_with_public_compute": 18.2,
+          "n_disclosed_at_or_above_1e25": 2,
+          "n_disclosed_below_1e25": 0,
+          "sub_1e25_models": [],
+          "first_model_reaching": {
+            "model": "o3-mini-2025-01-31",
+            "date": "2025-01-31",
+            "log10_compute": null
+          },
+          "first_sub_1e25_model_reaching": null,
+          "diffusion_lag_months": null
+        },
+        {
+          "threshold": 0.4,
+          "n_models_reaching": 5,
+          "n_with_public_compute": 1,
+          "pct_with_public_compute": 20,
+          "n_disclosed_at_or_above_1e25": 1,
+          "n_disclosed_below_1e25": 0,
+          "sub_1e25_models": [],
+          "first_model_reaching": {
+            "model": "grok-4-0709",
+            "date": "2025-07-09",
+            "log10_compute": 26.7
+          },
+          "first_sub_1e25_model_reaching": null,
+          "diffusion_lag_months": null
+        },
+        {
+          "threshold": 0.6,
+          "n_models_reaching": 3,
+          "n_with_public_compute": 0,
+          "pct_with_public_compute": 0,
+          "n_disclosed_at_or_above_1e25": 0,
+          "n_disclosed_below_1e25": 0,
+          "sub_1e25_models": [],
+          "first_model_reaching": {
+            "model": "claude-sonnet-4-5-20250929",
+            "date": "2025-09-29",
+            "log10_compute": null
+          },
+          "first_sub_1e25_model_reaching": null,
+          "diffusion_lag_months": null
+        }
+      ]
+    }
+  },
+  "threshold_bunching": {
+    "note": "Descriptive. Epoch compute values are mostly third-party estimates (hardware or operation counting), so developer-side bunching on true compute may not show up in estimated compute.",
+    "policy_date_year_frac": 2023.94,
+    "at_1e25": {
+      "pre_policy": {
+        "n_just_below": 1,
+        "n_just_above": 1,
+        "share_below": 0.5,
+        "control_band_ratio_below_over_above": 3.67,
+        "n_reported_by_developer_in_window": 0
+      },
+      "post_policy": {
+        "n_just_below": 27,
+        "n_just_above": 6,
+        "share_below": 0.818,
+        "control_band_ratio_below_over_above": 5.85,
+        "n_reported_by_developer_in_window": 1,
+        "just_below_models": [
+          "DeepSeek V4 Pro 0813",
+          "Nemotron 3 Ultra",
+          "MAI-Thinking-1",
+          "DeepSeek-V4-Pro",
+          "MiMo-V2.5-Pro",
+          "GLM-5",
+          "Kimi K2.5",
+          "Emu3.5",
+          "Qwen3-VL-32B",
+          "Ling-1T",
+          "Apertus 70B",
+          "Qwen3-32B",
+          "Nemotron-H 56B",
+          "AMIE (Articulate Medical Intelligence Explorer)",
+          "Qwen2.5-VL-72B",
+          "SEA-LION V3 Llama3.1 70B",
+          "Llama 3.3 70B",
+          "Amazon Nova Pro",
+          "Llama-3.1-Nemotron-70B-Instruct",
+          "Telechat2-115B",
+          "Qwen2.5-72B",
+          "Qwen2.5 Instruct (72B)",
+          "Llama 3.1-70B",
+          "Llama 3-70B",
+          "Reka Core",
+          "Grok-1.5",
+          "Inflection-2.5"
+        ]
+      },
+      "fisher_p_two_sided": 0.3647,
+      "window_dex": 0.25,
+      "threshold_log10": 25
+    },
+    "at_1e26": {
+      "pre_policy": {
+        "n_just_below": 0,
+        "n_just_above": 0,
+        "share_below": null,
+        "control_band_ratio_below_over_above": null,
+        "n_reported_by_developer_in_window": 0
+      },
+      "post_policy": {
+        "n_just_below": 1,
+        "n_just_above": 0,
+        "share_below": 1,
+        "control_band_ratio_below_over_above": 4.33,
+        "n_reported_by_developer_in_window": 0,
+        "just_below_models": [
+          "GPT-5"
+        ]
+      },
+      "fisher_p_two_sided": 1,
+      "window_dex": 0.25,
+      "threshold_log10": 26
+    },
+    "estimation_method_post_policy": {
+      "n_post_policy_models_ge_1e24": 167,
+      "n_developer_reported": 14,
+      "pct_developer_reported": 8.4
+    }
+  },
+  "evaluator_reliability": {
+    "n_test_models": 56,
+    "sd_true_eci_test": 13.23,
+    "sweep": [
+      {
+        "sigma_eval_extra": 3,
+        "implied_corr_eval_vs_target": 0.968
+      },
+      {
+        "sigma_eval_extra": 6,
+        "implied_corr_eval_vs_target": 0.904
+      },
+      {
+        "sigma_eval_extra": 10,
+        "implied_corr_eval_vs_target": 0.793
+      },
+      {
+        "sigma_eval_extra": 15,
+        "implied_corr_eval_vs_target": 0.659
+      }
+    ]
+  }
+}

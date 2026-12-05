@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 510" width="950" height="510" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="950" height="510" fill="#FFFFFF"/>
+  <text x="28" y="30" font-size="16" font-weight="700" fill="#1A202C">Figure 4. Class-Balanced Out-of-Sample Backtest (ECI ≥ 140, Prevalence = 53.6%, N_test = 56)</text>
+  <text x="28" y="49" font-size="11.5" fill="#4A5568">Reports Matthews Correlation Coefficient (MCC) &amp; Hybrid ex-officio detection sensitivity (p_det = 0.0, 0.50, 0.85).</text>
+  <rect x="285" y="82" width="300" height="355" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="435" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B365D">A. Asymmetric Loss L(α=3) ↓ Lower is Better</text>
+  <line x1="285" y1="82" x2="285" y2="437" stroke="#E2E8F0"/>
+  <text x="285" y="453" text-anchor="middle" font-size="10" fill="#1A202C">0.0</text>
+  <line x1="355.5882352941177" y1="82" x2="355.5882352941177" y2="437" stroke="#E2E8F0"/>
+  <text x="355.5882352941177" y="453" text-anchor="middle" font-size="10" fill="#1A202C">0.4</text>
+  <line x1="426.1764705882353" y1="82" x2="426.1764705882353" y2="437" stroke="#E2E8F0"/>
+  <text x="426.1764705882353" y="453" text-anchor="middle" font-size="10" fill="#1A202C">0.8</text>
+  <line x1="496.764705882353" y1="82" x2="496.764705882353" y2="437" stroke="#E2E8F0"/>
+  <text x="496.764705882353" y="453" text-anchor="middle" font-size="10" fill="#1A202C">1.2</text>
+  <line x1="567.3529411764706" y1="82" x2="567.3529411764706" y2="437" stroke="#E2E8F0"/>
+  <text x="567.3529411764706" y="453" text-anchor="middle" font-size="10" fill="#1A202C">1.6</text>
+  <text x="277" y="103.75" text-anchor="end" font-size="10.2" fill="#1A202C">R1a: Static EU AI Act (10²⁵)</text>
+  <rect x="285" y="90.75" width="199.5529411764706" height="18" fill="#C53030" opacity="0.82" rx="2"/>
+  <line x1="455.1705882352941" y1="99.75" x2="515.1176470588235" y2="99.75" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="520.1176470588235" y="103.75" font-size="9.5" font-weight="600" fill="#1A202C">1.13</text>
+  <text x="277" y="139.25" text-anchor="end" font-size="10.2" fill="#1A202C">R1b: Static Calibrated (10²⁵·⁴⁵)</text>
+  <rect x="285" y="126.25" width="251.4000000000001" height="18" fill="#C53030" opacity="0.82" rx="2"/>
+  <line x1="518.1882352941177" y1="135.25" x2="552.864705882353" y2="135.25" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="557.864705882353" y="139.25" font-size="9.5" font-weight="600" fill="#1A202C">1.42</text>
+  <text x="277" y="174.75" text-anchor="end" font-size="10.2" fill="#1A202C">R2a: Periodic (12-mo, 6-mo lag)</text>
+  <rect x="285" y="161.75" width="171.4588235294118" height="18" fill="#D97706" opacity="0.82" rx="2"/>
+  <line x1="436.2529411764706" y1="170.75" x2="480.3705882352941" y2="170.75" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="485.3705882352941" y="174.75" font-size="9.5" font-weight="600" fill="#1A202C">0.97</text>
+  <text x="277" y="210.25" text-anchor="end" font-size="10.2" fill="#1A202C">R2b: Periodic (24-mo, 6-mo lag)</text>
+  <rect x="285" y="197.25" width="169.02352941176468" height="18" fill="#D97706" opacity="0.82" rx="2"/>
+  <line x1="433.11176470588236" y1="206.25" x2="477.2294117647059" y2="206.25" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="482.2294117647059" y="210.25" font-size="9.5" font-weight="600" fill="#1A202C">0.96</text>
+  <text x="277" y="245.75" text-anchor="end" font-size="10.2" fill="#1A202C">R3a: Indexed (OOS λ, FPR=32%)</text>
+  <rect x="285" y="232.75" width="36.03529411764703" height="18" fill="#2B6CB0" opacity="0.82" rx="2"/>
+  <line x1="306.98823529411766" y1="241.75" x2="341.71764705882356" y2="241.75" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="346.71764705882356" y="245.75" font-size="9.5" font-weight="600" fill="#1A202C">0.20</text>
+  <text x="277" y="281.25" text-anchor="end" font-size="10.2" fill="#1A202C">R3b: Indexed (Ho λ=0.45)</text>
+  <rect x="285" y="268.25" width="125.8235294117647" height="18" fill="#2B6CB0" opacity="0.82" rx="2"/>
+  <line x1="373.2352941176471" y1="277.25" x2="439.4117647058824" y2="277.25" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="444.4117647058824" y="281.25" font-size="9.5" font-weight="600" fill="#1A202C">0.71</text>
+  <text x="277" y="316.75" text-anchor="end" font-size="10.2" fill="#1A202C">R4: Pure Capability (Ex-Post)</text>
+  <rect x="285" y="303.75" width="33.82941176470587" height="18" fill="#6B46C1" opacity="0.82" rx="2"/>
+  <line x1="291.3" y1="312.75" x2="344.8764705882353" y2="312.75" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="349.8764705882353" y="316.75" font-size="9.5" font-weight="600" fill="#1A202C">0.19</text>
+  <text x="277" y="352.25" text-anchor="end" font-size="10.2" fill="#1A202C">R5a: Hybrid (Screen Only, p=0)</text>
+  <rect x="285" y="339.25" width="133.53529411764703" height="18" fill="#0D9488" opacity="0.82" rx="2"/>
+  <line x1="398.45294117647063" y1="348.25" x2="439.4117647058824" y2="348.25" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="444.4117647058824" y="352.25" font-size="9.5" font-weight="600" fill="#1A202C">0.76</text>
+  <text x="277" y="387.75" text-anchor="end" font-size="10.2" fill="#1A202C">R5b: Hybrid (+Ex-Off, p=0.50)</text>
+  <rect x="285" y="374.75" width="95.01176470588234" height="18" fill="#0D9488" opacity="0.82" rx="2"/>
+  <line x1="348.0176470588235" y1="383.75" x2="417.3529411764706" y2="383.75" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="422.3529411764706" y="387.75" font-size="9.5" font-weight="600" fill="#1A202C">0.54</text>
+  <text x="277" y="423.25" text-anchor="end" font-size="10.2" fill="#1A202C">R5c: Hybrid (+Ex-Off, p=0.85)</text>
+  <rect x="285" y="410.25" width="66.86470588235295" height="18" fill="#0D9488" opacity="0.82" rx="2"/>
+  <line x1="319.65882352941173" y1="419.25" x2="382.6941176470588" y2="419.25" stroke="#1A202C" stroke-width="1.5"/>
+  <text x="387.6941176470588" y="423.25" font-size="9.5" font-weight="600" fill="#1A202C">0.38</text>
+  <rect x="635" y="82" width="285" height="355" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="777.5" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B365D">B. Discrimination (MCC) vs. Admin Burden</text>
+  <line x1="651.2857142857143" y1="82" x2="651.2857142857143" y2="437" stroke="#E2E8F0"/>
+  <text x="651.2857142857143" y="453" text-anchor="middle" font-size="10" fill="#1A202C">0.5</text>
+  <line x1="692" y1="82" x2="692" y2="437" stroke="#E2E8F0"/>
+  <text x="692" y="453" text-anchor="middle" font-size="10" fill="#1A202C">1.0</text>
+  <line x1="732.7142857142857" y1="82" x2="732.7142857142857" y2="437" stroke="#E2E8F0"/>
+  <text x="732.7142857142857" y="453" text-anchor="middle" font-size="10" fill="#1A202C">1.5</text>
+  <line x1="773.4285714285714" y1="82" x2="773.4285714285714" y2="437" stroke="#E2E8F0"/>
+  <text x="773.4285714285714" y="453" text-anchor="middle" font-size="10" fill="#1A202C">2.0</text>
+  <line x1="814.1428571428571" y1="82" x2="814.1428571428571" y2="437" stroke="#E2E8F0"/>
+  <text x="814.1428571428571" y="453" text-anchor="middle" font-size="10" fill="#1A202C">2.5</text>
+  <line x1="854.8571428571429" y1="82" x2="854.8571428571429" y2="437" stroke="#E2E8F0"/>
+  <text x="854.8571428571429" y="453" text-anchor="middle" font-size="10" fill="#1A202C">3.0</text>
+  <line x1="895.5714285714287" y1="82" x2="895.5714285714287" y2="437" stroke="#E2E8F0"/>
+  <text x="895.5714285714287" y="453" text-anchor="middle" font-size="10" fill="#1A202C">3.5</text>
+  <line x1="635" y1="437" x2="920" y2="437" stroke="#E2E8F0"/>
+  <text x="629" y="441" text-anchor="end" font-size="10" fill="#1A202C">0.0</text>
+  <line x1="635" y1="366" x2="920" y2="366" stroke="#E2E8F0"/>
+  <text x="629" y="370" text-anchor="end" font-size="10" fill="#1A202C">0.2</text>
+  <line x1="635" y1="295" x2="920" y2="295" stroke="#E2E8F0"/>
+  <text x="629" y="299" text-anchor="end" font-size="10" fill="#1A202C">0.4</text>
+  <line x1="635" y1="223.99999999999997" x2="920" y2="223.99999999999997" stroke="#E2E8F0"/>
+  <text x="629" y="227.99999999999997" text-anchor="end" font-size="10" fill="#1A202C">0.6</text>
+  <line x1="635" y1="153" x2="920" y2="153" stroke="#E2E8F0"/>
+  <text x="629" y="157" text-anchor="end" font-size="10" fill="#1A202C">0.8</text>
+  <line x1="635" y1="82" x2="920" y2="82" stroke="#E2E8F0"/>
+  <text x="629" y="86" text-anchor="end" font-size="10" fill="#1A202C">1.0</text>
+  <text x="643" y="98" font-size="9.5" font-weight="600" fill="#0D9488">↖ Higher MCC, Lower Burden</text>
+  <circle cx="661.8714285714286" cy="381.336" r="6" fill="#C53030" stroke="#FFF" stroke-width="1.4"/>
+  <text x="669.8714285714286" y="385.336" font-size="9.2" font-weight="700" fill="#C53030">R1a</text>
+  <circle cx="656.9857142857143" cy="424.9655" r="6" fill="#C53030" stroke="#FFF" stroke-width="1.4"/>
+  <text x="664.9857142857143" y="428.9655" font-size="9.2" font-weight="700" fill="#C53030">R1b</text>
+  <circle cx="685.4857142857143" cy="317.933" r="6" fill="#D97706" stroke="#FFF" stroke-width="1.4"/>
+  <text x="693.4857142857143" y="313.933" font-size="9.2" font-weight="700" fill="#D97706">R2a</text>
+  <circle cx="678.1571428571428" cy="315.164" r="6" fill="#D97706" stroke="#FFF" stroke-width="1.4"/>
+  <text x="686.1571428571428" y="327.164" font-size="9.2" font-weight="700" fill="#D97706">R2b</text>
+  <circle cx="718.8714285714286" cy="194.17999999999998" r="6" fill="#2B6CB0" stroke="#FFF" stroke-width="1.4"/>
+  <text x="690.8714285714286" y="184.17999999999998" font-size="9.2" font-weight="700" fill="#2B6CB0">R3a</text>
+  <circle cx="696.8857142857142" cy="275.0845" r="6" fill="#2B6CB0" stroke="#FFF" stroke-width="1.4"/>
+  <text x="704.8857142857142" y="279.0845" font-size="9.2" font-weight="700" fill="#2B6CB0">R3b</text>
+  <circle cx="895.5714285714287" cy="145.54500000000002" r="6" fill="#6B46C1" stroke="#FFF" stroke-width="1.4"/>
+  <text x="855.5714285714287" y="161.54500000000002" font-size="9.2" font-weight="700" fill="#6B46C1">R4</text>
+  <circle cx="704.2142857142857" cy="244.519" r="6" fill="#0D9488" stroke="#FFF" stroke-width="1.4"/>
+  <text x="712.2142857142857" y="248.519" font-size="9.2" font-weight="700" fill="#0D9488">R5a</text>
+  <circle cx="721.3142857142857" cy="206.64049999999997" r="6" fill="#0D9488" stroke="#FFF" stroke-width="1.4"/>
+  <text x="729.3142857142857" y="210.64049999999997" font-size="9.2" font-weight="700" fill="#0D9488">R5b</text>
+  <circle cx="737.6" cy="177.495" r="6" fill="#0D9488" stroke="#FFF" stroke-width="1.4"/>
+  <text x="745.6" y="172.495" font-size="9.2" font-weight="700" fill="#0D9488">R5c</text>
+  <text x="435" y="471" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A202C">Asymmetric Regulatory Loss (3·FN + FP) / N</text>
+  <text x="777.5" y="471" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A202C">Composite Admin Burden Index →</text>
+  <text x="28" y="502" font-size="9.4" fill="#4A5568">Note: Hybrid rebuttal slashes FPR to 4.0–5.3% (vs 31.9% for R3a), while active ex-officio monitoring (p_det ≥ 0.50) is required for high recall.</text>
+</svg>
