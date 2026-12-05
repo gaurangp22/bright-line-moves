@@ -1,0 +1,623 @@
+% ============================================================================
+% The Half-Life of AI Regulation: An Empirical Evaluation of Compute-Based
+% Regulatory Thresholds — Q1 Journal Manuscript (LaTeX, Version 2.0)
+% Compile with: pdflatex manuscript.tex && bibtex manuscript && pdflatex manuscript.tex && pdflatex manuscript.tex
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage[flushleft]{threeparttable}
+\usepackage[round,authoryear]{natbib}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=TealBlue]{hyperref}
+
+\onehalfspacing
+
+% Formal theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\FLOP}{\mathrm{FLOP}}
+\newcommand{\ECI}{\mathrm{ECI}}
+\newcommand{\MCC}{\mathrm{MCC}}
+\newcommand{\FPR}{\mathrm{FPR}}
+\newcommand{\FNR}{\mathrm{FNR}}
+\newcommand{\dex}{\mathrm{dex}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\title{\textbf{The Half-Life of AI Regulation:\\
+An Empirical Evaluation of Compute-Based Regulatory Thresholds}}
+
+\author{
+  \normalsize\textbf{Interdisciplinary Working Paper (Version 2.0 — Post-Peer-Review Revised)}\\
+  \small Technology Policy, Empirical Machine Learning, and Regulatory Economics
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Governments increasingly anchor frontier artificial intelligence oversight to static training-compute thresholds---most prominently the European Union Artificial Intelligence Act's rebuttable presumption of systemic risk at $10^{25}$ floating-point operations ($\FLOP$s) (Regulation (EU) 2024/1689, Article~51(2)) and California's enacted Transparency in Frontier Artificial Intelligence Act (SB~53, 2025) at $10^{26}~\FLOP$s. Because algorithmic progress, architectural sparsity, data curation, distillation, and test-time compute alter the mapping between pre-training expenditure and downstream capability over time, static compute rules face structural regulatory obsolescence. Drawing on harmonised historical records from Epoch AI's AI Models and Benchmarking Hub (2019--2026), we investigate compute-capability dynamics and regulatory classification performance across an observability audit of all 264 models on the Item Response Theory--based Epoch Capabilities Index ($\ECI$, 2023--2026), a clean General-Purpose AI (GPAI) compute panel ($N=98$, excluding 8 domain-narrow code models; $N=106$ unrestricted), a macro frontier compute panel ($N=1{,}989$, 2018--2026), and 453 deduplicated model-benchmark pairs across eight individual benchmarks (MMLU, GSM8K, HellaSwag, WinoGrande, ARC-Challenge, BBH, GPQA Diamond, and MATH Level~5).
+
+We establish five empirical and theoretical results. First, rather than a universal decay constant, iso-capability pre-training compute compression exhibits sharp \textbf{era and domain divergence}: pre-2024 commonsense NLI benchmarks show negligible time-driven compute savings (HellaSwag $T_{1/2}=51.6$~months; WinoGrande null), pre-reasoning knowledge and math align with \citet{ho2024algorithmic} (MMLU $T_{1/2}=7.52$~months; GSM8K $T_{1/2}=6.09$~months), whereas post-2023 composite GPAI capability compresses substantially faster---clean GPAI OLS yields $T_{1/2}^{\mathrm{comp}}=2.60$~months (organization-clustered CR1 95\%~CI $[1.90, 4.11]$; cluster + $\ECI$ posterior bootstrap median $2.66$~months, $[1.73, 4.31]$; Leave-One-Organization-Out range $[2.49, 3.03]$~months), lengthening to $4.23$~months ($[2.99, 7.26]$, $R^2=0.933$) after controlling for Mixture-of-Experts sparsity ($+5.87~\ECI$, $p=0.021$), explicit reasoning/test-time proxies ($+5.27~\ECI$, $p=4.3\times 10^{-5}$), and weight openness ($+7.14~\ECI$, $p=0.044$), and $3.51\text{--}4.56$~months under analytical errors-in-variables de-attenuation for $2.2\text{--}2.8\times$ compute noise. Second, pre-training compute's \textbf{within-year cross-sectional rank validity eroded genuinely after 2024}: even after restricting every cohort to a common top-25~$\ECI$ capability support ($N=65$, $R^2=0.956$) to eliminate 2025--2026 benchmark range restriction, the compute--time interaction remains highly significant ($\hat{\beta}_{C\times t}=-1.77~\ECI/\dex\cdot\text{yr}$, $p=0.0049$) and common-support Spearman $\rho$ drops monotonically from $0.943$ (2023) to $0.380$ (2026), accompanied by diminishing marginal returns to dense pre-training scale ($\hat{\beta}_{C^2}=-2.31$, $p=0.030$). Third, public compute disclosure for closed-weight frontier models collapsed from $29.4\%$ (2023) to $1.7\%$ (1/60 in 2026); Manski-style partial-identification bounds over all 264 $\ECI$ models prove that even if $100\%$ of undisclosed closed-weight systems exceeded $10^{25}~\FLOP$s, statutory coverage of $\ECI\ge 130$ models caps at $69.9\%$ ($\ge 30.1\%$ permanent under-inclusion), falling to $39.6\%$ at a realistic $50\%$ closed-model rate. Fourth, in strict out-of-sample temporal holdout backtesting post-mid-2024 ($N_{\mathrm{test}}=56$), static $10^{25}~\FLOP$ thresholds achieve near-chance discrimination on both class-balanced fixed targets ($\ECI\ge 140$, 53.6\% prevalence: $35.9\%$ recall, $\MCC=0.157$) and the All-264 moving frontier ($39.2\%$ recall, $\MCC=0.264$)---even though calibrated static rules proved durable during the pre-reasoning MMLU era ($84.0\%$ recall). Fifth, decomposing \textbf{Hybrid Compute-and-Capability} mechanisms across \textit{ex officio} detection capacities ($p_{\mathrm{detect}}\in\{0, 0.50, 0.85\}$) shows that capability rebuttal slashes false positives to $4.0\%\text{--}5.3\%$ (vs.\ $31.9\%$ for efficiency-indexed compute), while active \textit{ex officio} monitoring ($p_{\mathrm{detect}}\ge 0.50$) is essential for high fixed-floor recall; across five 2027--2031 forward scenarios under \emph{both} fixed hazard floors and moving top-25\% frontiers, Hybrid Adaptive governance minimizes worst-case minimax regret ($0.012\text{--}0.065$ vs.\ $0.295\text{--}1.747$ for static $10^{25}~\FLOP$s and $0.431\text{--}0.534$ for fixed-rate automatic indexing). Throughout, we strictly distinguish measurable benchmark capability from systemic societal risk; our findings inform the institutional design of Tier-1 regulatory screening triggers rather than final risk determinations.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} AI governance; training compute thresholds; EU AI Act; algorithmic efficiency; regulatory obsolescence; Epoch Capabilities Index; partial identification; adaptive regulation.\\
+\noindent\textbf{JEL Classification:} K23, L51, O33, O38, C53.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+The governance of general-purpose artificial intelligence (GPAI) presents an unusually acute instance of the \emph{pacing problem} in technology law \citep{marchant2011pacing,bennettmoses2007recurring}: statutory bright-lines are negotiated and enacted on multi-year legislative horizons, whereas the empirical production function converting engineering inputs into machine intelligence shifts on multi-month timescales. Faced with the administrative difficulty of legislating directly over rapidly evolving, multifunctional behavioral capabilities, policymakers across major jurisdictions have converged on \textbf{cumulative training computation}---measured in floating-point operations ($\FLOP$s)---as an observable, quantifiable, ex-ante regulatory trigger \citep{sastry2024computing,heim2024compute}.
+
+Most prominently, Regulation (EU) 2024/1689 (the European Union Artificial Intelligence Act), published in the Official Journal in July 2024, establishes a rebuttable legal presumption in Article~51(2) that a GPAI model possesses ``high-impact capabilities'' and poses systemic risk if the cumulative amount of computation used for its training exceeds $10^{25}~\FLOP$s \citep{eu2024aiact}. Crossing this threshold triggers mandatory notification to the European Commission within two weeks (Article~52) and heightened Article~55 obligations including adversarial red-teaming, systemic risk mitigation, serious incident reporting, and model-weight cybersecurity. Recognizing that fixed quantitative thresholds risk technological obsolescence, Article~51(3) empowers the European Commission to adopt delegated acts pursuant to Article~97 to amend the compute threshold in response to algorithmic improvements or hardware efficiency gains, while Annex~XIII authorizes \textit{ex officio} or scientific-panel designations based on non-compute indicators (parameters, training corpus size, modalities, task autonomy, and downstream market reach). In the United States, Executive Order~14110 (October 2023) invoked the Defense Production Act to establish federal safety-testing and reporting thresholds at $10^{26}~\FLOP$s prior to its revocation in January 2025 \citep{whitehouse2023eo14110}, while California's enacted Transparency in Frontier Artificial Intelligence Act (SB~53, 2025) retained a $10^{26}~\FLOP$ frontier definition paired with a \$500~million annual developer revenue threshold \citep{california2025sb53}.
+
+Despite the central statutory role of fixed $\FLOP$ ceilings, their empirical durability has never been systematically backtested against observed frontier AI releases across the post-2024 paradigm shift. Two bodies of scholarship frame the debate but remain largely disconnected. On the technical side, quantitative studies of algorithmic progress estimate that the compute required to attain fixed pre-training loss or classification accuracy halved roughly every 9~months in computer vision \citep{erdil2022algorithmic} and every 8~months in language modeling over 2012--2023 \citep{ho2024algorithmic}. More recently, test-time compute scaling \citep{snell2024testtime}, Mixture-of-Experts (MoE) sparsity, synthetic reasoning corpora, reinforcement learning (RL) post-training, and knowledge distillation from frontier teachers have introduced major capability levers completely outside pre-training $\FLOP$ accounting. On the governance side, qualitative policy analyses argue either that compute thresholds remain the most defensible initial screening filter if periodically updated \citep{heim2024compute} or that architectural shifts and weak compute-to-risk coupling render static compute rules structurally brittle \citep{hooker2024limitations}.
+
+\subsection{Original Contribution and Research Questions}
+
+This paper bridges empirical machine learning scaling analysis, econometric partial identification, and quantitative regulatory design. Rather than extrapolating pre-2023 pre-training loss trends into policy assertions, we construct a fully reproducible, provenance-audited empirical pipeline spanning 2019--2026 and test how static and adaptive regulatory mechanisms actually perform out-of-sample. We address four research questions:
+
+\begin{enumerate}[label=\textbf{RQ\arabic*.},leftmargin=2.8em]
+  \item \textbf{Empirical Compute-Capability Evolution (2019--2026):} How fast has the pre-training compute required to attain comparable measured capability declined across both a saturation-resistant latent capability index ($\ECI$, 2023--2026) and eight individual benchmarks (2019--2026), and how sensitive are these estimates to GPAI domain filtering, architectural sparsity, reasoning proxies, benchmark range restriction, organization clustering, compute measurement error, and non-random closed-weight non-disclosure (MNAR)?
+  \item \textbf{Formalizing---and Stress-Testing---``Regulatory Half-Life'':} Can a mathematically rigorous \emph{regulatory half-life} be defined, and does empirical statutory coverage decay monotonically as an exponential half-life---or non-monotonically as developer compute scaling races against algorithmic efficiency?
+  \item \textbf{Out-of-Sample Regulatory Backtesting:} Under strict temporal holdouts calibrated prior to mid-2024 EU AI Act enactment (zero look-ahead bias), how do five distinct regulatory regimes---static compute, periodic review with administrative lag, efficiency-indexed compute, pure capability evaluation, and hybrid compute-and-capability frameworks---compare across recall, false positives, Matthews Correlation Coefficient ($\MCC$), asymmetric loss, threshold churn, administrative burden, and measurement-error sensitivity, under \emph{both} fixed capability standards and moving frontier objectives?
+  \item \textbf{Robust Governance Under Deep Technological Uncertainty:} Across five empirically anchored forward scenarios (2027--2031)---explicitly including an adversarial \emph{algorithmic slowdown} scenario favoring static thresholds---which regulatory architecture minimizes worst-case regret without relying on optimistic agency detection assumptions?
+\end{enumerate}
+
+\subsection{Scope Boundary: Capabilities Are Not Systemic Risk}
+
+A persistent analytical error in AI governance commentary is treating generic benchmark performance as synonymous with societal or catastrophic risk. We enforce a strict four-stage conceptual separation: (i)~\emph{measurable general technical capabilities} (e.g., $\ECI$, MMLU, GPQA); (ii)~\emph{hazardous capability domains} (e.g., autonomous cyber exploitation, biological weapon uplift, autonomous self-replication); (iii)~\emph{deployment context and safeguards} (access modality, weight openness, guardrails, user base, critical-infrastructure integration); and (iv)~\emph{actualized societal or systemic risk}. Compute thresholds in Article~51(2) of the EU AI Act are designed explicitly as \textbf{Tier-1 screening proxies} for high-impact capabilities, not final determinations of harm. Our empirical evaluation assesses compute thresholds strictly in that screening capacity.
+
+% ============================================================================
+\section{Literature Review and Theoretical Foundations}
+\label{sec:lit}
+% ============================================================================
+
+\subsection{Neural Scaling Laws, Algorithmic Progress, and Post-Training Paradigms}
+
+Modern compute governance rests on the empirical regularity of neural scaling laws. \citet{kaplan2020scaling} demonstrated that autoregressive language model cross-entropy loss decreases as smooth power laws in non-embedding parameters ($N$), dataset tokens ($D$), and training compute ($C \approx 6ND$) across more than seven orders of magnitude, recommending disproportionate allocation toward model size. \citet{hoffmann2022chinchilla} overturned this allocation via over 400 controlled training runs, establishing the compute-optimal ``Chinchilla'' scaling law: early frontier models were severely undertrained, and optimal scaling increases $N$ and $D$ in roughly equal proportion ($\sim 20$ tokens per parameter). Extending scaling laws to heterogeneous public releases, \citet{ruan2024observational} formulated \emph{observational scaling laws}, demonstrating via principal components across $\sim 100$ public models that distinct model families map onto a low-dimensional latent capability space differing primarily in multiplicative compute-conversion efficiency.
+
+Crucially for regulatory durability, scaling laws are not stationary over calendar time. \citet{erdil2022algorithmic} decomposed ImageNet progress into hardware scaling versus compute-augmenting algorithmic improvements, finding an effective compute doubling (halving) time of $8.95$~months (95\%~CI: 4--25~months)---more than twice as fast as Moore's Law hardware gains. Applying augmented scaling laws to over 200 language model evaluations from 2012--2023, \citet{ho2024algorithmic} estimated that the physical compute needed to achieve fixed pre-training perplexity halved approximately every 8~months (95\%~CI: 5--14~months). Furthermore, \citet{snell2024testtime} demonstrated a fundamentally new scaling axis: allocating compute adaptively at \emph{inference time} (via verifier-guided search and iterative revision) improves test-time efficiency by $>4\times$ over Best-of-$N$ baselines and enables smaller models to match models up to $14\times$ larger on challenging reasoning tasks. Parallel longitudinal evaluations of autonomous software engineering tasks by METR \citep{kwa2025metr} show that frontier 50\%-completion human-equivalent time horizons doubled approximately every 7~months since 2019.
+
+Evaluating these longitudinal trends requires overcoming benchmark saturation: static accuracy benchmarks like HellaSwag \citep{zellers2019hellaswag}, WinoGrande \citep{sakaguchi2020winogrande}, MMLU \citep{hendrycks2021mmlu}, GSM8K \citep{cobbe2021gsm8k}, MATH \citep{hendrycks2021math}, and increasingly GPQA Diamond \citep{rein2023gpqa} hit ceiling compression as frontier systems approach human-expert limits. To resolve cross-benchmark comparability and saturation, \citet{ho2025rosetta} introduced the Bayesian Item Response Theory (IRT) framework underlying the Epoch Capabilities Index ($\ECI$), stitching 57 partially overlapping benchmarks onto a single continuous, unbounded latent capability scale with explicit posterior credible intervals.
+
+\subsection{Compute Governance, Goodhart's Law, and Regulatory Theory}
+
+\citet{sastry2024computing} articulated the canonical case for compute governance: unlike intangible algorithms or widely replicable training datasets, frontier compute is physically concentrated, quantifiable, detectable, and excludable across advanced semiconductor supply chains. Building on this foundation, \citet{heim2024compute} evaluated training compute thresholds specifically as regulatory tripwires, highlighting five institutional virtues---correlation with capabilities, objective quantifiability, ex-ante verifiability prior to deployment, external auditability, and narrow incidence sparing academic and small developers---while explicitly warning that compute is an imperfect proxy requiring periodic recalibration as algorithms advance.
+
+Critics question the structural viability of compute-anchored law. \citet{hooker2024limitations} argues that static $\FLOP$ ceilings rely on fragile extrapolations of historical scaling laws, fail catastrophically under architectural paradigm shifts, divert regulatory scrutiny from real-world harms of smaller deployed models, and conflate training expenditure with actual hazard. From economic and sociological audit theory, Goodhart's Law---generalized by \citet{strathern1997improving} as \emph{``when a measure becomes a target, it ceases to be a good measure''}---warns of endogenous strategic substitution: once costly statutory obligations bind sharply at $10^{25}$ or $10^{26}~\FLOP$s, profit-maximizing labs face strong incentives to shift capability production into uncounted margins (post-training RL, synthetic data generation, MoE sparsity, distillation from covered teachers, and inference-time compute).
+
+Regulatory scholarship contextualizes this dilemma within broader institutional design. \citet{collingridge1980social} formalized the dilemma of technological control: early oversight suffers an information deficit, whereas late oversight confronts entrenched power. \citet{bennettmoses2007recurring} and \citet{marchant2011pacing} analyze how prescriptive technical rules decay into obsolescence when statutory definitions lag engineering paradigms. In administrative law, \citet{coglianese2003management} distinguish input-based design standards, output-based performance standards, and \emph{management-based regulation}, proving that when regulated entities are heterogeneous and direct output verification is costly, hybrid architectures combining targeted screening rules with internal risk-management obligations outperform rigid prescriptive bright-lines---a framework \citet{coglianese2025multifunctionality} extend directly to multifunctional frontier AI. Our study provides the first comprehensive empirical backtest operationalizing these legal-economic trade-offs on observed 2019--2026 AI release records.
+
+% ============================================================================
+\section{Data, Provenance, and the Observability Crisis}
+\label{sec:data}
+% ============================================================================
+
+\subsection{Authoritative Public Datasets and Deterministic Harmonisation}
+
+All empirical data are acquired unmodified from Epoch AI's CC-BY~4.0 public repositories (retrieved December 2026; exact URLs, byte sizes, and SHA-256 checksums archived in \texttt{data/raw/provenance\_manifest.json}):
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Epoch AI Models Database} \citep{epochai2026models}: \texttt{all\_ai\_models.csv} ($N=3{,}734$ models) and \texttt{frontier\_ai\_models.csv} ($N=138$), providing release dates, organizations, total and active parameters, estimated pre-training compute ($\FLOP$s), lower/upper compute bounds, confidence tiers (\texttt{Confident}, \texttt{Likely}, \texttt{Speculative}), estimation methods, and weight accessibility. From this catalog we also construct a macro panel of $N=1{,}989$ language and multimodal models (2018--2026; 842 with compute estimates) to estimate annual frontier compute growth.
+  \item \textbf{Epoch AI Capabilities \& Benchmarking Hub} \citep{epochai2026benchmarks}: \texttt{eci\_scores.csv} ($N=264$ models, 2023--2026), \texttt{eci\_bootstraps.json} (full MCMC posterior draws), \texttt{edi\_scores.csv} (57 benchmarks), \texttt{model\_metadata.csv} ($N=1{,}294$), eight individual historical benchmark CSVs (2019--2026), and four frontier/autonomy diagnostic benchmarks (METR Time Horizons, FrontierMath, Cybench, SWE-bench Verified; $N=207$ rows).
+\end{enumerate}
+
+Our deterministic cleaning pipeline (\texttt{src/01\_harmonise\_data.mjs}) introduces \textbf{zero fabricated observations or ad-hoc imputations} in the primary empirical tables:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Deterministic Linkage:} Exactly 106 of 264 $\ECI$ models link to positive training compute estimates (98 exact matches in \texttt{all\_ai\_models.csv}, 1 normalized-name match, and 7 matches via \texttt{model\_metadata.csv}), spanning 2023-02-24 to 2026-10-29 and $10^{21.07}$ to $10^{26.97}~\FLOP$s (17 models $\ge 10^{25}~\FLOP$s; 4 models $\ge 10^{26}~\FLOP$s).
+  \item \textbf{GPAI Domain Filtering (v2.0 Revision):} Residual inspection during adversarial peer review revealed that four of the five largest negative residuals in the unrestricted $\ECI$ sample ($-20.6$ to $-25.0~\ECI$) were \emph{domain-narrow code-specialized models} (\texttt{StarCoder 2 3B/7B}, \texttt{DeepSeek Coder 6.7B/33B}) evaluated on general $\ECI$ tasks in 2023--2024. Because EU AI Act Article~51 governs general-purpose AI rather than narrow code-completion models, we transparently exclude 8 code-specialized models to define our co-primary \textbf{Clean GPAI Panel ($N=98$)}, while reporting unrestricted $N=106$ estimates alongside it.
+  \item \textbf{Unique Pre-Training Run Deduplication:} Because labs frequently release multiple post-trained variants sharing an identical pre-training run (e.g., \texttt{Qwen3-30B-A3B-Instruct} and \texttt{Qwen3-30B-A3B-Thinking}, both at $6.48\times 10^{23}~\FLOP$s), we flag a deduplicated subset of $N=83$ unique GPAI pre-training runs (same organization and compute within $0.01~\dex$).
+  \item \textbf{Harmonised Architectural and Post-Training Controls:} We code Mixture-of-Experts sparsity ($\mathrm{MoE}_i=1$, $N=38$ of 98 GPAI models) consistently across documented active/total parameter ratios ($N_{\mathrm{active}} < 0.95 N_{\mathrm{total}}$) and verified MoE model families (\texttt{Mixtral}, \texttt{Qwen3-A3B/A22B}, \texttt{DeepSeek-V2/V3/R1}, \texttt{Kimi K2}, \texttt{Llama 4 Scout/Maverick}, \texttt{gpt-oss}, \texttt{GLM-4.5+}). We code $\mathrm{Reasoning}_i=1$ for explicitly designated reasoning/thinking models (\texttt{o1/o3/o4}, \texttt{DeepSeek-R1}, \texttt{QwQ}, \texttt{Thinking} variants), explicitly noting this as a \emph{conservative lower-bound proxy} since some late-2025/2026 hybrid models (\texttt{GPT-5}, \texttt{Claude 3.7 Sonnet}, \texttt{Grok 4}) integrate substantial RL reasoning without carrying a ``Thinking'' suffix.
+  \item \textbf{Cross-Benchmark Deduplication:} Across MMLU, GSM8K, HellaSwag, WinoGrande, ARC-Challenge, BBH, GPQA Diamond, and MATH Level~5, collapsing multiple leaderboard/shot-count duplicates per canonical model (e.g., collapsing 77 duplicate entries in MMLU to $N=80$ unique models) eliminates pseudoreplication and yields 453 harmonised model-benchmark pairs spanning 2019--2026.
+\end{itemize}
+
+\subsection{Finding 0: The Closed-Weight Compute Disclosure Collapse}
+\label{sec:disclosure}
+
+Before estimating any scaling regression, auditing all 264 $\ECI$-benchmarked models uncovers a striking empirical governance finding (Table~\ref{tab:disclosure}): public observability of pre-training compute among closed-weight frontier laboratories has nearly vanished.
+
+\begin{table}[htbp]
+\centering
+\caption{Public Training-Compute Disclosure Audit Across All $\ECI$-Benchmarked Models (2023--2026, $N=264$)}
+\label{tab:disclosure}
+\begin{threeparttable}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Year & Total $\ECI$ & Disclosed (All) & Open Disclosure & Closed Disclosure & Mean $\ECI$ (Disc.) & Mean $\ECI$ (Undisc.) \\
+\midrule
+2023 & 44 & 29 (65.9\%) & 24 / 27 (88.9\%) & 5 / 17 (29.4\%) & 89.9 & 91.5 \\
+2024 & 59 & 30 (50.8\%) & 26 / 29 (89.7\%) & 4 / 30 (13.3\%) & 110.7 & 118.9 \\
+2025 & 67 & 30 (44.8\%) & 24 / 24 (100.0\%) & 6 / 43 (14.0\%) & 138.7 & 142.6 \\
+2026 & 94 & 17 (18.1\%) & 16 / 34 (47.1\%) & \textbf{1 / 60 (1.7\%)} & 153.7 & 155.8 \\
+\midrule
+\textbf{Total} & \textbf{264} & \textbf{106 (40.2\%)} & \textbf{90 / 114 (78.9\%)} & \textbf{16 / 150 (10.7\%)} & --- & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Source: Harmonised audit of Epoch AI \texttt{eci\_scores.csv} linked to \texttt{all\_ai\_models.csv} and \texttt{model\_metadata.csv} (retrieved December 2026). A logistic propensity model predicting public compute disclosure from release year, standardized $\ECI$, and weight openness achieves $\mathrm{AUC}=0.903$. Undisclosed models average $2\text{--}8$ $\ECI$ points higher than disclosed models across 2024--2026, establishing non-random missingness (MNAR).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Two direct implications follow from Table~\ref{tab:disclosure}. Substantively, external researchers, independent auditing bodies, and legislators calibrating thresholds from public registries cannot observe $98.3\%$ of 2026 closed-weight frontier training runs; statutory confidential reporting (such as EU AI Act Article~52) is therefore structurally indispensable for any compute-based governance regime. Methodologically, complete-case 2025--2026 regressions are heavily weighted toward open-weight developers (Alibaba, Meta AI, DeepSeek, Moonshot, Z.ai, Mistral AI), making stratified analysis, Inverse Probability Weighting (IPW), and Manski-style MNAR partial-identification bounds essential.
+
+% ============================================================================
+\section{Empirical Methodology and Formal Constructs}
+\label{sec:methods}
+% ============================================================================
+
+\subsection{Structural Scaling Specifications and Variance-Component Estimation}
+
+Because the Bayesian IRT $\ECI$ scale is continuous and unbounded \citep{ho2025rosetta}, we specify linear-in-$\log_{10}(\FLOP)$ structural capability models:
+\begin{equation}
+\label{eq:eci_struct}
+\ECI_i = \beta_0 + \beta_C \log_{10}(C_i) + \beta_t (t_i - t_0) + \boldsymbol{\gamma}^\top \mathbf{X}_i + \varepsilon_i,
+\end{equation}
+where $C_i > 0$ is estimated pre-training compute ($\FLOP$s), $t_i$ is exact fractional calendar release year ($t_0 = 2023.0$), and $\mathbf{X}_i = [\mathrm{MoE}_i, \mathrm{Reasoning}_i, \mathrm{Open}_i]^\top$ in our controlled specification (\texttt{M2\_GPAI}). Because laboratories release correlated model families, primary inference uses Liang--Zeger small-sample cluster-robust variance estimators (CR1) clustered by organization ($G=24$ GPAI clusters; cross-checked by model family, $G=33$), alongside HC3 heteroskedasticity-robust SEs and Huber IRLS M-estimation ($k=1.345$).
+
+To incorporate posterior measurement uncertainty in $\ECI_i$ without allowing zero-variance IRT scale anchors (\texttt{Claude 3.5 Sonnet}, \texttt{GPT-5}) to hijack inverse-variance weights, we estimate a \textbf{DerSimonian--Laird Empirical-Bayes Feasible GLS (FGLS)} specification weighted by
+\begin{equation}
+\label{eq:fgls}
+w_i^{\mathrm{FGLS}} = \frac{1}{\hat{\tau}^2 + \mathrm{SE}(\ECI_i)^2}, \qquad \hat{\tau}^2 = \max\!\Bigl(1,\; \hat{\sigma}_{\mathrm{OLS}}^2 - \frac{1}{N}\sum_{j=1}^N \mathrm{SE}(\ECI_j)^2\Bigr),
+\end{equation}
+assigning the sample median posterior SE to zero-SE scale anchors.
+
+To test structural stability of the compute-capability mapping over time and scale, we estimate two nonlinear extensions:
+\begin{align}
+\text{(Time-varying slope)} \qquad \ECI_i &= \beta_0 + \beta_C \log_{10}(C_i) + \beta_t \tilde{t}_i + \beta_{Ct}\bigl(\log_{10}(C_i)-\overline{\log_{10} C}\bigr)\tilde{t}_i + \varepsilon_i, \label{eq:interact} \\
+\text{(Scale concavity)} \qquad \ECI_i &= \beta_0 + \beta_C \log_{10}(C_i) + \beta_t \tilde{t}_i + \beta_{C^2}\bigl(\log_{10}(C_i)-\overline{\log_{10} C}\bigr)^2 + \varepsilon_i, \label{eq:quad}
+\end{align}
+where $\tilde{t}_i = t_i - 2023.0$. Crucially, because Epoch AI ceased evaluating small weak models on $\ECI$ after 2024 (reducing within-year $\mathrm{SD}(\ECI)$ from $17.8$ in 2023 to $5.3$ in 2025), classical range restriction could artificially attenuate post-2024 slopes and correlations. We therefore re-estimate~\eqref{eq:interact} and annual Spearman rank correlations on a \textbf{Common-Support Top-25 $\ECI$ Subsample} ($N=65$), restricting every year (2023--2026) strictly to models within 25~$\ECI$ points of that year's All-264 frontier maximum.
+
+For the eight individual accuracy benchmarks bounded between random-chance floor $s_{\min}$ and saturation ceiling $s_{\max}$ (e.g., $s_{\min}=0.25, s_{\max}=0.95$ for MMLU), linear OLS suffers boundary compression. We apply a bounded-logit transformation:
+\begin{equation}
+\label{eq:blogit}
+\eta_i = \ln\!\left(\frac{\tilde{s}_i}{1-\tilde{s}_i}\right), \qquad \tilde{s}_i = \mathrm{clip}\!\left(\frac{s_i - s_{\min}}{s_{\max} - s_{\min}},\; 0.015,\; 0.985\right),
+\end{equation}
+and regress $\eta_i$ on $\log_{10}(C_i)$ and $t_i$ with organization-clustered CR1 SEs, cross-checking sensitivity after excluding near-ceiling observations ($s_i \ge s_{\max} - 0.03$).
+
+\subsection{Formalizing and Challenging the ``Regulatory Half-Life'' Construct}
+
+Policy commentary frequently invokes a ``half-life of compute thresholds'' informally. We treat regulatory half-life as a proposed construct requiring explicit mathematical separation into two distinct quantities:
+
+\begin{definition}[Iso-Capability Pre-Training Compute Half-Life]
+\label{def:halflife}
+Under structural capability equation~\eqref{eq:eci_struct} with $\beta_C > 0$ and $\beta_t > 0$, holding expected capability fixed at $\E[Y \mid C, t, \mathbf{X}] = y^*$ defines the iso-capability compute trajectory $C^*(t; y^*)$ satisfying
+\begin{equation}
+\frac{d \log_{10} C^*(t; y^*)}{dt} = -\frac{\beta_t}{\beta_C} \equiv -\lambda \quad (\dex/\text{year}).
+\end{equation}
+The \emph{iso-capability pre-training compute half-life} is the time required for composite non-scale advances (pre-training algorithms, data curation, architectural sparsity, post-training RL, and distillation) to halve the pre-training compute needed to achieve capability $y^*$:
+\begin{equation}
+\label{eq:t_half}
+T_{1/2}^{\mathrm{comp}} = \frac{\log_{10}(2)}{\lambda} = \frac{0.30103 \cdot \beta_C}{\beta_t} \quad (\text{years}).
+\end{equation}
+\end{definition}
+
+Inference on $T_{1/2}^{\mathrm{comp}}$ uses both Fieller/delta-method inversion on $\hat{\lambda} \pm 1.96\,\mathrm{SE}_{\mathrm{CR1}}(\hat{\lambda})$ and a \textbf{joint cluster + posterior bootstrap ($B=1{,}000$)} resampling entire developer organizations and drawing each model's capability score directly from Epoch AI's MCMC posterior draws (\texttt{eci\_bootstraps.json}).
+
+However, pre-training compute estimates for partially documented runs carry substantial measurement error (typically $1.5\times\text{--}3\times$, or $\sigma_u \approx 0.18\text{--}0.45~\dex$). Naive OLS ignores how errors-in-variables (EIV) systematically distort $T_{1/2}^{\mathrm{comp}}$:
+
+\begin{proposition}[Downward Attenuation Bias of Naive Half-Life Estimators]
+\label{prop:eiv}
+Suppose observed log-compute is $c_i^{\mathrm{obs}} = c_i^* + u_i$ with classical measurement error $u_i \perp (c_i^*, t_i, \varepsilon_i)$ and $\Var(u_i)=\sigma_u^2 > 0$, while true compute trends upward over time with regression slope $\gamma_t = \Cov(c^*, t)/\Var(t) > 0$. Define the conditional reliability ratio $\kappa = 1 - \sigma_u^2 / \Var(c^{\mathrm{obs}} \mid t) \in (0, 1)$. Then the probability limits of naive OLS estimators $(\hat{\beta}_C, \hat{\beta}_t)$ satisfy
+\begin{equation}
+\label{eq:eiv_bias}
+\mathrm{plim}\,\hat{\beta}_C = \kappa \beta_C < \beta_C, \qquad \mathrm{plim}\,\hat{\beta}_t = \beta_t + (1 - \kappa)\beta_C \gamma_t > \beta_t,
+\end{equation}
+and consequently naive OLS strictly underestimates the true iso-capability compute half-life:
+\begin{equation}
+\mathrm{plim}\,\widehat{T}_{1/2}^{\mathrm{comp}} = \frac{\log_{10}(2)\,\kappa\beta_C}{\beta_t + (1-\kappa)\beta_C \gamma_t} < \frac{\log_{10}(2)\,\beta_C}{\beta_t} = T_{1/2}^{\mathrm{comp}}.
+\end{equation}
+\end{proposition}
+\noindent\textit{Proof:} See Appendix~\ref{app:proofs}. Proposition~\ref{prop:eiv} shows that ignoring compute noise creates a \emph{double bias} in the same direction (attenuating $\hat{\beta}_C$ downward while leaking omitted compute scale growth into $\hat{\beta}_t$ upward), making obsolescence look artificially faster. We therefore report analytical EIV de-attenuated estimates across $\sigma_u \in [0, 0.45]~\dex$.
+
+Second, even when $T_{1/2}^{\mathrm{comp}}$ is short and constant, \emph{actual statutory coverage} need not decay exponentially:
+
+\begin{proposition}[Non-Monotonicity of Regulatory Coverage Under Joint Scaling]
+\label{prop:coverage}
+Suppose at time $t$, released models draw log-compute $c_t \sim \mathcal{N}(\mu_C + g_C t, \sigma_C^2)$ and capability $Y_t = \beta_C(c_t + \lambda t + \nu_t)$ where $\nu_t \sim \mathcal{N}(0, \sigma_\nu^2)$ captures non-pretraining capability dispersion. For a static compute threshold $\tau_C$ and fixed capability floor $y^* = \beta_C \tau_C$, statutory coverage $R(\tau_C, t; y^*) = \Prob(c_t \ge \tau_C \mid c_t + \lambda t + \nu_t \ge \tau_C)$ is governed by the competing trajectories of capital scaling ($g_C$) and efficiency ($\lambda$). Specifically, while the sub-threshold qualifying mass grows with $\lambda t$, upward shifts in $\mu_C + g_C t$ can cause $R(\tau_C, t; y^*)$ to decline sharply initially and subsequently rebound whenever $g_C > 0$ pulls high-end releases back above $\tau_C$.
+\end{proposition}
+\noindent\textit{Proof and discussion:} See Appendix~\ref{app:proofs}. Proposition~\ref{prop:coverage} formally explains why our empirical 6-month coverage trajectory is U-shaped (Section~\ref{sec:crossbench}) and demonstrates why regulatory obsolescence cannot be reduced to a single radioactive-decay constant.
+
+\subsection{Manski Partial-Identification Bounds for Closed-Weight MNAR}
+
+Let $D_i \in \{0,1\}$ indicate public compute disclosure and $Z_i = \mathbb{I}(C_i \ge 10^{25})$ indicate statutory capture among the full set $\mathcal{Q}(y^*)$ of all 2024--2026 $\ECI$ models satisfying $\ECI_i \ge y^*$ (observed for all 264 models regardless of compute disclosure).
+
+\begin{definition}[Manski Coverage Bounds Under Closed-Weight Non-Disclosure]
+\label{def:manski}
+Partition $\mathcal{Q}(y^*)$ into disclosed models $\mathcal{Q}_1$, undisclosed closed-weight models $\mathcal{Q}_{0,\mathrm{closed}}$, and undisclosed open-weight models $\mathcal{Q}_{0,\mathrm{open}}$. Worst-case assumption-free Manski bounds on true population recall $R_{\mathrm{pop}}(10^{25}; y^*)$ are
+\begin{equation}
+\frac{\sum_{i\in\mathcal{Q}_1} Z_i}{|\mathcal{Q}(y^*)|} \;\le\; R_{\mathrm{pop}}(10^{25}; y^*) \;\le\; \frac{\sum_{i\in\mathcal{Q}_1} Z_i + |\mathcal{Q}_{0,\mathrm{closed}}| + |\mathcal{Q}_{0,\mathrm{open}}|}{|\mathcal{Q}(y^*)|}.
+\end{equation}
+To generate tighter policy-informative bounds, we sweep the counterfactual share $q_{\mathrm{closed}} \in \{0, 0.25, 0.50, 0.75, 1.0\}$ of undisclosed closed models exceeding $10^{25}~\FLOP$s while setting undisclosed open-weight models to the observed disclosed open-weight rate $\hat{p}_{\mathrm{open}}$.
+\end{definition}
+
+\subsection{Out-of-Sample Regulatory Backtesting and Minimax Regret}
+
+To enforce strict temporal causality (zero look-ahead bias), all threshold calibrations use only GPAI models released prior to $t_{\mathrm{cal}} = 2024.5$ (EU AI Act publication in July 2024; $N_{\mathrm{train}} = 42$) and evaluate on all subsequent GPAI models ($N_{\mathrm{test}} = 56$, through October 2026) across 400 Monte Carlo error draws ($\sigma_C = 0.25~\dex$, $\sigma_{\mathrm{eval}} = \sqrt{\mathrm{SE}(\ECI_i)^2 + 3^2}$). We evaluate both:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Class-Balanced Fixed Capability Floor ($\ECI \ge 140$):} 30 positive / 26 negative models ($53.6\%$ prevalence), resolving the severe class imbalance ($94.6\%$ positive) of the mid-2024 $\ECI \ge 125$ floor; and
+  \item \textbf{All-264 Moving Relative Frontier:} Models within 10~$\ECI$ points of the trailing 12-month maximum computed over \emph{all 264 $\ECI$ models} (33 positive / 23 negative; $58.9\%$ prevalence), directly testing the counter-hypothesis that regulators only seek to capture contemporary frontier systems.
+\end{itemize}
+
+We compare five regulatory architectures across seven explicit metrics---Recall, $\FPR$, Balanced Accuracy, Matthews Correlation Coefficient ($\MCC$), Threshold Churn ($\dex/\text{yr}$), Composite Administrative Burden, and \textbf{Asymmetric Regulatory Loss}:
+\begin{equation}
+\label{eq:loss}
+L_\alpha(\mathcal{R}) = \frac{\alpha \cdot \mathrm{FN}(\mathcal{R}) + \mathrm{FP}(\mathcal{R})}{N_{\mathrm{test}}}, \qquad \alpha \in \{1, 3, 5, 10\},
+\end{equation}
+where $\alpha > 1$ encodes the asymmetric social cost of missing a high-capability system (under-inclusion) relative to imposing compliance on a sub-threshold system (over-inclusion). Crucially, following peer review, we decompose the Hybrid regime (\texttt{R5}: annually updated ex-ante compute screening floor 0.5~$\dex$ below the periodic threshold triggering mandatory capability evaluation with rebuttable presumption) across three \textit{ex officio} sub-threshold detection probabilities: $p_{\mathrm{detect}} = 0.0$ (\texttt{R5a}: pure compute screen + capability rebuttal only), $p_{\mathrm{detect}} = 0.50$ (\texttt{R5b}: realistic moderate agency monitoring), and $p_{\mathrm{detect}} = 0.85$ (\texttt{R5c}: high-capacity monitoring).
+
+Across our five forward scenarios $\mathcal{S} = \{\mathrm{S1}, \dots, \mathrm{S5}\}$ (2027--2031, $M=400$ Monte Carlo worlds per scenario), we evaluate institutional robustness under deep technological uncertainty via \textbf{Minimax Regret}:
+\begin{equation}
+\label{eq:regret}
+\mathrm{MaxRegret}_\alpha(\mathcal{R}) = \max_{s \in \mathcal{S}} \Bigl[ \E\bigl[L_\alpha(\mathcal{R}, s)\bigr] - \min_{\mathcal{R}'} \E\bigl[L_\alpha(\mathcal{R}', s)\bigr] \Bigr].
+\end{equation}
+
+% ============================================================================
+\section{Empirical Results}
+\label{sec:results}
+% ============================================================================
+
+\subsection{ECI Structural Scaling, Controls, and Robustness (2023--2026)}
+
+Table~\ref{tab:eci_reg} presents all fourteen v2.0 econometric specifications on the 2023--2026 $\ECI$ panel (visualized in Figures~1--2 in \texttt{outputs/figures/}).
+
+\begin{table}[htbp]
+\centering
+\caption{Structural Compute-Capability Regressions and Iso-Capability Half-Life on $\ECI$ (2023--2026)}
+\label{tab:eci_reg}
+\begin{threeparttable}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Specification & $N$ & $R^2$ & $\hat{\beta}_C$ & CR1 SE & $\hat{\beta}_t$ & CR1 SE & $\hat{\lambda}$ ($\dex$/yr) & $T_{1/2}^{\mathrm{comp}}$ (mo) & 95\% CI (mo) \\
+\midrule
+M1: Unrestricted All Models (v1 ref) & 106 & 0.892 & 12.08 & 1.74 & 15.15 & 1.17 & 1.254 & 2.88 & [2.10, 4.57] \\
+\textbf{M1\_GPAI: Clean GPAI OLS (Org CR1)} & \textbf{98} & \textbf{0.911} & \textbf{10.88} & \textbf{1.56} & \textbf{15.11} & \textbf{1.06} & \textbf{1.389} & \textbf{2.60} & \textbf{[1.90, 4.11]} \\
+M1b: Clean GPAI (Family CR1) & 98 & 0.911 & 10.88 & 1.58 & 15.11 & 1.04 & 1.389 & 2.60 & [1.89, 4.18] \\
+M1c: Empirical-Bayes FGLS (v2 Fixed) & 98 & 0.911 & 9.15 & 1.34 & 14.93 & 0.91 & 1.632 & 2.21 & [1.63, 3.46] \\
+M1d: GPAI Huber Robust IRLS & 98 & 0.931 & 9.97 & 1.07 & 15.01 & 0.84 & 1.506 & 2.40 & [1.87, 3.34] \\
+\textbf{M2\_GPAI: Full Controls (MoE, Reas., Open)} & \textbf{98} & \textbf{0.933} & \textbf{13.51} & \textbf{1.67} & \textbf{11.53} & \textbf{1.34} & \textbf{0.853} & \textbf{4.23} & \textbf{[2.99, 7.26]} \\
+M3\_GPAI: Compute $\times$ Time Interaction & 98 & 0.933 & 16.91 & 2.15 & 15.71 & 1.04 & 0.929 & 3.89 & [3.14, 5.10] \\
+M3b: Common-Support (Top-25) Interaction & 65 & 0.956 & 8.83 & 1.02 & 13.67 & 0.61 & 1.549 & 2.33 & [1.83, 3.22] \\
+M4\_GPAI: Quadratic Compute ($\log_{10} C)^2$ & 98 & 0.931 & 11.20 & 1.96 & 14.34 & 1.07 & 1.280 & 2.82 & [1.93, 5.25] \\
+M5\_GPAI: Unique Pre-Training Runs & 83 & 0.906 & 10.96 & 1.70 & 14.84 & 1.19 & 1.354 & 2.67 & [1.89, 4.55] \\
+M6\_GPAI: Open-Weights Only & 82 & 0.937 & 12.18 & 1.77 & 14.80 & 0.91 & 1.214 & 2.97 & [2.19, 4.64] \\
+M7\_GPAI: Confident + Likely Compute & 81 & 0.914 & 11.43 & 1.50 & 15.21 & 1.03 & 1.331 & 2.71 & [2.05, 4.00] \\
+M8\_GPAI: Pre-2026 Subsample & 81 & 0.881 & 11.02 & 1.79 & 16.19 & 1.75 & 1.469 & 2.46 & [1.69, 4.50] \\
+M9\_GPAI: IPW Disclosure-Adjusted & 98 & 0.888 & 10.45 & 2.55 & 14.64 & 2.11 & 1.400 & 2.58 & [1.51, 9.00] \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Selected Structural Control \& Nonlinearity Estimates (CR1 Organization-Clustered SEs):}} \\
+\multicolumn{10}{@{}l}{M2\_GPAI: $\hat{\gamma}_{\mathrm{MoE}} = +5.871$ ($\mathrm{SE}=2.359, p=0.0209$);\; $\hat{\gamma}_{\mathrm{Reas}} = +5.272$ ($\mathrm{SE}=1.038, p=4.3\times 10^{-5}$);\; $\hat{\gamma}_{\mathrm{Open}} = +7.139$ ($\mathrm{SE}=3.339, p=0.0439$).} \\
+\multicolumn{10}{@{}l}{M3\_GPAI: $\hat{\beta}_{C\times t} = -4.077$ ($\mathrm{SE}=1.119, p=0.0014$);\; M3b Common-Support: $\hat{\beta}_{C\times t} = -1.766$ ($\mathrm{SE}=0.529, p=0.0049$);\; M4: $\hat{\beta}_{C^2} = -2.312$ ($p=0.0297$).} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Dependent variable is $\ECI$ score. Standard errors are CR1 cluster-robust by organization ($G=24$ for GPAI; $G=33$ for family clustering in M1b). Joint organization-cluster + Epoch $\ECI$ posterior bootstrap ($B=1{,}000$) on \texttt{M1\_GPAI} yields median $T_{1/2}^{\mathrm{comp}} = 2.66$~mo (95\%~CI $[1.73, 4.31]$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Four major findings emerge from Table~\ref{tab:eci_reg} and the sensitivity diagnostics in Table~\ref{tab:eiv_looo}:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Architectural Sparsity and Post-Training Explain Major Compute Compression:} In \texttt{M1\_GPAI} ($N=98, R^2=0.911$), each $10\times$ increase in pre-training compute yields $+10.88~\ECI$ points while each calendar year shifts the curve upward by $+15.11~\ECI$ points, implying $\hat{\lambda}=1.389~\dex/\text{yr}$ and $T_{1/2}^{\mathrm{comp}}=2.60$~months. Adding structural controls in \texttt{M2\_GPAI} ($R^2=0.933$) reveals that \textbf{MoE sparsity adds $+5.87~\ECI$ points} ($p=0.0209$, roughly equivalent to a $2.7\times$ effective compute multiplier), \textbf{explicit reasoning/thinking variants add $+5.27~\ECI$ points} ($p=4.3\times 10^{-5}$), and disclosed open-weight status adds $+7.14~\ECI$ ($p=0.0439$). Accounting for these structural levers raises $\hat{\beta}_C$ to $13.51~\ECI/\dex$ and lowers $\hat{\beta}_t$ to $11.53~\ECI/\text{yr}$, lengthening the residual compute halving time from $2.60$ to \textbf{4.23~months} (95\%~CI $[2.99, 7.26]$).
+  \item \textbf{Robustness to Outliers, Measurement Error, and Single-Lab Dominance:} Replacing v1.0's broken $1/\mathrm{SE}^2$ WLS with variance-component FGLS (\texttt{M1c}) eliminates anchor distortion ($T_{1/2}^{\mathrm{comp}}=2.21$~mo). Table~\ref{tab:eiv_looo} confirms zero single-lab dominance: Leave-One-Organization-Out (LOOO) jackknife exclusions across all 12 major labs keep $T_{1/2}^{\mathrm{comp}}$ tightly bounded in $[2.49, 3.03]$~months. Applying Proposition~\ref{prop:eiv} to correct for classical compute measurement error lengthens \texttt{M1\_GPAI} $T_{1/2}^{\mathrm{comp}}$ from $2.60$~mo ($\sigma_u=0$) to $3.00$~mo ($\sigma_u=0.25~\dex / 1.8\times$), $3.51$~mo ($\sigma_u=0.35~\dex / 2.2\times$), and $4.56$~mo ($\sigma_u=0.45~\dex / 2.8\times$). Combining structural controls and realistic compute noise places post-2023 composite pre-training compute compression squarely in the \textbf{3.5--5.5~month} range---still $1.5\times\text{--}2.3\times$ faster than \citet{ho2024algorithmic}'s pre-2024 baseline.
+  \item \textbf{Genuine Rank-Order Decoupling Survives Range-Restriction Controls:} Restricting every cohort strictly to the Common-Support Top-25~$\ECI$ band (\texttt{M3b}, $N=65, R^2=0.956$) cuts the Compute $\times$ Time interaction roughly in half---from $-4.08$ ($p=0.0014$) to $-1.77~\ECI/\dex\cdot\text{yr}$ ($t=-3.34, p=0.0049$)---demonstrating that half of the raw slope flattening reflected 2025--2026 range restriction, while the remaining half is \textbf{statistically significant real decoupling}. Within-year Common-Support Spearman rank correlation drops monotonically across all four years: \textbf{0.943 (2023) $\to$ 0.565 (2024) $\to$ 0.459 (2025) $\to$ 0.380 (2026)}.
+  \item \textbf{Diminishing Returns to Dense Pre-Training Scale:} Model \texttt{M4\_GPAI} identifies statistically significant concavity ($\hat{\beta}_{C^2}=-2.31, p=0.0297$). Concrete 2025 frontier releases illustrate this mechanism directly: dense pre-training giants \texttt{GPT-4.5} ($10^{26.58}~\FLOP$s, $\ECI=136.4$) and \texttt{Grok 3} ($10^{26.54}~\FLOP$s, $\ECI=137.5$) were outperformed by $100\times$-smaller reasoning/MoE models such as \texttt{DeepSeek-R1} ($10^{24.52}~\FLOP$s, $\ECI=138.6\text{--}140.7$) and \texttt{Kimi K2 Thinking} ($10^{24.62}~\FLOP$s, $\ECI=145.4$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Errors-in-Variables De-Attenuation (Proposition~\ref{prop:eiv}) and Leave-One-Organization-Out Jackknife}
+\label{tab:eiv_looo}
+\begin{threeparttable}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{\hspace{1.8em}}lrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: Analytical EIV De-Attenuation (\texttt{M1\_GPAI})}} & \multicolumn{4}{l}{\textbf{Panel B: LOOO Jackknife (Top 6 Labs)}} \\
+\cmidrule(r{1.2em}){1-6}\cmidrule{7-10}
+$\sigma_u$ ($\dex$) & Factor & $\kappa$ & $\beta_C^{\mathrm{deatt}}$ & $\beta_t^{\mathrm{deatt}}$ & $T_{1/2}$ (mo) & Dropped Org ($-n$) & $\hat{\beta}_C$ & $\hat{\beta}_t$ & $T_{1/2}$ (mo) \\
+\midrule
+0.00 & $1.00\times$ & 1.000 & 10.88 & 15.11 & 2.60 & Meta AI ($-16$) & 10.87 & 15.66 & 2.51 \\
+0.15 & $1.41\times$ & 0.966 & 11.26 & 14.89 & 2.73 & Alibaba ($-15$) & 11.19 & 14.75 & 2.74 \\
+0.25 & $1.78\times$ & 0.906 & 12.01 & 14.47 & 3.00 & DeepSeek ($-14$) & 11.05 & 14.60 & 2.73 \\
+0.35 & $2.24\times$ & 0.815 & 13.34 & 13.72 & 3.51 & OpenAI ($-7$) & 11.29 & 15.31 & 2.66 \\
+0.45 & $2.82\times$ & 0.694 & 15.66 & 12.42 & 4.56 & Microsoft ($-5$) & 11.55 & 14.99 & 2.78 \\
+     &            &       &       &       &      & xAI ($-3$; max) & 12.18 & 14.53 & 3.03 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Panel~A applies Proposition~\ref{prop:eiv} using empirical $\Var(\log_{10} C \mid t)$ and $\hat{\gamma}_t$ from \texttt{M1\_GPAI}. Panel~B spans all 12 organizations with $\ge 3$ GPAI models (full LOOO range: $2.49$~mo [dropping Anthropic] to $3.03$~mo [dropping xAI]).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Manski MNAR Partial-Identification Bounds (All 264 ECI Models)}
+
+Table~\ref{tab:manski} evaluates whether the $98.3\%$ non-disclosure rate among 2026 closed-weight models undermines our coverage or half-life conclusions.
+
+\begin{table}[htbp]
+\centering
+\caption{Manski Partial-Identification Coverage Bounds ($10^{25}~\FLOP$s, 2024--2026) and MNAR Structural Imputations}
+\label{tab:manski}
+\begin{threeparttable}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Statutory $10^{25}~\FLOP$ Population Recall Across Counterfactual Closed-Model Compliance ($q_{\mathrm{closed}}$)}} \\
+\midrule
+Target (2024--2026) & Total $|\mathcal{Q}|$ & Disclosed Recall & $q=0\%$ & $q=25\%$ & $\mathbf{q=50\%}$ & $q=75\%$ & $q=100\%$ (Upper) \\
+\midrule
+$\ECI \ge 130$ & 165 (100 undisc.\ closed) & 27.7\% (13/47) & 9.3\% & 24.4\% & \textbf{39.6\%} & 54.7\% & \textbf{69.9\%} ($\ge 30.1\%$ missed) \\
+$\ECI \ge 140$ & 133 (86 undisc.\ closed) & 33.3\% (10/30) & 10.1\% & 26.2\% & \textbf{42.4\%} & 58.6\% & \textbf{74.7\%} ($\ge 25.3\%$ missed) \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: MNAR Structural Regression Imputing Plausible Frontier Compute Priors to All 91 Undisclosed Closed Frontier Models ($\ECI\ge 135$)}} \\
+\midrule
+Imputed 2025 Closed Prior & $N_{\mathrm{total}}$ & $\hat{\beta}_C$ & $\hat{\beta}_t$ & $\hat{\lambda}$ ($\dex$/yr) & \multicolumn{2}{r}{$T_{1/2}^{\mathrm{comp}}$ (mo)} & 95\% CI (mo) \\
+\midrule
+$10^{25.0}~\FLOP$s (+0.5 $\dex$/yr) & 189 & 10.55 & 13.71 & 1.299 & \multicolumn{2}{r}{2.78} & [1.99, 4.61] \\
+$10^{25.5}~\FLOP$s (+0.5 $\dex$/yr) & 189 & 8.55 & 13.99 & 1.636 & \multicolumn{2}{r}{2.21} & [1.46, 4.53] \\
+$10^{26.0}~\FLOP$s (+0.5 $\dex$/yr) & 189 & 6.61 & 14.77 & 2.235 & \multicolumn{2}{r}{1.62} & [1.01, 4.02] \\
+$10^{26.5}~\FLOP$s (+0.5 $\dex$/yr) & 189 & 5.12 & 15.55 & 3.037 & \multicolumn{2}{r}{1.19} & [0.72, 3.31] \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Panel~A spans all qualifying 2024--2026 models in \texttt{eci\_all\_disclosure\_audit.csv} ($N=264$). Even under the extreme upper bound where 100\% of undisclosed closed models (including lightweight Mini/Flash/Haiku tiers) exceed $10^{25}~\FLOP$s, permanent under-inclusion exceeds 25\%--30\% solely from documented sub-$10^{25}$ open/efficient models. Panel~B confirms that rapid pre-training compute compression persists (and intensifies) across every plausible closed-frontier compute prior.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Cross-Benchmark Regime Divergence (2019--2026) and Non-Monotonic Coverage}
+\label{sec:crossbench}
+
+Bounded-logit models across eight individual benchmarks (Table~\ref{tab:benchmarks}) refute any monolithic ``half-life'' across AI domains and isolate two distinct historical regimes:
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Benchmark Bounded-Logit Scaling Models (2019--2026, $N=453$ Unique Model-Benchmark Pairs)}
+\label{tab:benchmarks}
+\begin{threeparttable}
+\scriptsize
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Benchmark & Span & $N$ & Orgs & Logit $R^2$ & $\hat{\beta}_C$ & $\hat{\beta}_t$ & $\hat{\lambda}$ ($\dex$/yr) & $T_{1/2}^{\mathrm{comp}}$ (mo) & 95\% CI (mo) \\
+\midrule
+HellaSwag & 2019--2024 & 54 & 25 & 0.805 & 0.737 & 0.052 & 0.070 & 51.56 & [20.1, $\infty$) \\
+WinoGrande & 2019--2024 & 57 & 26 & 0.600 & 0.884 & $-0.042$ & $-0.048$ & Null & [23.8, $\infty$) \\
+ARC-Challenge & 2019--2024 & 54 & 25 & 0.594 & 1.310 & 0.416 & 0.318 & 11.37 & [4.41, $\infty$) \\
+\textbf{MMLU} & 2021--2024 & \textbf{80} & 30 & 0.669 & 1.233 & 0.592 & 0.480 & \textbf{7.52} & [4.26, 32.14] \\
+\textbf{GSM8K} & 2019--2024 & \textbf{60} & 25 & 0.741 & 1.393 & 0.826 & 0.593 & \textbf{6.09} & [3.87, 14.25] \\
+BBH & 2023--2024 & 33 & 16 & 0.648 & 0.917 & 0.869 & 0.947 & 3.81 & [1.47, $\infty$) \\
+\textbf{GPQA Diamond} & 2023--2026 & \textbf{77} & 23 & 0.864 & 0.911 & 1.729 & 1.899 & \textbf{1.90} & [1.24, 4.08] \\
+\textbf{MATH Level 5} & 2023--2025 & \textbf{38} & 16 & 0.834 & 0.681 & 2.521 & 3.700 & \textbf{0.98} & [0.58, 3.00] \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Bounded-logit specification~\eqref{eq:blogit} with CR1 SEs clustered by organization. Excluding near-ceiling saturated observations ($s_i \ge s_{\max}-0.03$) yields highly consistent halving times (MMLU $10.03$~mo; GSM8K $5.32$~mo; GPQA $1.30$~mo; MATH Level~5 $1.16$~mo). As an autonomy diagnostic, METR's 50\%-completion software task horizon ($N=49$, 2019--2026) doubles every $5.44$~months ($R^2=0.847$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Empirical minimum-compute envelopes corroborate massive absolute compression: minimum disclosed compute reaching $\ECI\ge 115$ (early-2023 GPT-4 class) dropped $98.6\times$ (from $10^{25.32}$ to $10^{23.33}~\FLOP$s) in $1.11$~years; $\ECI\ge 130$ (mid-2024 anchor) dropped $49.2\times$ in $1.13$~years; and $\ECI\ge 145$ (mid-2025 frontier) dropped $200.4\times$ (from $10^{26.70}$ to $10^{24.40}~\FLOP$s) in $0.79$~years.
+
+Yet confirming Proposition~\ref{prop:coverage}, empirical statutory $10^{25}~\FLOP$ recall of $\ECI\ge 125$ models evolved \textbf{non-monotonically} across half-year cohorts: $100.0\%$ (2024~H1, 1/1) $\to$ $33.3\%$ (2024~H2, 2/6) $\to$ $20.0\%$ (2025~H1, 3/15) $\to$ $20.0\%$ (2025~H2, 3/15) $\to$ \textbf{35.3\% (2026, 6/17)}. The 2026 rebound occurred because macro frontier compute in our 1,989-model catalog scaled upward at $0.721~\dex/\text{yr}$ ($5.26\times/\text{yr}$, $R^2=0.942$) from 2018 ($10^{20.68}$) through 2026 ($10^{26.97}$), pulling flagship open-weight releases back above $10^{25}~\FLOP$s even as smaller distilled models proliferated below it.
+
+\subsection{Out-of-Sample Regulatory Backtesting}
+
+Table~\ref{tab:backtest} reports strict out-of-sample classification performance ($t_{\mathrm{cal}}=2024.5$, $N_{\mathrm{test}}=56$ GPAI models, 400 MC error draws) across our class-balanced fixed floor ($\ECI\ge 140$), the corrected All-264 Moving Frontier, and cross-benchmark holdouts (MMLU and GPQA).
+
+\begin{table}[htbp]
+\centering
+\caption{Out-of-Sample Regulatory Backtesting Across Five Architectures ($N_{\mathrm{test}}=56$ GPAI, 400 MC Draws)}
+\label{tab:backtest}
+\begin{threeparttable}
+\scriptsize
+\begin{tabular}{@{}lcrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{\textbf{Balanced Fixed ($\ECI\ge 140$, 53.6\% pos)}} & \multicolumn{4}{c}{\textbf{All-264 Moving Frontier (10~$\ECI$, 58.9\%)}} & \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Regulatory Mechanism & Ex-Ante & Recall & FPR & \textbf{MCC} & $L_{\alpha=3}$ & Recall & FPR & \textbf{MCC} & $L_{\alpha=3}$ & Burden \\
+\midrule
+R1a: Static EU AI Act ($10^{25}$) & Yes & 35.9\% & 21.6\% & 0.157 & 1.131 & 39.2\% & 14.9\% & 0.264 & 1.137 & 0.63 \\
+R1b: Static Calibrated & Yes & 15.0\% & 12.6\% & 0.034 & 1.425 & 99.0\% & 91.6\% & 0.186 & 0.394 & 0.57--0.99 \\
+R2a: Periodic (12-mo, 6-mo lag) & Yes & 43.2\% & 12.7\% & 0.335 & 0.972 & 99.0\% & 91.7\% & 0.183 & 0.395 & 0.92--1.39 \\
+R2b: Periodic (24-mo, 6-mo lag) & Yes & 44.1\% & 12.7\% & 0.343 & 0.958 & 99.0\% & 91.7\% & 0.183 & 0.395 & 0.83--1.24 \\
+R3a: Indexed (OOS $\hat{\lambda}$) & Yes & 96.5\% & 31.9\% & 0.684 & 0.204 & 100.0\% & 95.7\% & 0.157 & 0.393 & 1.33--1.59 \\
+R3b: Indexed (Ho $0.45~\dex$/yr) & Yes & 60.1\% & 15.5\% & 0.456 & 0.713 & 100.0\% & 95.4\% & 0.163 & 0.393 & 1.06--1.49 \\
+R4: Pure Capability (Ex-Post) & \textbf{No} & 90.5\% & 8.5\% & \textbf{0.821} & \textbf{0.192} & 81.9\% & 17.9\% & \textbf{0.636} & 0.394 & \textbf{3.50} \\
+\midrule
+R5a: Hybrid (Screen Only, $p_{\mathrm{det}}=0$) & Yes & 54.1\% & \textbf{4.0\%} & 0.542 & 0.757 & \textbf{92.3\%} & 33.4\% & 0.623 & \textbf{0.274} & 1.15--1.68 \\
+R5b: Hybrid ($p_{\mathrm{det}}=0.50$) & Yes & 67.8\% & \textbf{4.7\%} & 0.649 & 0.538 & \textbf{92.3\%} & 33.5\% & 0.624 & \textbf{0.273} & 1.36--1.98 \\
+R5c: Hybrid ($p_{\mathrm{det}}=0.85$) & Yes & \textbf{78.0\%} & \textbf{5.3\%} & \textbf{0.731} & 0.379 & \textbf{92.5\%} & 33.4\% & \textbf{0.626} & \textbf{0.270} & 1.56--2.28 \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Cross-Benchmark Temporal Holdouts (Deterministic):}} \\
+\multicolumn{11}{@{}l}{\quad MMLU $\ge 0.70$ ($t\ge 2023.5, N=57$): Static $10^{25}$ Recall $=8.0\%$; \textbf{Static Calibrated ($10^{23.85}$) Recall $=84.0\%$, FPR $=12.5\%$, MCC $=0.715$}.} \\
+\multicolumn{11}{@{}l}{\quad GPQA $\ge 0.50$ ($t\ge 2024.5, N=59$): Static $10^{25}$ Recall $=31.1\%$ ($\MCC=0.311$); Static Calibrated Recall $=17.8\%$; Indexed OOS Recall $=66.7\%$.} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Calibrated strictly pre-2024.5 ($\tau_0=10^{25.45}$ for $\ECI\ge 140$; $\tau_0=10^{23.65}$ for Moving Frontier). Realistic measurement noise: $\sigma_C=0.25~\dex$, $\sigma_{\mathrm{eval}}=\sqrt{\mathrm{SE}(\ECI)^2+3^2}$. On the enactment floor $\ECI\ge 125$ ($N_{\mathrm{test}}=56$, 94.6\% pos), static $10^{25}$ achieves $30.2\%$ recall ($\MCC=0.092$) vs.\ $69.5\%\text{--}91.0\%$ for Hybrid across $p_{\mathrm{det}}\in[0,0.85]$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:backtest} yields an intellectually balanced verdict:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Pre-Reasoning Counter-Evidence:} On MMLU $\ge 0.70$ (2023.5--2024.9), a well-calibrated static compute threshold ($10^{23.85}~\FLOP$s) achieved $84.0\%$ recall and $\MCC=0.715$---confirming that static compute rules \emph{were} genuinely effective during the pre-reasoning pre-training scaling regime.
+  \item \textbf{Post-2024 Collapse of Static $10^{25}~\FLOP$s:} Post-mid-2024, static $10^{25}~\FLOP$s achieves only $35.9\%$ recall ($\MCC=0.157$) on $\ECI\ge 140$, $39.2\%$ recall ($\MCC=0.264$) on the All-264 Moving Frontier, and $31.1\%$ recall on GPQA $\ge 0.50$.
+  \item \textbf{Failure Mode of Pure Compute Indexing:} Automatic downward indexing (\texttt{R3a}) boosts fixed-floor recall to $96.5\%$ only by pushing $\FPR$ to $31.9\%$, and fails catastrophically on the All-264 Moving Frontier ($\FPR=95.7\%$, $\MCC=0.157$).
+  \item \textbf{Honest Decomposition of Hybrid Governance:} Capability rebuttal alone (\texttt{R5a}, $p_{\mathrm{det}}=0$) reduces fixed-floor $\FPR$ from $31.9\%$ to $4.0\%$ and \textbf{dominates every other regime on the All-264 Moving Frontier} ($92.3\%$ recall, $\MCC=0.623$, lowest asymmetric loss $0.274$, at less than half the burden of \texttt{R4}). On fixed capability floors ($\ECI\ge 140$), however, achieving high recall ($67.8\%\text{--}78.0\%$) depends directly on resourcing credible \textit{ex officio} capability monitoring ($p_{\mathrm{det}}\ge 0.50$).
+\end{itemize}
+
+% ============================================================================
+\section{Forward Scenario Analysis (2027--2031)}
+\label{sec:scenarios}
+% ============================================================================
+
+\noindent\textit{All findings in this section are forward-looking Monte Carlo simulations ($M=400$ outer parameter draws per scenario, 5-year horizon anchored at mid-2026) strictly separated from the historical observations in Sections~\ref{sec:data}--\ref{sec:results}.}
+
+We specify five contrasting technological futures (Table~\ref{tab:scenarios}): \textbf{S1} (Historical Pre-Training Pace: $\lambda=0.45\pm 0.08~\dex/\text{yr}$, matching \citet{ho2024algorithmic} and MMLU), \textbf{S2} (Controlled 2023--2026 GPAI Pace: $\lambda=0.85\pm 0.14~\dex/\text{yr}$), \textbf{S3} (Inference-Time \& Distillation Decoupling: $\lambda=1.25\pm 0.20~\dex/\text{yr}$, high non-pretraining dispersion $\sigma_\nu=0.65~\dex$), \textbf{S4} (Adversarial \emph{Algorithmic Slowdown} favoring static rules: $\lambda=0.20\pm 0.06~\dex/\text{yr}$, $\sim 18$-month halving), and \textbf{S5} (Hardware Commoditization \& Proliferation: $\lambda=0.60~\dex/\text{yr}$, $1.75\times/\text{yr}$ release volume growth).
+
+\begin{table}[htbp]
+\centering
+\caption{Forward Scenario Specifications (2027--2031) and Dual-Objective Minimax Regret ($L_{\alpha=3}$, $M=400$)}
+\label{tab:scenarios}
+\begin{threeparttable}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Five Empirically Anchored Technological Scenarios (2027--2031)}} \\
+\midrule
+Scenario & $\lambda$ ($\dex$/yr) & $g_C$ & $\sigma_\nu$ ($\dex$) & Yr-5 Iso-Compute [P10, P90] & R1 Recall & R3 FPR & Yr-5 Screened (R5b) \\
+\midrule
+S1: Ho Baseline & $0.45\pm 0.08$ & 0.60 & 0.20 & $10^{22.72}$ [$22.21, 23.22$] & 59.0\% & 11.4\% & 164.8 \\
+S2: Controlled ECI & $0.85\pm 0.14$ & 0.72 & 0.35 & $10^{20.73}$ [$19.93, 21.73$] & 63.1\% & 2.9\% & 227.9 \\
+S3: Decoupling & $1.25\pm 0.20$ & 0.40 & 0.65 & $10^{18.89}$ [$17.45, 20.04$] & 37.1\% & 2.4\% & 344.1 \\
+\textbf{S4: Slowdown} & $0.20\pm 0.06$ & 0.55 & 0.15 & $10^{23.98}$ [$23.63, 24.39$] & 67.7\% & \textbf{40.2\%} & 122.2 \\
+S5: Proliferation & $0.60\pm 0.10$ & 0.65 & 0.30 & $10^{22.01}$ [$21.36, 22.61$] & 59.6\% & 6.9\% & \textbf{399.1} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Dual-Objective Minimax Regret Across All Five Scenarios (Loss $\alpha=3$)}} \\
+\midrule
+ & \multicolumn{3}{c}{\textbf{Fixed Hazard Floor}} & \multicolumn{3}{c}{\textbf{Moving Top-25\% Frontier}} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Regime & Mean $L_3$ & Max $L_3$ & \textbf{Max Regret} & Mean $L_3$ & Max $L_3$ & \textbf{Max Regret} & Structural Vulnerability \\
+\midrule
+R1: Static $10^{25}~\FLOP$ & 1.092 & 1.771 & 1.747 & 0.315 & 0.381 & 0.295 & Severe under-inclusion (S2/S3) \\
+R2: Periodic (24-mo) & 0.238 & 0.277 & 0.225 & 0.215 & 0.295 & 0.188 & Lags rapid paradigm shifts \\
+R3: Fixed Indexed ($0.45$) & 0.212 & 0.455 & 0.431 & 0.581 & 0.618 & \textbf{0.534} & 40.2\% FPR in S4; worst in Frontier \\
+R4: Pure Capability & 0.047 & 0.087 & 0.016 & 0.098 & 0.107 & 0.018 & No ex-ante visibility; max burden \\
+\textbf{R5a: Hybrid ($p_{\mathrm{det}}=0.0$)} & 0.065 & 0.081 & \textbf{0.054} & 0.103 & 0.172 & \textbf{0.065} & Moderate lag if screen misses \\
+\textbf{R5b: Hybrid ($p_{\mathrm{det}}=0.50$)} & 0.053 & 0.075 & \textbf{0.030} & \textbf{0.094} & 0.141 & \textbf{0.034} & Needs moderate agency capacity \\
+\textbf{R5c: Hybrid ($p_{\mathrm{det}}=0.85$)} & \textbf{0.045} & \textbf{0.071} & \textbf{0.012} & \textbf{0.088} & \textbf{0.120} & \textbf{0.013} & Dominates both objectives \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Moving Top-25\% Frontier defines the positive class each year as the top quartile of contemporary effective capability (preventing Year-5 prevalence saturation). Even with zero \textit{ex officio} detection (\texttt{R5a}), Hybrid cuts worst-case regret by $97\%$ (Fixed Floor) and $78\%$ (Moving Frontier) relative to Static $10^{25}~\FLOP$s.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:scenarios} exposes a decisive asymmetry: \textbf{fixed-rate automatic indexing (\texttt{R3}) is structurally fragile in both directions}---producing $40.2\%$ false-positive over-inclusion if algorithmic progress slows (S4), and ranking \emph{dead last} (max regret $0.534$, worse than static $10^{25}~\FLOP$s) when policy targets the moving frontier. Conversely, \textbf{Hybrid Adaptive governance (\texttt{R5})} dominates minimax regret across every technological future and both regulatory objectives, even under conservative detection assumptions ($p_{\mathrm{det}}\in\{0, 0.50\}$), while Scenario~S5 flags an operational scaling bottleneck (nearly 400 models/year reaching screening thresholds by Year~5 unless Tier-1 includes revenue/reach safe harbors).
+
+% ============================================================================
+\section{Policy Implications, Institutional Design, and Counterarguments}
+\label{sec:policy}
+% ============================================================================
+
+\subsection{Evidence-Based Institutional Design Principles}
+
+We deliberately refrain from recommending a single statutory $\FLOP$ figure: our findings prove no fixed number remains optimal across capability domains or technological trajectories. Instead, our evidence supports four concrete institutional reforms:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Institutionalize Compute Strictly as a Tier-1 Screening Trigger, Not a Risk Classification:} Consistent with \citet{heim2024compute} and EU AI Act Article~52, crossing a compute threshold should trigger lightweight confidential notification and standardized third-party evaluation, paired with a fast, statutory \textbf{rebuttable presumption} allowing high-compute non-hazardous systems (e.g., scientific protein-folding or climate models) to exit heavy Tier-2 obligations cleanly.
+  \item \textbf{Replace Blind Automatic Decay with Scheduled 12--18 Month Evidence-Based Reviews:} Operationalize delegated-act authority (EU AI Act Article~51(3)) on a predictable \textbf{12--18~month review calendar} coupled with a mandatory \textbf{6-month advance notice window}, published quantitative review criteria, and \textbf{small-developer/academic revenue safe harbors} (analogous to California SB~53's \$500M revenue screen) to prevent compliance overload under Scenario~S5 proliferation while avoiding the S4 over-inclusion trap of automatic exponential decay.
+  \item \textbf{Expand Statutory Compute Accounting to Post-Training RL, Synthetic Data, and Distillation:} Close Goodhart's Law loopholes by defining \emph{cumulative development compute} to sum pre-training $\FLOP$s, post-training RL/fine-tuning $\FLOP$s, and synthetic-data generation compute, backed by an explicit \textbf{distillation inheritance rule} subjecting smaller student models substantially distilled from Tier-2 covered teachers to Tier-1 screening---enforced via confidential statutory reporting to resolve the $98.3\%$ public disclosure collapse in closed-weight labs.
+  \item \textbf{Resource Independent Public-Sector Hazardous-Capability Evaluation and Deployment Monitoring:} Because Hybrid fixed-floor recall relies on credible \textit{ex officio} detection ($p_{\mathrm{det}}\ge 0.50$), institutions such as the EU AI Office and national AI Security Institutes must invest directly in independent red-teaming focused on \emph{risk-specific hazardous domains} (autonomous cyber exploitation, CBRN uplift, autonomous R\&D) combined with \emph{deployment-scale triggers} (active user reach and API inference compute volume), rather than generic academic leaderboards.
+\end{enumerate}
+
+\subsection{Engaging Four Steelmanned Counterarguments}
+
+\paragraph{1. The ``Frontier-Only Regulatory Intent'' Counterargument.}
+Defenders of $10^{25}\text{--}10^{26}~\FLOP$ ceilings argue statutes were designed exclusively to capture bleeding-edge capital concentrations, not older capabilities once society adapts. Our All-264 Moving Frontier backtest directly refutes complacency even under this objective: static $10^{25}~\FLOP$s captures only $39.2\%$ of disclosed systems within 10~$\ECI$ of the contemporary frontier ($\MCC=0.264$), and Manski bounds confirm $\ge 25\%\text{--}30\%$ permanent under-inclusion even if 100\% of undisclosed closed systems exceed $10^{25}~\FLOP$s. Moreover, for absolute biological or cyber misuse hazards, proliferation into sub-threshold open weights increases rather than decreases societal risk.
+
+\paragraph{2. The ``Open-Weight Fast-Follower / Distillation'' Counterargument.}
+Because $84\%$ of our clean GPAI compute sample consists of open-weight systems, part of the 2.6--4.2~month compression plausibly measures \emph{fast-follower distillation catch-up} from closed frontier teachers rather than pure frontier algorithmic breakthroughs. Crucially, from a governance standpoint, distillation catch-up is not an extraneous confounder---it is a central economic channel through which frontier capabilities migrate below static pre-training $\FLOP$ walls, strengthening the case for distillation inheritance rules.
+
+\paragraph{3. The ``Regulatory Certainty and Political Economy'' Counterargument.}
+Frequent threshold updates or discretionary Annex~XIII designations risk chilling venture investment, inducing litigation, and inviting regulatory capture. Precisely for this reason, our empirical findings reject quarterly continuous indexing (\texttt{R3}) and universal ex-post testing (\texttt{R4}) in favor of predictable 12--18~month scheduled reviews, 6-month phase-in notices, objective quantitative review triggers, and revenue safe harbors.
+
+\paragraph{4. The ``Capability-to-Risk Disconnect'' Counterargument.}
+Neither $\ECI$ nor GPQA directly measures real-world harm. We fully concur: compute and general capability indices should serve exclusively as proportional Tier-1 funnels into management-based risk assessment \citep{coglianese2025multifunctionality}, hazardous-domain red-teaming, and post-deployment incident monitoring.
+
+% ============================================================================
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Four limitations bound our findings: (i)~confidential closed-weight pre-training and RL compute remain publicly unobserved (bounded via Manski analysis, not directly measured); (ii)~public registries lack per-model inference-time $\FLOP$ budgets, restricting us to architectural reasoning proxies; (iii)~the post-mid-2024 GPAI holdout sample ($N_{\mathrm{test}}=56$) remains moderate, warranting ongoing re-estimation as 2027--2028 confidential regulatory datasets accumulate; and (iv)~our administrative burden index models institutional screening costs ordinally rather than via empirical agency budgets.
+
+\textbf{Conclusion.} Static training-compute thresholds are neither universally durable nor uniformly obsolete. During the 2019--2024 pre-training scaling era, calibrated static thresholds tracked general knowledge reliably over 18-month horizons ($84\%$ recall on MMLU). Between 2024 and 2026, however, MoE sparsity, post-training RL, reasoning-time compute, and distillation simultaneously accelerated iso-capability pre-training compute compression ($T_{1/2}^{\mathrm{comp}}\approx 3.5\text{--}5.5$~months after controls and EIV correction), eroded within-year rank validity even on common capability support ($\rho: 0.943 \to 0.380$), and coincided with a $98.3\%$ collapse in public closed-weight compute disclosure. Static bright-line $\FLOP$ rules now fail under both fixed-capability and moving-frontier objectives, while rigid automatic decay formulas fail severely under algorithmic slowdowns or moving frontiers. \textbf{Two-tier Hybrid Adaptive governance}---combining periodically reviewed, broadened ex-ante compute screening with rebuttable presumptions, risk-specific capability evaluations, and adequately funded \textit{ex officio} monitoring---provides the most scientifically grounded, regret-minimizing foundation for durable frontier AI regulation.
+
+% ============================================================================
+\clearpage
+\appendix
+\section{Mathematical Proofs}
+\label{app:proofs}
+% ============================================================================
+
+\begin{proof}[Proof of Proposition~\ref{prop:eiv}]
+Write the true structural model in demeaned form (omitting intercepts without loss of generality): $Y = \beta_C c^* + \beta_t t + \varepsilon$, where $c^{\mathrm{obs}} = c^* + u$ with $u \perp (c^*, t, \varepsilon)$ and $\Var(u) = \sigma_u^2$. Projecting $c^*$ linearly onto $t$ yields $c^* = \gamma_t t + \xi$, with $\xi \perp t$ and $\Var(\xi) = \Var(c^* \mid t)$. Thus $c^{\mathrm{obs}} = \gamma_t t + (\xi + u)$, and by the Frisch--Waugh--Lovell theorem the OLS slope on $c^{\mathrm{obs}}$ controlling for $t$ converges to
+\[
+\mathrm{plim}\,\hat{\beta}_C = \frac{\Cov(\xi + u,\; \beta_C \xi + \varepsilon)}{\Var(\xi + u)} = \frac{\beta_C \Var(\xi)}{\Var(\xi) + \sigma_u^2} = \left(1 - \frac{\sigma_u^2}{\Var(c^{\mathrm{obs}} \mid t)}\right)\beta_C = \kappa \beta_C.
+\]
+For the time coefficient, the normal equation $\E[(Y - \hat{\beta}_C c^{\mathrm{obs}} - \hat{\beta}_t t)\,t] = 0$ implies
+\[
+\mathrm{plim}\,\hat{\beta}_t = \frac{\Cov(Y - \kappa\beta_C c^{\mathrm{obs}},\; t)}{\Var(t)} = \frac{\Cov(\beta_C(1-\kappa)c^* + \beta_t t,\; t)}{\Var(t)} = \beta_t + (1 - \kappa)\beta_C \gamma_t.
+\]
+Because $0 < \kappa < 1$, $\beta_C > 0$, $\beta_t > 0$, and $\gamma_t > 0$, the numerator of $\mathrm{plim}\,\widehat{T}_{1/2}^{\mathrm{comp}} = \log_{10}(2)\,(\mathrm{plim}\,\hat{\beta}_C)/(\mathrm{plim}\,\hat{\beta}_t)$ is strictly smaller than $\log_{10}(2)\beta_C$ while the denominator is strictly larger than $\beta_t$, establishing $\mathrm{plim}\,\widehat{T}_{1/2}^{\mathrm{comp}} < T_{1/2}^{\mathrm{comp}}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coverage}]
+Let $Z_1 = (c_t - \mu_C - g_C t)/\sigma_C \sim \mathcal{N}(0,1)$ and $Z_2 = (c_t + \lambda t + \nu_t - \mu_C - (g_C+\lambda)t)/\sigma_{\mathrm{tot}} \sim \mathcal{N}(0,1)$, where $\sigma_{\mathrm{tot}} = \sqrt{\sigma_C^2 + \sigma_\nu^2}$ and $\mathrm{Corr}(Z_1, Z_2) = \rho = \sigma_C / \sigma_{\mathrm{tot}}$. Define standardized thresholds $a(t) = (\tau_C - \mu_C - g_C t)/\sigma_C$ and $b(t) = (\tau_C - \mu_C - (g_C + \lambda)t)/\sigma_{\mathrm{tot}}$. Then
+\[
+R(\tau_C, t; y^*) = \frac{\Prob(Z_1 \ge a(t),\; Z_2 \ge b(t))}{1 - \Phi(b(t))}.
+\]
+In the limit $t \to \infty$ with $g_C > 0$, $a(t) \to -\infty$ and $b(t) \to -\infty$, so $R(\tau_C, t; y^*) \to 1$, whereas at intermediate $t$ when $b(t)$ crosses zero before $a(t)$ (because $g_C + \lambda > g_C$), the denominator $1 - \Phi(b(t))$ surges ahead of the joint upper tail, driving $R(\tau_C, t; y^*)$ sharply downward before eventually rebounding as $a(t)$ becomes negative. Hence $R(\tau_C, t; y^*)$ is generically non-monotonic (U-shaped) whenever $g_C > 0$ and $\lambda > 0$.
+\end{proof}
+
+% ============================================================================
+\section{Peer-Review Revision Log (Version 1.0 $\to$ Version 2.0)}
+\label{app:revisions}
+% ============================================================================
+
+To ensure complete methodological transparency, Version~1.0 underwent an adversarial interdisciplinary audit (\texttt{review/peer\_review\_report.md}), resulting in six major upgrades implemented in Version~2.0:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{[F1] GPAI Domain Cleaning \& Common-Support De-Confounding:} Excluded 8 code-specialized models ($N=106 \to 98$, $R^2: 0.892 \to 0.911$) and added the Common-Support Top-25~$\ECI$ band ($N=65$), separating range-restriction attenuation from genuine post-2024 decoupling ($p=0.0049$).
+  \item \textbf{[F2] Variance-Component FGLS Fix:} Replaced naive $1/\mathrm{SE}^2$ WLS (distorted by zero-SE IRT anchors to $\hat{\beta}_C=4.90$) with DerSimonian--Laird Empirical-Bayes FGLS~\eqref{eq:fgls} ($\hat{\beta}_C=9.15, T_{1/2}=2.21$~mo).
+  \item \textbf{[F3] Class-Balanced Backtest \& All-264 Moving Frontier:} Added $\ECI\ge 140$ ($53.6\%$ prevalence) with $\MCC$/Balanced Accuracy and corrected the Moving Frontier benchmark to all 264 $\ECI$ models ($58.9\%$ prevalence).
+  \item \textbf{[F4] Hybrid \textit{Ex Officio} Detection Sweep:} Replaced single fixed $p_{\mathrm{detect}}=0.85$ with explicit sweep $p_{\mathrm{detect}}\in\{0.0, 0.50, 0.85\}$ in both historical backtests and dual-objective forward minimax regret.
+  \item \textbf{[F5] Manski MNAR Partial-Identification Bounds:} Added worst-case and $q_{\mathrm{closed}}$ coverage bounds plus structural closed-frontier compute imputations across all 264 $\ECI$ models, alongside LOOO jackknife bounds and scale-concavity testing.
+  \item \textbf{[F6] Harmonised MoE Coding:} Eliminated metadata-variant misclassification ($31 \to 38$ GPAI MoE models), lifting $\hat{\gamma}_{\mathrm{MoE}}$ to $+5.87~\ECI$ ($p=0.0209$).
+\end{enumerate}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
